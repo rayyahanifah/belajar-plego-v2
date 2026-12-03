@@ -36,7 +36,7 @@ function same(a, b) {
 }
 
 function getCookies(req) {
-  const raw = req.headers.cookie || "";
+  const raw = req.headers.get("cookie") || "";
   return Object.fromEntries(
     raw
       .split("; ")
@@ -59,7 +59,6 @@ module.exports = (req, res) => {
     return res.status(500).json({ ok: false, error: "ACCESS_CODE belum diatur" });
   }
 
-  // Link misi ber-token untuk masuk langsung ke misi tertentu
   if (slug || token) {
     const validMission = MISI.find(m => m.slug === slug && m[tipe]);
     if (!["flashcard", "quiz", "materi"].includes(tipe) || !validMission) {
@@ -79,7 +78,6 @@ module.exports = (req, res) => {
     return res.redirect(302, `/${tipe}/${validMission.slug}`);
   }
 
-  // Ambil daftar misi untuk halaman /flashcard atau /quiz
   const cookies = getCookies(req);
   if (!same(cookies.plego_auth || "", signFull(secret))) {
     return res.status(401).json({ ok: false });
@@ -89,15 +87,15 @@ module.exports = (req, res) => {
     return res.status(400).json({ ok: false });
   }
 
-const misi = MISI.filter(m => m[tipe]).map(({ slug: itemSlug, judul, misi: namaMisi, komponen, usia }) => {
+  const misi = MISI.filter(m => m[tipe]).map(({ slug: itemSlug, judul, misi: namaMisi, komponen, usia }) => {
     const scope = `${tipe}:${itemSlug}`;
-    const token = signScope(secret, scope);
+    const tokenVal = signScope(secret, scope);
     return {
       judul,
       misi: namaMisi,
       komponen,
       usia,
-      href: `/${tipe}/${itemSlug}?token=${token}`
+      href: `/${tipe}/${itemSlug}?token=${tokenVal}`
     };
   });
 

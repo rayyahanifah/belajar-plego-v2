@@ -48,12 +48,9 @@ export default async function middleware(request) {
   const missionSlug = parts[1] || "";
 
   const cookies = getCookies(request);
-
-  // 1. Cek login penuh (plego_auth)
   const fullAuthExpected = await hmacHex(secret, "plego-ok");
   const isFullAuth = cookies.plego_auth === fullAuthExpected;
 
-  // 2. Halaman indeks (/flashcard, /quiz, /materi) hanya boleh dibuka jika login penuh
   if (!missionSlug) {
     if (isFullAuth) {
       return new Response(null, { headers: { "x-middleware-next": "1" } });
@@ -61,12 +58,10 @@ export default async function middleware(request) {
     return Response.redirect(new URL("/", request.url), 302);
   }
 
-  // 3. Halaman misi spesifik (/flashcard/<slug>, /quiz/<slug>, /materi/<slug>)
   const scope = `${section}:${missionSlug}`;
   const expectedSig = await hmacHex(secret, `misi:${scope}`);
   const queryToken = url.searchParams.get("token") || "";
 
-  // Validasi token dari URL (?token=...) lalu set cookie misi lewat respons 200
   if (queryToken && queryToken === expectedSig) {
     const cleanUrl = url.pathname;
     const cookieVal = encodeURIComponent(`${scope}.${expectedSig}`);
@@ -83,11 +78,9 @@ export default async function middleware(request) {
     );
   }
 
-  // Izinkan jika login penuh atau cookie misi cocok dengan section:missionSlug ini
   if (isFullAuth || cookies.plego_misi === `${scope}.${expectedSig}`) {
     return new Response(null, { headers: { "x-middleware-next": "1" } });
   }
 
-  // Jika ganti slash ke misi lain atau tanpa izin -> balik ke halaman login (/)
   return Response.redirect(new URL("/", request.url), 302);
 }
