@@ -49,24 +49,36 @@ export default async function middleware(request) {
 
   const cookies = getCookies(request);
 
-  // Akses penuh (tutor / internal yang sudah login lewat halaman utama)
+  // 1. Login penuh (tutor/internal)
   const fullAuthExpected = await hmacHex(secret, "plego-ok");
   if (cookies.plego_auth === fullAuthExpected) {
     return new Response(null, { headers: { "x-middleware-next": "1" } });
   }
 
-  // Halaman indeks (/flashcard, /quiz, /materi) wajib login penuh
+  // 2. Halaman indeks wajib login penuh
   if (!missionSlug) {
     return Response.redirect(new URL("/", request.url), 302);
   }
 
-  // Halaman misi (/flashcard/<slug>, /quiz/<slug>) hanya boleh dibuka jika cookie misi cocok
+  // 3. Halaman misi spesifik: izinkan jika cookie misi cocok ATAU ?token=... di URL valid untuk misi ini
   const scope = `${section}:${missionSlug}`;
   const expectedSig = await hmacHex(secret, `misi:${scope}`);
+  const queryToken = url.searchParams.get("token") || "";
+
+  if (queryToken && queryToken === expectedSig) {
+    const cleanUrl = new URL(url.pathname, request.url);
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: cleanUrl.toString(),
+        "Set-Cookie": `plego_misi=${encodeURIComponent(`${scope}.${expectedSig}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`
+      }
+    });
+  }
+
   if (cookies.plego_misi === `${scope}.${expectedSig}`) {
     return new Response(null, { headers: { "x-middleware-next": "1" } });
   }
 
-  // Jika ganti slash ke misi lain tanpa izin -> balik ke login (/)
   return Response.redirect(new URL("/", request.url), 302);
 }
