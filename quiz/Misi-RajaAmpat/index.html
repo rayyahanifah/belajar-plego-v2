@@ -90,14 +90,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
 @media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
 @media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
-#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="bar-top"><i></i><i></i></div>
   <main>
-    <div class="wrap" id="tutor-nav" hidden><a href="/quiz">← Daftar misi</a></div>
     <div class="head">
       <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
       <h1 data-i="title"></h1>
@@ -283,11 +281,6 @@ function setLang(l){lang=l;try{localStorage.setItem("thq-lang",l)}catch(e){}rend
 $("l-id").addEventListener("click",function(){setLang("id")});
 $("l-en").addEventListener("click",function(){setLang("en")});
 reset();render();
-</script>
-<script>
-/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
-   Siswa/orang tua yang membuka link misi tidak melihatnya. */
-fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
 </script>
 </body>
 </html>
