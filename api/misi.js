@@ -1,7 +1,29 @@
 const crypto = require("crypto");
 
-// Daftar slug misi yang valid (samakan huruf besar-kecilnya dengan nama folder)
-const VALID_SLUGS = new Set(["Misi-RajaAmpat", "Misi-Banda"]);
+const MISI = [
+  {
+    slug: "Misi-RajaAmpat",
+    judul: "Treasure Hunter Robot",
+    misi: "Mission Raja Ampat",
+    komponen: ["Conductivity Sensor", "Buzzer"],
+    usia: "5-7 tahun",
+    flashcard: true,
+    quiz: true
+  },
+  {
+    slug: "Banda",
+    judul: "Submarine Exhaust Fan",
+    misi: "Mission Banda",
+    komponen: ["IR Sensor", "Motor DC"],
+    usia: "5-7 tahun",
+    flashcard: true,
+    quiz: true
+  }
+];
+
+function signFull(secret) {
+  return crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
+}
 
 function signScope(secret, scope) {
   return crypto.createHmac("sha256", secret).update(`misi:${scope}`).digest("hex");
@@ -13,6 +35,19 @@ function same(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+function getCookies(req) {
+  const raw = req.headers.cookie || "";
+  return Object.fromEntries(
+    raw
+      .split("; ")
+      .filter(Boolean)
+      .map(part => {
+        const idx = part.indexOf("=");
+        return idx === -1 ? [part, ""] : [part.slice(0, idx), decodeURIComponent(part.slice(idx + 1))];
+      })
+  );
+}
+
 module.exports = (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   const secret = process.env.ACCESS_CODE || "";
@@ -20,22 +55,47 @@ module.exports = (req, res) => {
   const slug = String(req.query.slug || "");
   const token = String(req.query.token || "");
 
-  if (!secret || !["flashcard", "quiz", "materi"].includes(tipe) || !VALID_SLUGS.has(slug)) {
-    return res.redirect(302, "/");
+  if (!secret) {
+    return res.status(500).json({ ok: false, error: "ACCESS_CODE belum diatur" });
   }
 
-  const scope = `${tipe}:${slug}`;
-  const expectedToken = signScope(secret, scope);
+  // Link misi ber-token untuk masuk langsung ke misi tertentu
+  if (slug || token) {
+    const validMission = MISI.find(m => m.slug === slug && m[tipe]);
+    if (!["flashcard", "quiz", "materi"].includes(tipe) || !validMission) {
+      return res.redirect(302, "/");
+    }
 
-  if (!same(token, expectedToken)) {
-    return res.redirect(302, "/");
+    const scope = `${tipe}:${validMission.slug}`;
+    const expectedToken = signScope(secret, scope);
+    if (!same(token, expectedToken)) {
+      return res.redirect(302, "/");
+    }
+
+    res.setHeader(
+      "Set-Cookie",
+      `plego_misi=${encodeURIComponent(`${scope}.${expectedToken}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`
+    );
+    return res.redirect(302, `/${tipe}/${validMission.slug}`);
   }
 
-  // Cookie khusus misi ini saja (tidak berlaku untuk misi lain)
-  res.setHeader(
-    "Set-Cookie",
-    `plego_misi=${encodeURIComponent(`${scope}.${expectedToken}`)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`
-  );
+  // Ambil daftar misi untuk halaman /flashcard atau /quiz
+  const cookies = getCookies(req);
+  if (!same(cookies.plego_auth || "", signFull(secret))) {
+    return res.status(401).json({ ok: false });
+  }
 
-  return res.redirect(302, `/${tipe}/${slug}`);
+  if (tipe !== "flashcard" && tipe !== "quiz") {
+    return res.status(400).json({ ok: false });
+  }
+
+  const misi = MISI.filter(m => m[tipe]).map(({ slug: itemSlug, judul, misi: namaMisi, komponen, usia }) => ({
+    judul,
+    misi: namaMisi,
+    komponen,
+    usia,
+    href: `/${tipe}/${itemSlug}`
+  }));
+
+  return res.status(200).json({ ok: true, misi });
 };

@@ -1,5 +1,3 @@
-import { next } from "@vercel/functions";
-
 export const config = {
   matcher: [
     "/flashcard",
@@ -33,41 +31,42 @@ function getCookies(req) {
       .filter(Boolean)
       .map(part => {
         const idx = part.indexOf("=");
-        return idx === -1 ? [part, ""] : [part.slice(0, idx), part.slice(idx + 1)];
+        return idx === -1 ? [part, ""] : [part.slice(0, idx), decodeURIComponent(part.slice(idx + 1))];
       })
   );
 }
 
 export default async function middleware(request) {
   const secret = process.env.ACCESS_CODE || "";
-  if (!secret) return Response.redirect(new URL("/", request.url), 302);
+  if (!secret) {
+    return Response.redirect(new URL("/", request.url), 302);
+  }
 
   const url = new URL(request.url);
-  const parts = url.pathname.split("/").filter(Boolean); // contoh: ["flashcard", "Misi-RajaAmpat"]
+  const parts = url.pathname.split("/").filter(Boolean);
   const section = parts[0] || "";
   const missionSlug = parts[1] || "";
 
   const cookies = getCookies(request);
 
-  // 1. Cek apakah sudah login penuh (tutor/internal)
+  // Akses penuh (tutor / internal yang sudah login lewat halaman utama)
   const fullAuthExpected = await hmacHex(secret, "plego-ok");
   if (cookies.plego_auth === fullAuthExpected) {
-    return next();
+    return new Response(null, { headers: { "x-middleware-next": "1" } });
   }
 
-  // 2. Halaman indeks (/flashcard, /quiz, /materi) wajib login penuh
+  // Halaman indeks (/flashcard, /quiz, /materi) wajib login penuh
   if (!missionSlug) {
     return Response.redirect(new URL("/", request.url), 302);
   }
 
-  // 3. Halaman misi spesifik (/flashcard/<slug> atau /quiz/<slug>):
-  // cek izin yang terikat ke section + missionSlug tertentu
-  const missionScope = `${section}:${missionSlug}`;
-  const expectedMissionSig = await hmacHex(secret, `misi:${missionScope}`);
-  if (cookies.plego_misi === `${missionScope}.${expectedMissionSig}`) {
-    return next();
+  // Halaman misi (/flashcard/<slug>, /quiz/<slug>) hanya boleh dibuka jika cookie misi cocok
+  const scope = `${section}:${missionSlug}`;
+  const expectedSig = await hmacHex(secret, `misi:${scope}`);
+  if (cookies.plego_misi === `${scope}.${expectedSig}`) {
+    return new Response(null, { headers: { "x-middleware-next": "1" } });
   }
 
-  // Jika ganti slash ke misi lain atau belum punya izin misi tersebut -> balik ke login
+  // Jika ganti slash ke misi lain tanpa izin -> balik ke login (/)
   return Response.redirect(new URL("/", request.url), 302);
 }
