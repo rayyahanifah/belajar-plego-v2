@@ -89,13 +89,17 @@ module.exports = (req, res) => {
     return res.status(400).json({ ok: false });
   }
 
-  const misi = MISI.filter(m => m[tipe]).map(({ slug: itemSlug, judul, misi: namaMisi, komponen, usia }) => ({
-    judul,
-    misi: namaMisi,
-    komponen,
-    usia,
-    href: `/${tipe}/${itemSlug}`
-  }));
+const misi = MISI.filter(m => m[tipe]).map(({ slug: itemSlug, judul, misi: namaMisi, komponen, usia }) => {
+    const scope = `${tipe}:${itemSlug}`;
+    const token = signScope(secret, scope);
+    return {
+      judul,
+      misi: namaMisi,
+      komponen,
+      usia,
+      href: `/${tipe}/${itemSlug}?token=${token}`
+    };
+  });
 
   return res.status(200).json({ ok: true, misi });
 };
