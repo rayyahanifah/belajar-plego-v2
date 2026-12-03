@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz · Belajar Bareng PLEGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--err:#B3261E;--shadow:0 14px 34px rgba(24,34,63,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--err:#FF8A7A;--shadow:0 14px 34px rgba(0,0,0,.35);color-scheme:dark}
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:36px 22px 44px}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;margin-bottom:20px}
+.back:hover{color:var(--ink);text-decoration:underline}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase;margin-bottom:8px}
+h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.sub{margin-top:12px;font-size:clamp(16px,2.4vw,18px);color:var(--muted);max-width:620px}
+.rule{border:0;border-top:1px solid var(--line);margin:28px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:24px;min-height:230px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+a.card:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.icon{width:54px;height:54px;border-radius:16px;background:var(--chip);display:grid;place-items:center;margin-bottom:16px}
+.icon svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.misi{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--gold-ink);text-transform:uppercase;margin-bottom:4px}
+.card h2,.card h3{margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.card p{margin:0 0 14px;color:var(--muted);line-height:1.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:5px 12px;border-radius:999px;border:1.5px dashed var(--btn-line);font-size:13px;color:var(--muted)}
+.go{margin-top:auto;align-self:flex-end;font-weight:700}.go i{font-style:normal;color:var(--gold)}
+.card.soon{opacity:.55;border-style:dashed;cursor:not-allowed;box-shadow:none}
+.state{padding:36px 0;color:var(--muted);font-size:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.count{font-weight:700}
+.search,.field input{font:inherit;font-size:16px;padding:13px 16px;border:1.5px solid var(--btn-line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.search{flex:1 1 260px;max-width:380px}
+.search:focus,.field input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:13px 26px;border:0;border-radius:14px;background:var(--gold);color:#18223F;cursor:pointer}
+.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.6;cursor:wait}
+footer{background:var(--navy);color:#fff;padding:22px}
+.foot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot small{opacity:.8}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#18223F;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{min-height:0}}
+
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar-top"><i></i><i></i></div>
+<main>
+  <a class="back" href="/">← Menu utama</a>
+  <div class="eyebrow">PLEGO STEM · Quiz</div>
+  <h1>Quiz</h1>
+  <p class="sub">Pilih misi untuk mengecek pemahaman anak.</p>
+  <hr class="rule">
+  <div class="bar">
+    <div class="count" id="count"></div>
+    <input class="search" id="search" type="search" placeholder="Cari misi atau komponen…" aria-label="Cari misi" hidden>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="state" id="state">Memuat daftar misi…</div>
+</main>
+<footer><div class="foot">
+  <small>Dilarang menyebarkan tanpa seizin PLEGO · #JadiInovatorCilikBisa</small>
+  <div class="brand"><i>p</i>plego</div>
+</div></footer>
+</div>
+<script>
+/* Daftar misi diambil dari /api/misi (hanya bisa dibuka setelah login).
+   Untuk menambah/mengubah misi, edit file api/misi.js */
+const TIPE = "quiz";
+const ICON = '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 9h3M14 15h3"/>';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+let semua = [];
+function tampil(list) {
+  $("count").textContent = list.length + " misi tersedia";
+  $("grid").innerHTML = list.map(m => `
+    <a class="card" href="${esc(m.href)}">
+      <div class="icon"><svg viewBox="0 0 24 24">${ICON}</svg></div>
+      <div class="misi">${esc(m.misi)}</div>
+      <h2>${esc(m.judul)}</h2>
+      <div class="chips">${(m.komponen || []).concat(m.usia ? [m.usia] : []).map(k => `<span class="chip">${esc(k)}</span>`).join("")}</div>
+      <div class="go">Buka quiz <i>→</i></div>
+    </a>`).join("");
+  $("state").textContent = list.length ? "" : "Tidak ada misi yang cocok.";
+}
+$("search").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  tampil(semua.filter(m => [m.judul, m.misi, ...(m.komponen || [])].join(" ").toLowerCase().includes(q)));
+});
+(async () => {
+  try {
+    const r = await fetch("/api/misi?tipe=" + TIPE, { credentials: "same-origin" });
+    if (r.status === 401) return location.replace("/");
+    const d = await r.json(); if (!d.ok) throw 0;
+    semua = d.misi; $("search").hidden = false; tampil(semua);
+  } catch { $("state").textContent = "Daftar misi gagal dimuat. Coba muat ulang halaman."; }
+})();
+</script>
+</body>
+</html>

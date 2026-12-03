@@ -87,12 +87,14 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
   footer{padding:18px 20px}
 }
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="bar-top"><i></i><i></i></div>
   <main>
+    <div class="wrap" id="tutor-nav" hidden><a href="/flashcard">← Daftar misi</a></div>
     <div class="head">
       <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
       <h1 data-i="title"></h1>
@@ -244,6 +246,11 @@ document.addEventListener("keydown",function(e){
   else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
 });
 render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
 </script>
 </body>
 </html>

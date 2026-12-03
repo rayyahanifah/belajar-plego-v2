@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Bareng PLEGO</title>
+<link rel="icon" href="/favicon.png" type="image/png+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--err:#B3261E;--shadow:0 14px 34px rgba(24,34,63,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--err:#FF8A7A;--shadow:0 14px 34px rgba(0,0,0,.35);color-scheme:dark}
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.45}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:36px 22px 44px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase;margin-bottom:8px}
+h1{margin:0;font-size:clamp(30px,5.5vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{margin-top:10px;font-size:clamp(15px,2.2vw,18px);color:var(--muted);max-width:620px}
+.rule{border:0;border-top:1px solid var(--line);margin:26px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:24px;min-height:220px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+a.card:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.icon{width:54px;height:54px;border-radius:16px;background:var(--chip);display:grid;place-items:center;margin-bottom:16px}
+.icon svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.15}
+.card p{margin:0 0 14px;color:var(--muted);line-height:1.5}
+.go{margin-top:auto;align-self:flex-end;font-weight:700}.go i{font-style:normal;color:var(--gold)}
+.card.soon{opacity:.55;border-style:dashed;cursor:not-allowed;box-shadow:none}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:13px 24px;border:0;border-radius:14px;background:var(--gold);color:#18223F;cursor:pointer}
+.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.6;cursor:wait}
+footer{background:var(--navy);color:#fff;padding:20px 22px}
+.foot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot small{opacity:.85}
+.brand-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{min-height:0}}
+.gate{max-width:460px;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.gate h2{margin:0 0 6px;font-size:22px;font-weight:800}
+.gate p{color:var(--muted);margin:0 0 18px;line-height:1.5}
+.gate label{display:block;font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--soft);margin-bottom:8px}
+.field{display:flex;gap:10px;flex-wrap:wrap}
+.field input{flex:1 1 200px;font:inherit;font-size:15px;padding:12px 15px;border:1.5px solid var(--btn-line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.field input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.err{margin-top:12px;color:var(--err);font-weight:600;min-height:1.3em}
+.menu-title{margin:0 0 6px;font-size:24px;font-weight:800}
+.menu-sub{color:var(--muted);margin:0 0 22px}
+.logout{margin-top:26px;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar-top"><i></i><i></i></div>
+<main>
+  <div class="eyebrow">PLEGO STEM · Belajar Bareng</div>
+  <h1>Belajar Bareng PLEGO</h1>
+  <p class="sub">Materi, quiz, dan flashcard untuk misi inovator cilik.</p>
+  <hr class="rule">
+
+  <section class="gate" id="gate" hidden>
+    <h2>Masukkan kode akses</h2>
+    <p>Halaman ini khusus akses penuh atau saat tautan misi tidak sesuai. Buka langsung dari tautan misi yang dibagikan untuk melihat misi tertentu.</p>
+    <form id="form" autocomplete="off">
+      <label for="code">KODE AKSES</label>
+      <div class="field">
+        <input id="code" type="password" required autofocus>
+        <button class="btn" id="btn" type="submit">Masuk</button>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="menu" hidden>
+    <h2 class="menu-title">Mau belajar apa hari ini?</h2>
+    <p class="menu-sub">Pilih salah satu menu di bawah.</p>
+    <div class="grid" id="grid"></div>
+    <button class="logout" id="logout" type="button">Keluar</button>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <small>Dilarang menyebarkan tanpa seizin PLEGO · #JadiInovatorCilikBisa</small>
+    <div class="brand-badge"><span class="brand-dot"></span><span>PLEGO STEM</span></div>
+  </div>
+</footer>
+</div>
+<script>
+const MENU = [
+  { title: "Materi",    desc: "Slide, poster, worksheet, dan panduan pendamping.", href: "",           icon: "book" },
+  { title: "Quiz",      desc: "Cek pemahaman setelah belajar. Pilih misinya.",     href: "/quiz",      icon: "quiz" },
+  { title: "Flashcard", desc: "Kartu istilah untuk review cepat. Pilih misinya.",  href: "/flashcard", icon: "cards" }
+];
+const DEV_PREVIEW = false;
+
+const ICONS = {
+  book: "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14\"/>",
+  quiz: "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 9h3M14 15h3\"/>",
+  cards: "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>"
+};
+const $ = id => document.getElementById(id);
+
+function renderMenu() {
+  $("grid").innerHTML = MENU.map(m => {
+    const inner = `<div class="icon"><svg viewBox="0 0 24 24">${ICONS[m.icon]}</svg></div><h3>${m.title}</h3><p>${m.desc}</p><div class="go">${m.href ? 'Buka <i>→</i>' : 'Segera hadir'}</div>`;
+    return m.href ? `<a class="card" href="${m.href}">${inner}</a>` : `<div class="card soon">${inner}</div>`;
+  }).join("");
+}
+function show(authed) {
+  $("gate").hidden = authed;
+  $("menu").hidden = !authed;
+  if (authed) renderMenu();
+  else $("code").focus();
+}
+async function api(method, body) {
+  const r = await fetch("/api/login", {
+    method,
+    credentials: "same-origin",
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined
+  });
+  return r.json();
+}
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("err").textContent = "";
+  $("btn").disabled = true;
+  try {
+    const res = await api("POST", { code: $("code").value });
+    if (res.ok) { $("code").value = ""; show(true); }
+    else $("err").textContent = "Kode akses salah. Coba lagi.";
+  } catch {
+    $("err").textContent = "Tidak bisa terhubung ke server. Coba lagi nanti.";
+  }
+  $("btn").disabled = false;
+});
+$("logout").addEventListener("click", async () => {
+  try { await api("DELETE"); } catch {}
+  show(false);
+});
+(async () => {
+  if (DEV_PREVIEW) return show(true);
+  try { show((await api("GET")).ok); } catch { show(false); }
+})();
+</script>
+</body>
+</html>
