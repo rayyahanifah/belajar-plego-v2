@@ -36,7 +36,7 @@ function same(a, b) {
 }
 
 function getCookies(req) {
-  const raw = req.headers.get("cookie") || "";
+  const raw = req.headers.cookie || "";
   return Object.fromEntries(
     raw
       .split("; ")
@@ -59,13 +59,14 @@ module.exports = (req, res) => {
     return res.status(500).json({ ok: false, error: "ACCESS_CODE belum diatur" });
   }
 
+  // Validasi otomatis untuk slug misi apa pun (termasuk misi baru) selama format slug valid dan token cocok
   if (slug || token) {
-    const validMission = MISI.find(m => m.slug === slug && m[tipe]);
-    if (!["flashcard", "quiz", "materi"].includes(tipe) || !validMission) {
+    const cleanSlug = slug.replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!["flashcard", "quiz", "materi"].includes(tipe) || !cleanSlug || cleanSlug !== slug) {
       return res.redirect(302, "/");
     }
 
-    const scope = `${tipe}:${validMission.slug}`;
+    const scope = `${tipe}:${cleanSlug}`;
     const expectedToken = signScope(secret, scope);
     if (!same(token, expectedToken)) {
       return res.redirect(302, "/");
@@ -75,9 +76,10 @@ module.exports = (req, res) => {
       "Set-Cookie",
       `plego_misi=${encodeURIComponent(`${scope}.${expectedToken}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`
     );
-    return res.redirect(302, `/${tipe}/${validMission.slug}`);
+    return res.redirect(302, `/${tipe}/${cleanSlug}`);
   }
 
+  // Ambil daftar misi untuk halaman /flashcard atau /quiz saat sudah login penuh
   const cookies = getCookies(req);
   if (!same(cookies.plego_auth || "", signFull(secret))) {
     return res.status(401).json({ ok: false });
