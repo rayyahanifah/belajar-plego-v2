@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morotai Mission: Tide Alarm · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Morotai Mission: Tide Alarm",sub:"Morotai Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Misi Morotai: Alarm Pasang Surut",sub:"Misi Morotai · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[{"t":"s","en":{"q":"Why is a tide alarm station very much needed by visitors at Dodola Beach, Morotai Island?","o":["To keep dangerous sea animals away from the shore using the buzzer’s sound.","To detect large tsunami waves early from the middle of the ocean.","Because the sandbar path at the beach can be submerged when the tide comes in, so the alarm helps tell visitors the right time to go back.","To constantly measure changes in sea water temperature so tourists know when it is safe to swim."],"x":"The sandbar at Dodola Beach can be submerged when the tide comes in. The alarm tells visitors when it is time to return safely."},"id":{"q":"Mengapa stasiun alarm pasang surut air laut sangat dibutuhkan oleh pengunjung di Pantai Dodola, Pulau Morotai?","o":["Untuk menghalau hewan laut berbahaya mendekati pesisir dengan memanfaatkan suara buzzer.","Untuk mendeteksi gelombang tsunami skala besar secara dini dari tengah samudera.","Karena jalan pasir (sandbar) di pantai tersebut dapat tenggelam saat air laut pasang, sehingga alarm membantu memberi tahu pengunjung waktu yang tepat untuk kembali.","Untuk mengukur perubahan suhu air laut secara konstan agar wisatawan tahu saat yang aman untuk berenang."],"x":"Jalan pasir (sandbar) di Pantai Dodola bisa tenggelam saat air pasang. Alarm memberi tahu pengunjung kapan waktunya kembali dengan aman."},"ans":[2]},{"t":"s","en":{"q":"How does the conductivity sensor detect rising sea water in the tide alarm system?","o":["The sensor measures the electric current that flows when both probes touch sea water, which conducts electricity.","The sensor emits infrared light to measure how clear the rising sea water is.","The sensor uses the weight of the tide pressure to press a mechanical switch directly.","The sensor measures the air temperature around the beach, which gets colder when the tide arrives."],"x":"The conductivity sensor detects whether electric current can flow between the two probes when both touch conductive sea water."},"id":{"q":"Bagaimana cara kerja sensor konduktivitas dalam mendeteksi kenaikan air laut pada sistem alarm pasang surut?","o":["Sensor mengukur aliran listrik yang terhubung saat kedua probe bersentuhan dengan air laut yang bersifat menghantarkan listrik.","Sensor memancarkan sinar optik inframerah untuk mengukur tingkat kejernihan air laut yang naik.","Sensor memanfaatkan berat tekanan air pasang untuk menekan tombol sakelar mekanis secara langsung.","Sensor mengukur perubahan suhu udara di sekitar pantai yang menjadi dingin ketika pasang tiba."],"x":"Sensor konduktivitas mendeteksi apakah arus listrik dapat mengalir di antara dua probe saat keduanya menyentuh air laut yang menghantarkan listrik."},"ans":[0]},{"t":"m","en":{"q":"Which components work as warning signal indicators when the conductivity sensor detects rising sea water?","o":["An LED light that turns on as a visual indicator.","A digital navigation map screen.","A buzzer that makes a sound as an audio indicator.","An automatic fan that lowers the temperature."],"x":"The LED is the visual indicator and the buzzer is the sound indicator. Both are activated when the sensor detects rising water."},"id":{"q":"Komponen apa saja yang berfungsi sebagai indikator sinyal peringatan ketika sensor konduktivitas mendeteksi kenaikan air laut?","o":["Lampu LED yang menyala sebagai indikator visual.","Layar monitor peta navigasi digital.","Buzzer yang mengeluarkan bunyi sebagai indikator suara.","Kipas angin otomatis penurun suhu."],"x":"LED adalah indikator visual dan buzzer adalah indikator suara. Keduanya aktif saat sensor mendeteksi air naik."},"ans":[0,2]},{"t":"o","en":{"q":"Explain what happens in the circuit of the tide alarm when sea water touches both probes of the conductivity sensor at the same time!","m":"Sea water contains dissolved salts, so it conducts electricity. When it touches both probes at the same time, the circuit is completed and current can flow between the probes. The sensor detects this, so the LED lights up and the buzzer sounds to warn us."},"id":{"q":"Jelaskan apa yang terjadi pada sirkuit/rangkaian listrik alarm pasang surut ketika air laut menyentuh kedua probe sensor konduktivitas secara bersamaan!","m":"Air laut mengandung garam terlarut sehingga menghantarkan listrik. Saat menyentuh kedua probe bersamaan, rangkaian menjadi tertutup dan arus dapat mengalir di antara probe. Sensor mendeteksinya, sehingga LED menyala dan buzzer berbunyi untuk memberi peringatan."}},{"t":"s","en":{"q":"Why is sea water at Dodola Beach effective as a medium to connect the electric current in the conductivity sensor?","o":["Because cold sea water can activate a heating element on the probes.","Because sea water produces its own electric power without needing a battery.","Because sea water contains dissolved salts that make it a conductor (it conducts electricity).","Because sea water is a pure insulator that pushes electricity into the buzzer."],"x":"Sea water contains dissolved salts (ions), so it conducts electricity and can connect the circuit between the two probes."},"id":{"q":"Mengapa air laut di Pantai Dodola efektif dijadikan media penghubung arus listrik pada sensor konduktivitas?","o":["Karena air laut memiliki suhu dingin yang mampu mengaktifkan elemen panas pada probe.","Karena air laut menghasilkan daya listrik sendiri tanpa memerlukan sumber baterai.","Karena air laut mengandung garam terlarut yang membuatnya bersifat konduktor (penghantar listrik).","Karena air laut bersifat isolator murni yang mendorong listrik masuk ke dalam buzzer."],"x":"Air laut mengandung garam terlarut (ion), sehingga menghantarkan listrik dan bisa menyambung rangkaian di antara kedua probe."},"ans":[2]},{"t":"m","en":{"q":"Which of the following statements are TRUE about the alarm circuit, based on the position of the sea water relative to the sensor probes?","o":["The buzzer keeps sounding loudly while both probes are dry in the air.","Before water touches both probes, the circuit is open, so no electric current flows.","When both probes are submerged in sea water at the same time, the circuit closes and triggers the warning indicators.","The LED can light up normally even if one of the probes is disconnected from the circuit."],"x":"Before the water touches both probes the circuit is open and no current flows. When both probes are submerged, the circuit closes and the warning indicators activate. The circuit needs both probes."},"id":{"q":"Manakah dari pernyataan berikut yang BENAR mengenai kondisi rangkaian alarm berdasarkan posisi air laut terhadap probe sensor?","o":["Buzzer akan terus menyala nyaring saat kedua probe berada dalam kondisi kering di udara.","Sebelum air menyentuh kedua probe, sirkuit berada dalam keadaan terbuka sehingga arus listrik tidak mengalir.","Saat kedua probe terendam air laut bersamaan, sirkuit menjadi tertutup dan memicu indikator peringatan.","Lampu LED dapat menyala dengan normal meskipun salah satu probe dilepas dari sirkuit."],"x":"Sebelum air menyentuh kedua probe, rangkaian terbuka dan arus tidak mengalir. Saat kedua probe terendam, rangkaian tertutup dan indikator peringatan aktif. Rangkaian butuh kedua probe."},"ans":[1,2]},{"t":"o","en":{"q":"What happens to the alarm system if the rising sea water has only touched probe 1 but has not yet reached probe 2? Explain why!","m":"The alarm does not activate yet. Electricity can only flow when both probes touch the same water. If only probe 1 touches the water, the circuit is still open, so the LED stays off and the buzzer stays silent. The alarm activates once the water reaches probe 2 as well."},"id":{"q":"Apa yang terjadi pada sistem alarm jika air laut yang naik baru menyentuh probe 1, tetapi belum mencapai probe 2? Jelaskan alasannya!","m":"Alarm belum aktif. Listrik hanya dapat mengalir jika kedua probe menyentuh air yang sama. Jika baru probe 1 yang menyentuh air, rangkaian masih terbuka, sehingga LED tidak menyala dan buzzer tidak berbunyi. Alarm baru aktif saat air juga mencapai probe 2."}},{"t":"s","en":{"q":"Based on the Indonesia region information in this mission project, Morotai Island is located in which province?","o":["North Sulawesi","North Maluku","Maluku","West Papua"],"x":"Morotai Island is part of the administrative region of North Maluku Province. Maluku Province lies to the south of North Maluku."},"id":{"q":"Berdasarkan materi informasi wilayah Indonesia pada proyek misi ini, Pulau Morotai berada di provinsi...","o":["Sulawesi Utara","Maluku Utara","Maluku","Papua Barat"],"x":"Pulau Morotai merupakan bagian dari wilayah administrasi Provinsi Maluku Utara. Provinsi Maluku berada di sebelah selatan Maluku Utara."},"ans":[1]},{"t":"m","en":{"q":"The main reason this tide warning system is called an “automatic” system is that…","o":["Detection is done electronically by the sensor as soon as water touches the probes.","It requires a beach officer to press a switch every time waves get close.","The alarm is set to sound only on a clock schedule without measuring the real water level.","The system can respond to rising water directly without needing people to watch constantly."],"x":"The system is automatic because the sensor detects water electronically and the alarm responds right away, with no one needing to watch the water all the time."},"id":{"q":"Alasan utama mengapa sistem peringatan pasang surut ini disebut sebagai sistem “otomatis” adalah...","o":["Pendeteksian dilakukan secara elektronik oleh sensor begitu air menyentuh probe.","Mengharuskan petugas pantai menekan tombol sakelar setiap kali ombak mendekat.","Alarm diatur hanya menyala berdasarkan jadwal jam tanpa mengukur ketinggian air yang sebenarnya.","Sistem dapat merespons kenaikan air secara langsung tanpa perlu pengawasan manusia secara terus-menerus."],"x":"Sistem disebut otomatis karena sensor mendeteksi air secara elektronik dan alarm langsung merespons, tanpa perlu ada yang mengawasi air terus-menerus."},"ans":[0,3]},{"t":"o","en":{"q":"Name two future skills that children practice through designing this Tide Alarm Station project!","m":"Any two of: Systematic Thinking (Berpikir Sistematis), Basic Problem Solving (Problem Solving Dasar), and Technology Literacy (Literasi Teknologi)."},"id":{"q":"Sebutkan dua kemampuan atau keterampilan masa depan (future skills) yang dilatih pada anak melalui perancangan proyek Stasiun Alarm Pasang Surut ini!","m":"Dua dari: Berpikir Sistematis (Systematic Thinking), Problem Solving Dasar (Basic Problem Solving), dan Literasi Teknologi (Technology Literacy)."}}];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("tmn-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500"});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),fb2=h("div","fb "+(good?"ok":"bad"));
+      fb2.appendChild(h("b",null,good?L("right"):L("wrong")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    li.appendChild(h("span","s",g===null?L("review"):g?L("ok"):L("no")));
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("tmn-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+</body>
+</html>

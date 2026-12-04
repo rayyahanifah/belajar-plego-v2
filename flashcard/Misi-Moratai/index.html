@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morotai Mission: Tide Alarm · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Morotai Mission: Tide Alarm",sub:"Morotai · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Misi Morotai: Alarm Pasang Surut",sub:"Morotai · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[{"en":{"q":"What natural phenomenon at Dodola Beach creates a safety hazard for visitors during high tide?","a":"Rising ocean tides submerge and cause the sandbar connecting the beach area to disappear."},"id":{"q":"Fenomena alam apa di Pantai Dodola yang menimbulkan bahaya bagi pengunjung saat air pasang?","a":"Air laut yang pasang menenggelamkan gosong pasir (sandbar) yang menghubungkan area pantai, sehingga gosong pasir itu menghilang."}},{"en":{"q":"What is the primary purpose of installing an automatic tide alarm at Dodola Beach?","a":"To automatically alert visitors when the water level rises so they know it is time to safely return before the sandbar disappears."},"id":{"q":"Apa tujuan utama dipasangnya alarm pasang surut otomatis di Pantai Dodola?","a":"Memberi tahu pengunjung secara otomatis saat permukaan air naik, agar mereka tahu sudah waktunya kembali dengan aman sebelum gosong pasir menghilang."}},{"en":{"q":"Map of Indonesia with a red marker pointing to an island in Maluku Utara. Which island and province of Indonesia are indicated by the location pin?","a":"Morotai Island (Pulau Morotai), located in North Maluku (Maluku Utara)."},"id":{"q":"Peta Indonesia dengan penanda merah yang menunjuk sebuah pulau di Maluku Utara. Pulau dan provinsi mana di Indonesia yang ditunjukkan oleh penanda lokasi tersebut?","a":"Pulau Morotai, yang terletak di Maluku Utara."}},{"en":{"q":"Which type of sensor is used to detect rising water levels in the tide alarm system?","a":"A conductivity sensor."},"id":{"q":"Jenis sensor apa yang digunakan untuk mendeteksi naiknya permukaan air pada sistem alarm pasang surut?","a":"Sensor konduktivitas."}},{"en":{"q":"What specific electrical property does a conductivity sensor measure?","a":"It measures how well an object or substance conducts electricity."},"id":{"q":"Sifat listrik apa yang diukur oleh sensor konduktivitas?","a":"Sensor ini mengukur seberapa baik suatu benda atau zat menghantarkan listrik."}},{"en":{"q":"Small transparent sensor module labeled CONDUCT with terminal ports. What is this module, and how does it function in a water detection system?","a":"Conductivity Sensor module: It measures whether current can flow between two connected probes."},"id":{"q":"Modul sensor transparan kecil berlabel CONDUCT dengan port terminal. Modul apa ini, dan bagaimana cara kerjanya pada sistem pendeteksi air?","a":"Modul Sensor Konduktivitas: mengukur apakah arus listrik dapat mengalir di antara dua probe yang terhubung."}},{"en":{"q":"How many probes does a standard conductivity sensor require to complete a detection circuit?","a":"Two probes."},"id":{"q":"Berapa probe yang dibutuhkan sensor konduktivitas standar untuk melengkapi rangkaian pendeteksi?","a":"Dua probe."}},{"en":{"q":"Under what physical condition will electricity flow between the two probes of a conductivity sensor?","a":"When both probes simultaneously make contact with the same conductive substance (such as salt water)."},"id":{"q":"Dalam kondisi fisik apa listrik akan mengalir di antara dua probe sensor konduktivitas?","a":"Saat kedua probe menyentuh zat penghantar listrik yang sama secara bersamaan (misalnya air asin)."}},{"en":{"q":"Why is sea water able to complete the circuit between conductivity probes?","a":"Sea water contains dissolved salts (ions), making it an electrical conductor that allows electric current to flow between probes."},"id":{"q":"Mengapa air laut bisa melengkapi rangkaian di antara probe sensor konduktivitas?","a":"Air laut mengandung garam terlarut (ion), sehingga menjadi penghantar listrik yang memungkinkan arus mengalir di antara probe."}},{"en":{"q":"What two output indicators activate when the tide alarm sensor detects rising water?","a":"1. An LED lights up (visual warning).\n2. A buzzer sounds (audible warning)."},"id":{"q":"Dua indikator keluaran (output) apa yang aktif saat sensor alarm pasang surut mendeteksi air naik?","a":"1. LED menyala (peringatan visual).\n2. Buzzer berbunyi (peringatan suara)."}},{"en":{"q":"Transparent component module with a circular black piezo element and alarm lines icon. What is this component and what role does it play in the tide alarm system?","a":"Buzzer module: It acts as an acoustic output that emits a sound alert when rising water completes the sensor circuit."},"id":{"q":"Modul transparan dengan elemen piezo hitam berbentuk lingkaran dan ikon garis alarm. Komponen apa ini dan apa perannya pada sistem alarm pasang surut?","a":"Modul Buzzer: berperan sebagai output suara yang mengeluarkan bunyi peringatan saat air naik melengkapi rangkaian sensor."}},{"en":{"q":"In an automated tide alarm station, what serves as the system's input device?","a":"The conductivity sensor (and its probes)."},"id":{"q":"Pada stasiun alarm pasang surut otomatis, apa yang menjadi perangkat input sistem?","a":"Sensor konduktivitas (beserta probenya)."}},{"en":{"q":"In an automated tide alarm station, what serve as the system's output devices?","a":"The LED light and the buzzer."},"id":{"q":"Pada stasiun alarm pasang surut otomatis, apa yang menjadi perangkat output sistem?","a":"Lampu LED dan buzzer."}},{"en":{"q":"Why does dry sand or open air fail to activate the tide alarm when positioned between the sensor probes?","a":"Dry sand and air act as electrical insulators, preventing electrical current from flowing across the probes."},"id":{"q":"Mengapa pasir kering atau udara terbuka tidak mengaktifkan alarm pasang surut saat berada di antara probe sensor?","a":"Pasir kering dan udara adalah isolator listrik, sehingga arus listrik tidak dapat mengalir di antara probe."}},{"en":{"q":"What happens to the tide alarm circuit when water level drops below the two sensor probes?","a":"The conductive path breaks, opening the circuit and automatically deactivating both the LED and the buzzer."},"id":{"q":"Apa yang terjadi pada rangkaian alarm pasang surut saat permukaan air turun di bawah kedua probe sensor?","a":"Jalur penghantar terputus sehingga rangkaian terbuka, dan LED serta buzzer otomatis mati."}},{"en":{"q":"How does an automated tide alarm improve upon manual beach watching?","a":"It provides continuous, autonomous monitoring without needing a human operator to constantly observe water levels."},"id":{"q":"Bagaimana alarm pasang surut otomatis lebih baik daripada pengawasan pantai secara manual?","a":"Alarm ini memantau terus-menerus dan mandiri, tanpa perlu petugas yang terus mengamati permukaan air."}},{"en":{"q":"What primary engineering concept is demonstrated by connecting a conductivity sensor to a buzzer and LED?","a":"A closed-loop sensor-based control circuit (Input → Processing → Output)."},"id":{"q":"Konsep rekayasa utama apa yang ditunjukkan dengan menghubungkan sensor konduktivitas ke buzzer dan LED?","a":"Rangkaian kontrol berbasis sensor loop tertutup (closed-loop): Input → Proses → Output."}}];
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("tmc-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("aria-label",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("tmc-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+</body>
+</html>
