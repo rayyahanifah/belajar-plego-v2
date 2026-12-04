@@ -5,7 +5,7 @@ const MISI = [
     slug: "Misi-RajaAmpat",
     judul: "Treasure Hunter Robot",
     misi: "Mission Raja Ampat",
-    komponen: ["Conductivity Sensor", "Buzzer"],
+    komponen: ["Conductivity Sensor", "Motor DC"],
     usia: "5-7 tahun",
     flashcard: true,
     quiz: true
@@ -15,6 +15,15 @@ const MISI = [
     judul: "Submarine Exhaust Fan",
     misi: "Mission Banda",
     komponen: ["IR Sensor", "Motor DC"],
+    usia: "5-7 tahun",
+    flashcard: true,
+    quiz: true
+  },
+  {
+    slug: "Misi-Moratai",
+    judul: "Dodola Tide Alarm",
+    misi: "Mission Moratai",
+    komponen: ["Conductivity Sensor", "Buzzer"],
     usia: "5-7 tahun",
     flashcard: true,
     quiz: true
