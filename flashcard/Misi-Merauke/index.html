@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patrol Helicopter · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="wrap" id="tutor-nav" hidden><a href="/flashcard">← Daftar misi</a></div>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Patrol Helicopter",sub:"Merauke · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Helikopter Patroli",sub:"Merauke · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+{"en": {"q": "In which national park in South Papua is the “Mission Merauke: Patrol Helicopter” project set?", "a": "Wasur National Park."}, "id": {"q": "Di taman nasional mana di Papua Selatan proyek “Misi Merauke: Helikopter Patroli” berlatar?", "a": "Taman Nasional Wasur."}},
+{"en": {"q": "Why do park rangers in Wasur National Park need a patrol helicopter to observe animals?", "a": "The wide savanna and tall grass make it difficult for rangers to monitor wildlife from the ground."}, "id": {"q": "Mengapa petugas (ranger) Taman Nasional Wasur membutuhkan helikopter patroli untuk mengamati satwa?", "a": "Savana yang luas dan rumput yang tinggi membuat ranger sulit memantau satwa dari darat."}},
+{"en": {"q": "What primary advantage does a helicopter give park rangers in savanna environments?", "a": "It allows rangers to fly above the terrain and observe animals from the sky across broad areas."}, "id": {"q": "Apa keuntungan utama helikopter bagi ranger di lingkungan savana?", "a": "Helikopter memungkinkan ranger terbang di atas medan dan mengamati satwa dari udara di area yang luas."}},
+{"en": {"q": "What energy conversion takes place inside a DC Motor?", "a": "It converts electrical energy into rotational mechanical movement."}, "id": {"q": "Perubahan energi apa yang terjadi di dalam Motor DC?", "a": "Motor DC mengubah energi listrik menjadi gerak putar (energi mekanik)."}},
+{"en": {"q": "In the Patrol Helicopter circuit, what is the main function of the DC Motor?", "a": "To spin the helicopter's propeller."}, "id": {"q": "Pada rangkaian Helikopter Patroli, apa fungsi utama Motor DC?", "a": "Memutar baling-baling helikopter."}},
+{"en": {"q": "What component is used in the helicopter circuit to turn the electrical current on and off?", "a": "The Push Button."}, "id": {"q": "Komponen apa pada rangkaian helikopter yang dipakai untuk menyambung dan memutus arus listrik?", "a": "Push Button (tombol tekan)."}},
+{"en": {"q": "In an electronic circuit system, is a Push Button classified as an input device or an output device?", "a": "Input device (it receives user action to control electricity flow)."}, "id": {"q": "Dalam sistem rangkaian elektronik, apakah Push Button termasuk perangkat masukan (input) atau keluaran (output)?", "a": "Perangkat masukan (input): menerima tindakan pengguna untuk mengatur aliran listrik."}},
+{"en": {"q": "In the Patrol Helicopter circuit system, is the DC Motor classified as an input or an output component?", "a": "Output component (it performs motion when receiving power from the circuit)."}, "id": {"q": "Pada rangkaian Helikopter Patroli, apakah Motor DC termasuk komponen masukan (input) atau keluaran (output)?", "a": "Komponen keluaran (output): bergerak saat menerima daya dari rangkaian."}},
+{"en": {"q": "What happens to the patrol helicopter's propeller when the Push Button is pressed?", "a": "The circuit completes (closes), allowing current to flow and making the propeller spin."}, "id": {"q": "Apa yang terjadi pada baling-baling helikopter patroli saat Push Button ditekan?", "a": "Rangkaian tersambung (tertutup), sehingga arus mengalir dan baling-baling berputar."}},
+{"en": {"q": "What happens to the patrol helicopter's propeller when the Push Button is released?", "a": "The circuit opens (breaks), stopping electrical flow and bringing the propeller to a stop."}, "id": {"q": "Apa yang terjadi pada baling-baling helikopter patroli saat Push Button dilepas?", "a": "Rangkaian terbuka (terputus), aliran listrik berhenti, dan baling-baling berhenti berputar."}},
+{"en": {"q": "What component is shown in this image? A white electronic component module labeled 04 MOTOR with a metal rotating shaft at the top.", "a": "DC Motor Module (PLEGO 04 Motor)."}, "id": {"q": "Komponen apa yang ditunjukkan pada gambar ini? Modul elektronik putih berlabel 04 MOTOR dengan poros logam yang berputar di bagian atas.", "a": "Modul Motor DC (PLEGO 04 Motor)."}},
+{"en": {"q": "What is the function of this main module board in the circuit? A beige electronics module labeled P1 MAIN 1/O with two 3-pin connector sockets.", "a": "It acts as the main hub (P1 MAIN 1/O) connecting input and output devices."}, "id": {"q": "Apa fungsi papan modul utama ini dalam rangkaian? Modul elektronik berwarna krem berlabel P1 MAIN 1/O dengan dua soket konektor 3 pin.", "a": "Berfungsi sebagai pusat utama (P1 MAIN 1/O) yang menghubungkan perangkat masukan dan keluaran."}},
+{"en": {"q": "What role does this component play in the electronic circuit? A black plastic battery holder with an ON/OFF switch and red and black lead wires.", "a": "Power Supply: It holds batteries and supplies electrical energy to the system."}, "id": {"q": "Apa peran komponen ini dalam rangkaian elektronik? Kotak baterai plastik hitam dengan saklar ON/OFF serta kabel merah dan hitam.", "a": "Sumber daya: menyimpan baterai dan memasok energi listrik ke seluruh sistem."}},
+{"en": {"q": "What physical component attaches directly to the DC Motor shaft to produce rotary aerodynamics for flight?", "a": "The Propeller."}, "id": {"q": "Komponen fisik apa yang dipasang langsung pada poros Motor DC untuk menghasilkan gaya udara berputar agar bisa terbang?", "a": "Baling-baling (propeller)."}},
+{"en": {"q": "The circuit component that transforms electrical power into physical rotational motion is the _____.", "a": "DC Motor."}, "id": {"q": "Komponen rangkaian yang mengubah daya listrik menjadi gerak putar fisik adalah _____.", "a": "Motor DC."}},
+{"en": {"q": "How does pressing a momentary Push Button complete an electrical circuit?", "a": "Pressing it closes internal contacts, forming a continuous path for electrical current to flow from source to output."}, "id": {"q": "Bagaimana menekan Push Button sesaat dapat menyambungkan rangkaian listrik?", "a": "Saat ditekan, kontak di dalamnya menutup sehingga terbentuk jalur yang tersambung bagi arus listrik dari sumber menuju output."}},
+{"en": {"q": "In which Indonesian town or region is Wasur National Park located?", "a": "Merauke, South Papua."}, "id": {"q": "Di kota atau wilayah Indonesia mana Taman Nasional Wasur berada?", "a": "Merauke, Papua Selatan."}},
+{"en": {"q": "What core technical problem must be solved to get the patrol helicopter operational?", "a": "The propeller circuit must be constructed so that pressing the Push Button spins the motor."}, "id": {"q": "Masalah teknis utama apa yang harus dipecahkan agar helikopter patroli bisa beroperasi?", "a": "Rangkaian baling-baling harus dibuat agar saat Push Button ditekan, motor berputar."}},
+{"en": {"q": "Why does releasing the Push Button immediately halt the motor shaft?", "a": "Releasing the button breaks the circuit path, interrupting electrical current to the motor."}, "id": {"q": "Mengapa melepas Push Button langsung menghentikan poros motor?", "a": "Saat tombol dilepas, jalur rangkaian terputus sehingga arus listrik ke motor terhenti."}},
+{"en": {"q": "Merauke, where this mission takes place, is in which country?", "a": "Indonesia, in the province of South Papua."}, "id": {"q": "Merauke, tempat misi ini berlangsung, ada di negara mana?", "a": "Indonesia, di provinsi Papua Selatan."}}
+];
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("aria-label",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("th-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+</body>
+</html>

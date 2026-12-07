@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patrol Helicopter · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="wrap" id="tutor-nav" hidden><a href="/quiz">← Daftar misi</a></div>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Patrol Helicopter",sub:"Merauke Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Helikopter Patroli",sub:"Misi Merauke · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t": "s", "ans": [2], "id": {"q": "Di Taman Nasional Wasur, Merauke, petugas taman nasional menghadapi tantangan dalam mengawasi hewan. Apa kendala utama yang menyebabkan dibutuhkannya Helikopter Patroli?", "o": ["Jalan raya yang padat kendaraan mengganggu pergerakan petugas patroli darat.", "Cuaca ekstrem dan angin kencang merusak fasilitas pemantauan di permukaan tanah.", "Area savana yang luas dan rumput yang tinggi menghalangi pandangan petugas di darat.", "Suara bising dari hewan liar membuat petugas tidak bisa mendekati area konservasi."], "x": "Savana Wasur sangat luas dan rumputnya tinggi, sehingga petugas di darat sulit melihat satwa. Dari udara, pandangan jadi jauh lebih luas."}, "en": {"q": "In Wasur National Park, Merauke, park rangers face challenges in monitoring animals. What is the main obstacle that creates the need for a Patrol Helicopter?", "o": ["Heavy road traffic disrupts the movement of ground patrol officers.", "Extreme weather and strong winds damage monitoring facilities on the ground.", "The wide savanna and tall grass block the rangers' view from the ground.", "Loud noise from wild animals prevents rangers from approaching the conservation area."], "x": "The Wasur savanna is very wide and the grass is tall, so rangers on the ground can hardly see the animals. From the air, the view is much wider."}},
+{"t": "s", "ans": [0], "id": {"q": "Pada proyek Helikopter Patroli, komponen Motor DC digunakan untuk menggerakkan baling-baling. Prinsip perubahan energi apa yang terjadi pada Motor DC tersebut?", "o": ["Mengubah energi listrik dari rangkaian menjadi energi gerak untuk memutar baling-baling.", "Mengubah energi gerak angin menjadi energi listrik untuk mengisi baterai.", "Mengubah energi cahaya menjadi energi mekanis untuk menerangi savana.", "Mengubah energi panas menjadi energi listrik untuk menyalakan sakelar."], "x": "Motor DC mengubah energi listrik menjadi gerak putar yang memutar baling-baling."}, "en": {"q": "In the Patrol Helicopter project, the DC Motor is used to spin the propeller. What energy conversion takes place in the DC Motor?", "o": ["It converts electrical energy from the circuit into motion energy to spin the propeller.", "It converts wind motion energy into electrical energy to charge the battery.", "It converts light energy into mechanical energy to illuminate the savanna.", "It converts heat energy into electrical energy to power the switch."], "x": "The DC Motor turns electrical energy into rotational motion that spins the propeller."}},
+{"t": "s", "ans": [2], "id": {"q": "Berdasarkan persyaratan sistem helikopter patroli, bagaimana cara kerja tombol Push Button terhadap pergerakan baling-baling?", "o": ["Baling-baling berputar terus-menerus setelah tombol ditekan sekali hingga baterai habis.", "Baling-baling berputar saat tombol dilepaskan dan berhenti berputar saat tombol ditekan.", "Baling-baling berputar saat tombol ditekan dan langsung berhenti berputar saat tombol dilepaskan.", "Tombol mengatur kecepatan putaran baling-baling menjadi lebih lambat setiap kali ditekan."], "x": "Saat ditekan, rangkaian tersambung dan baling-baling berputar. Saat dilepas, rangkaian terputus dan baling-baling langsung berhenti."}, "en": {"q": "Based on the patrol helicopter system requirement, how does the Push Button control the propeller?", "o": ["The propeller keeps spinning after one press until the battery runs out.", "The propeller spins when the button is released and stops when the button is pressed.", "The propeller spins while the button is pressed and stops immediately when it is released.", "The button makes the propeller spin slower every time it is pressed."], "x": "When pressed, the circuit closes and the propeller spins. When released, the circuit opens and the propeller stops right away."}},
+{"t": "m", "ans": [1, 3], "id": {"q": "Dalam perancangan rangkaian elektronik dasar helikopter patroli ini, manakah pernyataan yang tepat mengenai klasifikasi komponen Input dan Output?", "o": ["Motor DC berperan sebagai komponen Input karena menerima putaran dari baling-baling helikopter.", "Motor DC berperan sebagai komponen Output karena menghasilkan aksi nyata berupa putaran mekanis.", "Push Button berperan sebagai komponen Output karena mengeluarkan energi gerak saat ditekan.", "Push Button berperan sebagai komponen Input karena memberikan sinyal kontrol atau perintah kerja ke rangkaian."], "x": "Push Button adalah input karena memberi perintah ke rangkaian. Motor DC adalah output karena menghasilkan gerak putar."}, "en": {"q": "In the basic electronic circuit design of this patrol helicopter, which statements correctly classify the Input and Output components?", "o": ["The DC Motor is an Input component because it receives rotation from the helicopter propeller.", "The DC Motor is an Output component because it produces a real action: mechanical rotation.", "The Push Button is an Output component because it releases motion energy when pressed.", "The Push Button is an Input component because it gives a control signal or command to the circuit."], "x": "The Push Button is an input because it gives a command to the circuit. The DC Motor is an output because it produces rotational motion."}},
+{"t": "m", "ans": [1, 3], "id": {"q": "Manakah di antara pernyataan berikut yang sesuai dengan tujuan dan fungsi pembuatan Helikopter Patroli di Taman Nasional Wasur?", "o": ["Menangkap hewan liar secara otomatis tanpa bantuan petugas taman nasional.", "Mengatasi keterbatasan jarak pandang petugas akibat luasnya savana dan tingginya rumput.", "Menggantikan seluruh fungsi baterai dan listrik dalam rangkaian alat patroli.", "Membantu petugas taman nasional mengamati pergerakan hewan dari udara."], "x": "Helikopter patroli mengatasi terbatasnya pandangan petugas di savana yang luas dan berumput tinggi, serta membantu mengamati pergerakan hewan dari udara. Ia tidak menangkap hewan dan tidak menggantikan baterai."}, "en": {"q": "Which of the following statements match the purpose and function of building the Patrol Helicopter in Wasur National Park?", "o": ["Automatically catching wild animals without help from park rangers.", "Overcoming the rangers' limited line of sight caused by the wide savanna and tall grass.", "Replacing all battery and electrical functions in the patrol circuit.", "Helping park rangers observe animal movement from the air."], "x": "The patrol helicopter overcomes the rangers' limited view in the wide, tall-grass savanna and helps them observe animal movement from the air. It does not catch animals and it does not replace the battery."}},
+{"t": "o", "id": {"q": "Jelaskan fungsi dari komponen Push Button dalam mengontrol aliran arus listrik pada rangkaian helikopter patroli!", "m": "Push Button adalah perangkat masukan (input) yang bekerja seperti saklar. Saat ditekan, rangkaian tersambung sehingga arus listrik mengalir dari baterai ke Motor DC dan baling-baling berputar. Saat dilepas, rangkaian terputus sehingga arus berhenti dan baling-baling berhenti berputar."}, "en": {"q": "Explain the function of the Push Button in controlling the flow of electric current in the patrol helicopter circuit!", "m": "The Push Button is an input device that works like a switch. When pressed, the circuit closes so current flows from the battery to the DC Motor and the propeller spins. When released, the circuit opens so the current stops and the propeller stops spinning."}},
+{"t": "s", "ans": [1], "id": {"q": "Mengapa helikopter dianggap sebagai sarana transportasi yang efektif untuk patroli di wilayah savana Taman Nasional Wasur, Merauke?", "o": ["Karena helikopter dapat bergerak lebih lambat daripada petugas yang berjalan kaki di antara rumput.", "Karena helikopter dapat terbang tinggi di atas savana sehingga memberi sudut pandang luas tanpa terhalang rumput tinggi.", "Karena helikopter tidak memerlukan daya listrik atau bahan bakar untuk beroperasi di area savana.", "Karena helikopter secara otomatis dapat menghentikan pergerakan hewan liar di permukaan tanah."], "x": "Dari udara, helikopter memberi sudut pandang luas yang tidak terhalang rumput tinggi."}, "en": {"q": "Why is a helicopter considered an effective means of transport for patrols in the savanna of Wasur National Park, Merauke?", "o": ["Because a helicopter can move slower than rangers walking through the grass.", "Because a helicopter can fly high above the savanna, giving a wide view that tall grass does not block.", "Because a helicopter needs no electrical power or fuel to operate in the savanna.", "Because a helicopter can automatically stop wild animals from moving on the ground."], "x": "From the air, a helicopter gives a wide view that tall grass does not block."}},
+{"t": "o", "id": {"q": "Apa yang akan terjadi pada sistem baling-baling helikopter patroli jika kabel dari baterai tidak terhubung ke rangkaian modul? Jelaskan alasannya!", "m": "Baling-baling tidak akan berputar. Tanpa sambungan dari baterai, tidak ada sumber listrik yang mengalir ke Motor DC. Rangkaiannya tidak lengkap, jadi walaupun Push Button ditekan, motor tidak mendapat energi."}, "en": {"q": "What will happen to the patrol helicopter's propeller system if the battery cable is not connected to the module circuit? Explain why!", "m": "The propeller will not spin. Without the battery connection, no electrical power flows to the DC Motor. The circuit is incomplete, so even if the Push Button is pressed, the motor gets no energy."}},
+{"t": "m", "ans": [0, 2, 3], "id": {"q": "Berdasarkan materi modul PLEGO ‘Mission Merauke: Patrol Helicopter’, keterampilan masa depan (Future Skills) apa saja yang dikembangkan oleh siswa melalui proyek ini?", "o": ["Dasar Teknologi", "Pemrograman AI Tingkat Lanjut (Advanced AI Coding)", "Berpikir Sistematis", "Problem Solving (Pemecahan Masalah)"], "x": "Proyek ini melatih dasar teknologi, berpikir sistematis, dan pemecahan masalah. Tidak ada pemrograman AI tingkat lanjut di dalamnya."}, "en": {"q": "Based on the PLEGO module ‘Mission Merauke: Patrol Helicopter’, which Future Skills do students develop through this project?", "o": ["Technology Basics", "Advanced AI Programming (Advanced AI Coding)", "Systematic Thinking", "Problem Solving"], "x": "This project builds technology basics, systematic thinking, and problem solving. It does not include advanced AI programming."}},
+{"t": "s", "ans": [0], "id": {"q": "Pada modul kendali utama rangkaian, jika seorang siswa menekan tombol Push Button (Input) yang terhubung ke Motor DC (Output), jalur apa yang terbuka di dalam sirkuit?", "o": ["Jalur aliran arus listrik tertutup sempurna sehingga daya mengalir dari baterai ke Motor DC.", "Jalur mekanis yang memutar sakelar internal baterai secara otomatis.", "Jalur listrik terputus total sehingga mencegah masuknya tegangan ke dalam modul.", "Jalur pengisian ulang energi baterai dari putaran baling-baling."], "x": "Saat ditekan, rangkaian tertutup sehingga arus mengalir dari baterai ke Motor DC dan baling-baling berputar."}, "en": {"q": "In the main control module of the circuit, when a student presses the Push Button (Input) connected to the DC Motor (Output), what path is created in the circuit?", "o": ["A fully closed electrical path, so power flows from the battery to the DC Motor.", "A mechanical path that automatically turns the battery's internal switch.", "A completely broken electrical path that prevents voltage from entering the module.", "A path that recharges the battery from the propeller's rotation."], "x": "When pressed, the circuit closes so current flows from the battery to the DC Motor and the propeller spins."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("thq-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),fb2=h("div","fb "+(good?"ok":"bad"));
+      fb2.appendChild(h("b",null,good?L("right"):L("wrong")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    li.appendChild(h("span","s",g===null?L("review"):g?L("ok"):L("no")));
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("thq-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+</body>
+</html>

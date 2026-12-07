@@ -27,6 +27,15 @@ const MISI = [
     usia: "5-7 tahun",
     flashcard: true,
     quiz: true
+  },
+  {
+    slug: "Misi-Merauke",
+    judul: "Patrol Helicopter",
+    misi: "Mission Merauke",
+    komponen: ["Push Button", "Motor DC"],
+    usia: "5-7 tahun",
+    flashcard: true,
+    quiz: true
   }
 ];
 
