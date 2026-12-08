@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kipas Kapal Selam · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Submarine Exhaust Fan",sub:"Banda · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Kipas Kapal Selam",sub:"Banda · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+{"en": {"q": "Why is an exhaust fan necessary inside a submarine cabin?", "a": "It removes stale air and helps circulate fresh air to keep the cabin safe and breathable for the crew."}, "id": {"q": "Mengapa kipas pembuang (exhaust fan) diperlukan di dalam kabin kapal selam?", "a": "Kipas membuang udara pengap dan membantu mengalirkan udara segar agar kabin aman dan nyaman untuk bernapas bagi awak kapal."}},
+{"en": {"q": "What is the primary inefficiency of running a submarine exhaust fan continuously?", "a": "Running the fan continuously wastes electrical energy when no crew members are present in the cabin."}, "id": {"q": "Apa pemborosan utama jika exhaust fan kapal selam menyala terus-menerus?", "a": "Energi listrik terbuang saat tidak ada awak kapal di dalam kabin."}},
+{"en": {"q": "How does an automated exhaust fan system save energy in a submarine?", "a": "It uses a presence sensor so the fan operates only when a crew member is inside the cabin."}, "id": {"q": "Bagaimana sistem exhaust fan otomatis menghemat energi di kapal selam?", "a": "Sistem memakai sensor keberadaan sehingga kipas hanya menyala saat ada awak di dalam kabin."}},
+{"en": {"q": "In an automatic submarine exhaust fan circuit, which component serves as the input?", "a": "The IR (Infrared) sensor."}, "id": {"q": "Pada rangkaian exhaust fan otomatis kapal selam, komponen apa yang menjadi input?", "a": "Sensor IR (inframerah)."}},
+{"en": {"q": "In an automatic submarine exhaust fan circuit, which component serves as the output?", "a": "The DC motor with attached fan blades/propeller."}, "id": {"q": "Pada rangkaian exhaust fan otomatis kapal selam, komponen apa yang menjadi output?", "a": "Motor DC yang dipasangi baling-baling kipas."}},
+{"en": {"q": "How does an IR sensor detect the presence of an object or crew member?", "a": "It emits invisible light; when an object is in front of it, the light bounces back to the sensor receiver."}, "id": {"q": "Bagaimana sensor IR mendeteksi keberadaan benda atau awak kapal?", "a": "Sensor memancarkan cahaya tak terlihat. Jika ada benda di depannya, cahaya itu memantul kembali ke penerima sensor."}},
+{"en": {"q": "What physical phenomenon enables an IR sensor to detect nearby objects?", "a": "Light reflection (infrared light bouncing back off an object)."}, "id": {"q": "Peristiwa fisika apa yang membuat sensor IR dapat mendeteksi benda di dekatnya?", "a": "Pemantulan cahaya (cahaya inframerah memantul kembali setelah mengenai benda)."}},
+{"en": {"q": "What is the primary function of the DC motor in the submarine ventilation circuit?", "a": "It converts electrical energy into rotational motion to spin the fan blades."}, "id": {"q": "Apa fungsi utama Motor DC pada rangkaian ventilasi kapal selam?", "a": "Mengubah energi listrik menjadi gerak putar untuk memutar baling-baling kipas."}},
+{"en": {"q": "What component must be connected to the DC motor spindle to move air out of the cabin?", "a": "The fan blades (propeller)."}, "id": {"q": "Komponen apa yang harus dipasang pada poros Motor DC untuk mengeluarkan udara dari kabin?", "a": "Baling-baling kipas."}},
+{"en": {"q": "What role does this component play in the automated fan circuit?", "a": "It acts as the battery power supply unit that provides electrical energy to power the sensor and motor."}, "id": {"q": "Apa peran komponen ini dalam rangkaian kipas otomatis?", "a": "Berperan sebagai sumber daya baterai yang memberi energi listrik untuk sensor dan motor."}},
+{"en": {"q": "How does an exhaust fan system move air through a submarine cabin?", "a": "It draws air out of the living space and directs it through ceiling ducts toward external vents."}, "id": {"q": "Bagaimana sistem exhaust fan mengalirkan udara di dalam kabin kapal selam?", "a": "Udara disedot dari ruang awak, lalu dialirkan lewat saluran di langit-langit menuju ventilasi luar."}},
+{"en": {"q": "Under what cabin condition does the automatic exhaust fan turn OFF?", "a": "When no crew members are present, causing the IR sensor to detect no reflected light."}, "id": {"q": "Pada kondisi kabin seperti apa exhaust fan otomatis mati (OFF)?", "a": "Saat tidak ada awak kapal, sehingga sensor IR tidak menerima pantulan cahaya."}},
+{"en": {"q": "Which Indonesian island group is the location of the submarine research mission?", "a": "Banda Islands (Kepulauan Banda), located in Maluku, Indonesia."}, "id": {"q": "Gugusan pulau apa di Indonesia yang menjadi lokasi misi penelitian kapal selam?", "a": "Kepulauan Banda di Maluku, Indonesia."}},
+{"en": {"q": "Besides submarine ventilation, how is controlled air circulation used in the Banda Islands economy?", "a": "Ventilated greenhouses use exhaust fans to efficiently dry harvested seaweed for commercial sale."}, "id": {"q": "Selain untuk ventilasi kapal selam, bagaimana sirkulasi udara terkendali dimanfaatkan dalam ekonomi Kepulauan Banda?", "a": "Rumah kaca berventilasi memakai exhaust fan untuk mengeringkan rumput laut hasil panen secara efisien sebelum dijual."}},
+{"en": {"q": "In an automated circuit, a sensor acts as an input by converting physical parameters into _____ signals.", "a": "Electrical"}, "id": {"q": "Dalam rangkaian otomatis, sensor berperan sebagai input dengan mengubah besaran fisik menjadi sinyal _____.", "a": "Listrik."}},
+{"en": {"q": "The component that detects human presence by emitting and receiving invisible light is called an _____ sensor.", "a": "Infrared (IR)"}, "id": {"q": "Komponen yang mendeteksi keberadaan manusia dengan memancarkan dan menerima cahaya tak terlihat disebut sensor _____.", "a": "Inframerah (IR)."}},
+{"en": {"q": "What building material is used in the STEM project to build the submarine shell structure?", "a": "LEGO bricks."}, "id": {"q": "Bahan apa yang dipakai dalam proyek STEM untuk membuat badan kapal selam?", "a": "Balok LEGO."}},
+{"en": {"q": "What immediate change occurs in the circuit when a crew member enters the IR sensor's detection zone?", "a": "The reflected IR light triggers the circuit to supply power to the DC motor, turning the fan on."}, "id": {"q": "Perubahan apa yang langsung terjadi pada rangkaian saat awak kapal masuk ke area deteksi sensor IR?", "a": "Pantulan cahaya IR memicu rangkaian untuk mengalirkan listrik ke Motor DC, sehingga kipas menyala."}},
+{"en": {"q": "Why is sensor-based automation preferable to a manual switch for submarine energy management?", "a": "It eliminates human error (such as forgetting to turn off the fan when leaving), ensuring maximum energy efficiency."}, "id": {"q": "Mengapa otomatisasi berbasis sensor lebih baik daripada saklar manual untuk menghemat energi di kapal selam?", "a": "Kesalahan manusia (misalnya lupa mematikan kipas saat keluar) bisa dihindari, sehingga energi dipakai seefisien mungkin."}},
+{"en": {"q": "What central STEM principle is demonstrated by the Mission Banda Submarine project?", "a": "Integrating input sensors and output actuators to create automated systems that solve real-world problems like energy conservation."}, "id": {"q": "Prinsip STEM utama apa yang ditunjukkan oleh proyek Misi Kapal Selam Banda?", "a": "Menggabungkan sensor input dan aktuator output untuk membuat sistem otomatis yang memecahkan masalah nyata, seperti penghematan energi."}}
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={"6": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#18223F\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"22\" y=\"45\" width=\"70\" height=\"90\" rx=\"10\" fill=\"#18223F\"/><circle cx=\"78\" cy=\"68\" r=\"10\" fill=\"#D9483B\"/><circle cx=\"78\" cy=\"112\" r=\"10\" fill=\"#7B849C\"/><rect x=\"250\" y=\"35\" width=\"34\" height=\"110\" rx=\"6\" fill=\"#E8B730\"/><path d=\"M96 68L240 84\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"9 7\"/><path d=\"M228 74L242 84L227 91\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M244 98L100 112\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M113 102L98 112L114 120\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"57\" y=\"156\" text-anchor=\"middle\">Sensor IR</text></svg>", "en": "Infrared light leaves a sensor, hits an object and bounces back", "id": "Cahaya inframerah dari sensor mengenai benda lalu memantul kembali", "side": "a"}, "9": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#18223F\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"45\" y=\"40\" width=\"150\" height=\"100\" rx=\"12\" fill=\"#18223F\"/><rect x=\"58\" y=\"50\" width=\"108\" height=\"22\" rx=\"9\" fill=\"#7B849C\"/><rect x=\"166\" y=\"56\" width=\"7\" height=\"10\" rx=\"2\" fill=\"#E8B730\"/><rect x=\"58\" y=\"79\" width=\"108\" height=\"22\" rx=\"9\" fill=\"#7B849C\"/><rect x=\"166\" y=\"85\" width=\"7\" height=\"10\" rx=\"2\" fill=\"#E8B730\"/><rect x=\"58\" y=\"108\" width=\"108\" height=\"22\" rx=\"9\" fill=\"#7B849C\"/><rect x=\"166\" y=\"114\" width=\"7\" height=\"10\" rx=\"2\" fill=\"#E8B730\"/><path d=\"M195 70C235 70 235 45 290 50\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M195 108C235 108 240 135 290 128\" fill=\"none\" stroke=\"#111\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><rect x=\"118\" y=\"142\" width=\"62\" height=\"20\" rx=\"6\" fill=\"#fff\"/><rect x=\"150\" y=\"145\" width=\"27\" height=\"14\" rx=\"4\" fill=\"#E8B730\"/><text x=\"125\" y=\"157\" font-size=\"11\">ON</text></svg>", "en": "Black battery holder with red and black wires and a switch", "id": "Kotak baterai hitam dengan kabel merah dan hitam serta saklar", "side": "q"}, "10": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#18223F\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"14\" y=\"28\" width=\"292\" height=\"128\" rx=\"60\" fill=\"#18223F\"/><rect x=\"26\" y=\"40\" width=\"268\" height=\"104\" rx=\"48\" fill=\"#CFE6F5\"/><rect x=\"132\" y=\"10\" width=\"55\" height=\"22\" rx=\"8\" fill=\"#18223F\"/><rect x=\"60\" y=\"52\" width=\"220\" height=\"18\" rx=\"4\" fill=\"#fff\"/><circle cx=\"75\" cy=\"100\" r=\"22\" fill=\"#fff\"/><circle cx=\"75\" cy=\"100\" r=\"22\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"3\"/><ellipse cx=\"75\" cy=\"91.5\" rx=\"5.1\" ry=\"8.5\" fill=\"#18223F\" transform=\"rotate(0 75 100)\"/><ellipse cx=\"75\" cy=\"91.5\" rx=\"5.1\" ry=\"8.5\" fill=\"#18223F\" transform=\"rotate(120 75 100)\"/><ellipse cx=\"75\" cy=\"91.5\" rx=\"5.1\" ry=\"8.5\" fill=\"#18223F\" transform=\"rotate(240 75 100)\"/><circle cx=\"75\" cy=\"100\" r=\"3.4000000000000004\" fill=\"#E8B730\"/><path d=\"M130 125C100 125 100 112 100 104\" fill=\"none\" stroke=\"#2476B8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M93 112L100 102L108 112\" fill=\"none\" stroke=\"#2476B8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M92 61H260\" fill=\"none\" stroke=\"#2476B8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M249 54L261 61L249 68\" fill=\"none\" stroke=\"#2476B8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M268 61H312\" fill=\"none\" stroke=\"#2476B8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M301 54L313 61L301 68\" fill=\"none\" stroke=\"#2476B8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><rect x=\"175\" y=\"112\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#E8B730\"/><rect x=\"175\" y=\"130\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#E8B730\"/><rect x=\"225\" y=\"112\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#E8B730\"/><rect x=\"225\" y=\"130\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#E8B730\"/></svg>", "en": "Submarine cross-section with a fan pushing air through a ceiling duct to the outside", "id": "Potongan kapal selam: kipas mengalirkan udara lewat saluran langit-langit ke luar", "side": "a"}, "11": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#18223F\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"14\" y=\"28\" width=\"292\" height=\"128\" rx=\"60\" fill=\"#18223F\"/><rect x=\"26\" y=\"40\" width=\"268\" height=\"104\" rx=\"48\" fill=\"#CFE6F5\"/><rect x=\"132\" y=\"10\" width=\"55\" height=\"22\" rx=\"8\" fill=\"#18223F\"/><circle cx=\"92\" cy=\"88\" r=\"29\" fill=\"#fff\"/><circle cx=\"92\" cy=\"88\" r=\"29\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"3\"/><ellipse cx=\"92\" cy=\"76.0\" rx=\"7.199999999999999\" ry=\"12.0\" fill=\"#18223F\" transform=\"rotate(0 92 88)\"/><ellipse cx=\"92\" cy=\"76.0\" rx=\"7.199999999999999\" ry=\"12.0\" fill=\"#18223F\" transform=\"rotate(120 92 88)\"/><ellipse cx=\"92\" cy=\"76.0\" rx=\"7.199999999999999\" ry=\"12.0\" fill=\"#18223F\" transform=\"rotate(240 92 88)\"/><circle cx=\"92\" cy=\"88\" r=\"4.800000000000001\" fill=\"#E8B730\"/><rect x=\"170\" y=\"102\" width=\"95\" height=\"12\" rx=\"4\" fill=\"#E8B730\"/><rect x=\"175\" y=\"114\" width=\"8\" height=\"24\" rx=\"2\" fill=\"#18223F\"/><rect x=\"252\" y=\"114\" width=\"8\" height=\"24\" rx=\"2\" fill=\"#18223F\"/><rect x=\"172\" y=\"90\" width=\"28\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"66\" y=\"121\" width=\"54\" height=\"22\" rx=\"11\" fill=\"#D9483B\"/><text x=\"93\" y=\"137\" text-anchor=\"middle\" fill=\"#fff\">OFF</text></svg>", "en": "Empty submarine cabin with the fan switched off", "id": "Kabin kapal selam kosong dengan kipas mati", "side": "a"}, "12": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#18223F\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><path d=\"M18 40L45 45L90 100L100 130L75 125L35 80Z\" fill=\"#6FA88A\"/><path d=\"M98 142L150 150L168 158L110 154Z\" fill=\"#6FA88A\"/><path d=\"M110 65L135 45L160 50L165 90L140 110L112 95Z\" fill=\"#6FA88A\"/><path d=\"M182 62L225 58L222 66L196 70L205 82L215 105L206 108L196 88L188 108L180 104L186 80Z\" fill=\"#6FA88A\"/><path d=\"M270 95L295 88L310 105L310 148L288 140L268 108Z\" fill=\"#6FA88A\"/><circle cx=\"180\" cy=\"160\" r=\"5\" fill=\"#6FA88A\"/><circle cx=\"196\" cy=\"162\" r=\"5\" fill=\"#6FA88A\"/><circle cx=\"214\" cy=\"164\" r=\"6\" fill=\"#6FA88A\"/><circle cx=\"240\" cy=\"62\" r=\"6\" fill=\"#6FA88A\"/><circle cx=\"238\" cy=\"45\" r=\"4\" fill=\"#6FA88A\"/><circle cx=\"228\" cy=\"92\" r=\"4\" fill=\"#6FA88A\"/><circle cx=\"242\" cy=\"93\" r=\"7\" fill=\"#6FA88A\"/><circle cx=\"260\" cy=\"92\" r=\"4\" fill=\"#6FA88A\"/><circle cx=\"250\" cy=\"112\" r=\"3\" fill=\"#6FA88A\"/><circle cx=\"250\" cy=\"112\" r=\"15\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\"/><text x=\"232\" y=\"143\" text-anchor=\"middle\">Maluku</text><text x=\"14\" y=\"168\" font-size=\"11\">INDONESIA</text></svg>", "en": "Simplified map of Indonesia with a marked spot in Maluku", "id": "Peta sederhana Indonesia dengan lokasi yang ditandai di Maluku", "side": "q"}, "13": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#18223F\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"0\" y=\"145\" width=\"320\" height=\"35\" rx=\"0\" fill=\"#E9D9AE\"/><path d=\"M25 145V80Q95 20 165 80V145Z\" fill=\"#CFE6F5\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M45 90H145\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M55 92q-8 10 0 20t0 20\" fill=\"none\" stroke=\"#3F8F5B\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M75 92q-8 10 0 20t0 20\" fill=\"none\" stroke=\"#3F8F5B\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M115 92q-8 10 0 20t0 20\" fill=\"none\" stroke=\"#3F8F5B\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M135 92q-8 10 0 20t0 20\" fill=\"none\" stroke=\"#3F8F5B\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"95\" cy=\"62\" r=\"17\" fill=\"#fff\"/><circle cx=\"95\" cy=\"62\" r=\"17\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"3\"/><ellipse cx=\"95\" cy=\"56.0\" rx=\"3.5999999999999996\" ry=\"6.0\" fill=\"#18223F\" transform=\"rotate(0 95 62)\"/><ellipse cx=\"95\" cy=\"56.0\" rx=\"3.5999999999999996\" ry=\"6.0\" fill=\"#18223F\" transform=\"rotate(120 95 62)\"/><ellipse cx=\"95\" cy=\"56.0\" rx=\"3.5999999999999996\" ry=\"6.0\" fill=\"#18223F\" transform=\"rotate(240 95 62)\"/><circle cx=\"95\" cy=\"62\" r=\"2.4000000000000004\" fill=\"#E8B730\"/><circle cx=\"220\" cy=\"72\" r=\"13\" fill=\"#B97A50\"/><path d=\"M202 68L220 48L238 68Z\" fill=\"#E8B730\"/><rect x=\"207\" y=\"87\" width=\"27\" height=\"38\" rx=\"8\" fill=\"#18223F\"/><path d=\"M213 124V150M228 124V150\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M232 96L265 90\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M265 72V100\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M265 100L250 122H280Z\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"259\" cy=\"119\" r=\"8\" fill=\"#3F8F5B\"/><circle cx=\"271\" cy=\"119\" r=\"8\" fill=\"#3F8F5B\"/></svg>", "en": "A farmer weighing dried seaweed outside a ventilated greenhouse", "id": "Petani menimbang rumput laut kering di depan rumah kaca berventilasi", "side": "a"}};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("th-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+</body>
+</html>

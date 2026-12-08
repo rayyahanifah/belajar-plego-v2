@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Submarine Exhaust Fan · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Submarine Exhaust Fan",sub:"Banda Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Kipas Pembuangan Kapal Selam",sub:"Misi Banda · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t": "s", "ans": [3], "id": {"q": "Mengapa kipas pembuangan (exhaust fan) pada kabin kapal selam dirancang untuk bekerja secara otomatis menggunakan sensor, alih-alih menyala terus-menerus?", "o": ["Karena sensor infra merah membutuhkan pasokan daya yang lebih besar daripada motor kipas.", "Untuk mencegah motor DC terbakar akibat aliran udara dingin dari laut di luar lambung kapal.", "Agar tekanan udara di dalam kapal selam tetap lebih tinggi daripada tekanan air laut di luar.", "Untuk menghemat konsumsi energi kapal selam dengan hanya menyalakan kipas saat ada awak kapal di dalam kabin."], "x": "Di kapal selam energi sangat berharga. Kipas yang menyala hanya saat ada awak di kabin tidak membuang energi."}, "en": {"q": "Why is the exhaust fan in the submarine cabin designed to work automatically with a sensor instead of running all the time?", "o": ["Because the infrared sensor needs more power than the fan motor.", "To prevent the DC motor from burning out because of cold air flowing in from the sea outside the hull.", "To keep the air pressure inside the submarine higher than the seawater pressure outside.", "To save the submarine's energy by turning the fan on only when crew members are in the cabin."], "x": "On a submarine, energy is precious. A fan that runs only when crew are in the cabin does not waste energy."}},
+{"t": "s", "ans": [2], "id": {"q": "Dalam sistem kipas pembuangan otomatis pada proyek kapal selam ini, komponen manakah yang bertindak sebagai input dan komponen manakah yang bertindak sebagai output?", "o": ["IR Sensor sebagai input dan sakelar baterai sebagai output.", "Motor DC sebagai input dan IR Sensor sebagai output.", "IR Sensor sebagai input dan Motor DC sebagai output.", "Baling-baling kipas sebagai input dan baterai sebagai output."], "x": "IR Sensor adalah input karena ia merasakan. Motor DC adalah output karena ia bergerak."}, "en": {"q": "In this automatic exhaust fan system for the submarine project, which component is the input and which is the output?", "o": ["The IR Sensor as input and the battery switch as output.", "The DC Motor as input and the IR Sensor as output.", "The IR Sensor as input and the DC Motor as output.", "The fan propeller as input and the battery as output."], "x": "The IR Sensor is the input because it senses. The DC Motor is the output because it moves."}},
+{"t": "m", "ans": [2, 3], "id": {"q": "Berdasarkan prinsip kerja sensor infra merah (IR Sensor) pada proyek ini, manakah pernyataan berikut yang benar mengenai cara sensor mendeteksi keberadaan awak kapal?", "o": ["Kipas akan berputar ketika cahaya dari sensor IR terhalang sepenuhnya dan tidak memantul sama sekali.", "Sensor mengukur perubahan suhu tubuh awak kapal secara langsung menggunakan gelombang suara.", "Sensor memancarkan cahaya tak kasatmata ke area di depannya.", "Cahaya yang dipancarkan sensor akan memantul kembali ke sensor ketika mengenai objek atau awak kapal."], "x": "IR Sensor memancarkan cahaya tak terlihat. Saat mengenai objek atau awak, cahaya memantul kembali ke sensor dan itulah yang dideteksi."}, "en": {"q": "Based on how the infrared sensor (IR Sensor) works in this project, which statements correctly describe how the sensor detects a crew member?", "o": ["The fan spins when the light from the IR sensor is completely blocked and does not reflect at all.", "The sensor directly measures the crew member's body temperature using sound waves.", "The sensor emits invisible light toward the area in front of it.", "The light emitted by the sensor bounces back to the sensor when it hits an object or a crew member."], "x": "The IR Sensor emits invisible light. When it hits an object or a crew member, the light bounces back to the sensor, and that is what it detects."}},
+{"t": "o", "id": {"q": "Seorang peneliti memasuki kabin kapal selam yang awalnya kosong. Jelaskan secara singkat urutan kerja sistem kipas otomatis dari saat peneliti masuk hingga kipas mulai berputar!", "m": "IR Sensor terus memancarkan cahaya tak terlihat. Saat peneliti masuk dan berada di depan sensor, cahaya memantul dari tubuhnya kembali ke sensor. Sensor (input) mendeteksi pantulan itu dan mengirim sinyal lewat modul Main I/O. Motor DC (output) menerima daya dan berputar, sehingga kipas berputar dan membuang udara dari kabin."}, "en": {"q": "A researcher enters a submarine cabin that was empty. Briefly explain the working sequence of the automatic fan system from the moment the researcher enters until the fan starts spinning!", "m": "The IR Sensor keeps emitting invisible light. When the researcher enters and stands in front of the sensor, the light bounces off the body back to the sensor. The sensor (input) detects the reflection and sends a signal through the Main I/O module. The DC Motor (output) receives power and spins, so the fan turns and pushes air out of the cabin."}},
+{"t": "s", "ans": [3], "id": {"q": "Mengapa sirkulasi dan pembuangan udara di dalam kabin kapal selam sangat penting bagi para peneliti dan awak kapal selama misi bawah laut?", "o": ["Karena aliran udara bertekanan tinggi dari kipas pembuangan digunakan sebagai pendorong utama kapal selam.", "Agar air laut di sekitar kapal selam tidak tersedot masuk ke dalam paru-paru awak kapal.", "Untuk mendinginkan komponen baling-baling motor yang berada di luar lambung kapal selam.", "Karena kabin kapal selam merupakan ruang tertutup rapat sehingga udara lama harus dibuang agar kualitas udara segar terjaga bagi keselamatan pernapasan awak."], "x": "Di ruang tertutup di bawah air, udara kotor harus dibuang agar oksigen dan kebersihan udara tetap terjaga. Kapal selam tidak digerakkan oleh kipas kabin, dan kipas ini bukan pendingin komponen luar."}, "en": {"q": "Why are air circulation and ventilation inside the submarine cabin so important for researchers and crew during an underwater mission?", "o": ["Because the high-pressure airflow from the exhaust fan is the submarine's main propulsion.", "So that seawater around the submarine is not sucked into the crew's lungs.", "To cool the motor propeller components located outside the submarine's hull.", "Because the submarine cabin is a tightly sealed space, so stale air must be removed to keep fresh air for the crew's safe breathing."], "x": "In a closed space underwater, stale air must be removed to keep oxygen and air cleanliness. The cabin fan does not propel the submarine, and it does not cool outside parts."}},
+{"t": "m", "ans": [0, 3], "id": {"q": "Manakah dari komponen berikut yang memiliki fungsi yang tepat dalam proyek pembuatan kipas pembuangan otomatis kapal selam?", "o": ["IR Sensor berfungsi sebagai komponen penginderaan untuk mendeteksi objek atau awak kapal di dalam kabin.", "Baling-baling kipas berfungsi menghasilkan pasokan arus listrik untuk menyalakan komponen sensor.", "Kotak baterai berfungsi membaca perubahan suhu udara di sekitar kabin kapal selam.", "Motor DC berfungsi mengubah energi listrik menjadi energi mekanik putaran untuk memutar kipas."], "x": "IR Sensor mendeteksi objek atau awak. Motor DC mengubah energi listrik menjadi gerak putar untuk memutar kipas. Baling-baling tidak menghasilkan listrik, dan kotak baterai tidak membaca suhu."}, "en": {"q": "Which of the following components has a correct function in the automatic submarine exhaust fan project?", "o": ["The IR Sensor works as a sensing component to detect objects or crew in the cabin.", "The fan propeller produces the electric current that powers the sensor.", "The battery box reads changes in air temperature around the submarine cabin.", "The DC Motor converts electrical energy into rotational mechanical energy to spin the fan."], "x": "The IR Sensor detects objects or crew. The DC Motor turns electrical energy into rotation to spin the fan. The propeller does not make electricity, and the battery box does not read temperature."}},
+{"t": "s", "ans": [3], "id": {"q": "Misi penjelajahan bawah laut dalam proyek pembelajaran ini berlokasi di wilayah perairan Indonesia bagian mana?", "o": ["Kepulauan Derawan, Kalimantan Timur.", "Raja Ampat, Papua Barat.", "Kepulauan Seribu, Jakarta.", "Kepulauan Banda, Maluku."], "x": "Misi Banda berlokasi di Kepulauan Banda, Maluku."}, "en": {"q": "In which part of Indonesian waters does the underwater exploration mission in this learning project take place?", "o": ["Derawan Islands, East Kalimantan.", "Raja Ampat, West Papua.", "Thousand Islands (Kepulauan Seribu), Jakarta.", "Banda Islands, Maluku."], "x": "The Banda Mission takes place in the Banda Islands, Maluku."}},
+{"t": "o", "id": {"q": "Apabila kabin kapal selam terisi oleh awak kapal namun kipas pembuangan tidak mau berputar sama sekali, sebutkan dua kemungkinan penyebab gangguan pada rangkaian listrik otomatis tersebut!", "m": "Dua kemungkinan penyebab: (1) Baterai habis atau tidak terpasang, atau switch Main I/O belum ON, sehingga tidak ada listrik ke rangkaian. (2) Kabel IR Sensor atau kabel Motor DC longgar atau salah terpasang ke Main I/O, sehingga sinyal tidak sampai ke motor. Penyebab lain: sensor tidak menerima pantulan karena terlalu jauh atau terhalang, atau motor rusak."}, "en": {"q": "If the submarine cabin has crew in it but the exhaust fan does not spin at all, name two possible causes of the fault in the automatic electrical circuit!", "m": "Two possible causes: (1) The battery is empty or not connected, or the Main I/O switch is not ON, so no power reaches the circuit. (2) The IR Sensor cable or the DC Motor cable is loose or plugged in wrongly on the Main I/O, so the signal does not reach the motor. Other causes: the sensor receives no reflection because the crew member is too far away or blocked, or the motor is faulty."}},
+{"t": "s", "ans": [2], "id": {"q": "Apa yang terjadi pada sistem sirkulasi udara otomatis ketika seluruh awak kapal telah meninggalkan kabin kapal selam?", "o": ["IR Sensor akan memicu motor DC berputar lebih cepat untuk menguras sisa udara kotor.", "Baterai secara otomatis terisi ulang karena kipas dan sensor memutus beban arus.", "IR Sensor tidak menerima pantulan cahaya sehingga aliran listrik ke motor DC terputus dan kipas berhenti berputar.", "Kipas akan terus berputar pada kecepatan minimum sampai sakelar utama dimatikan secara manual."], "x": "Tanpa awak, tidak ada cahaya yang memantul ke sensor. Listrik ke motor terputus dan kipas berhenti, jadi energi tidak terbuang."}, "en": {"q": "What happens to the automatic air circulation system when all the crew have left the submarine cabin?", "o": ["The IR Sensor makes the DC motor spin faster to drain the remaining stale air.", "The battery recharges automatically because the fan and sensor cut off the current load.", "The IR Sensor receives no light reflection, so the current to the DC motor is cut and the fan stops spinning.", "The fan keeps spinning at minimum speed until the main switch is turned off manually."], "x": "With no crew, no light bounces back to the sensor. Power to the motor is cut and the fan stops, so no energy is wasted."}},
+{"t": "m", "ans": [1, 3], "id": {"q": "Berdasarkan prinsip otomatisasi berbasis sensor IR dan motor pada proyek kapal selam, manakah penerapannya di kehidupan sehari-hari yang menggunakan logika kerja input-output serupa untuk efisiensi energi atau kenyamanan?", "o": ["Lampu senter manual yang menyala saat tombol gesernya ditekan oleh ibu jari.", "Pintu kaca otomatis di pusat perbelanjaan yang terbuka saat mendeteksi pengunjung mendekat dan menutup setelah pengunjung lewat.", "Kincir angin tradisional yang berputar akibat terpaan angin alam di sawah.", "Keran air otomatis yang mengalirkan air saat tangan mendekati sensor dan menghentikannya saat tangan dijauhkan."], "x": "Pintu otomatis dan keran otomatis sama-sama memakai sensor (input) yang memicu gerakan atau aliran (output). Senter manual digerakkan tangan, dan kincir angin digerakkan angin alam."}, "en": {"q": "Based on the sensor-and-motor automation principle in the submarine project, which everyday applications use similar input-output logic for energy efficiency or comfort?", "o": ["A manual flashlight that turns on when its slider button is pressed by a thumb.", "An automatic glass door at a shopping mall that opens when it detects a visitor approaching and closes after the visitor passes.", "A traditional windmill that spins from natural wind in a rice field.", "An automatic water tap that releases water when a hand approaches the sensor and stops when the hand moves away."], "x": "The automatic door and the automatic tap both use a sensor (input) that triggers movement or flow (output). The manual flashlight is operated by hand, and the windmill is driven by natural wind."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("thq-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),fb2=h("div","fb "+(good?"ok":"bad"));
+      fb2.appendChild(h("b",null,good?L("right"):L("wrong")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    li.appendChild(h("span","s",g===null?L("review"):g?L("ok"):L("no")));
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("thq-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+</body>
+</html>
