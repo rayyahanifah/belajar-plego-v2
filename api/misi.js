@@ -2,19 +2,28 @@ const crypto = require("crypto");
 
 const MISI = [
   {
-    slug: "Misi-RajaAmpat",
-    judul: "Treasure Hunter Robot",
-    misi: "Mission Raja Ampat",
-    komponen: ["Conductivity Sensor", "Motor DC"],
+    slug: "Misi-Ambon",
+    judul: "Spice Conveyor",
+    misi: "Mission Ambon",
+    komponen: ["Touch Sensor", "Motor DC"],
     usia: "5-7 tahun",
     flashcard: true,
     quiz: true
   },
   {
-    slug: "Banda",
+    slug: "Misi-Banda",
     judul: "Submarine Exhaust Fan",
     misi: "Mission Banda",
     komponen: ["IR Sensor", "Motor DC"],
+    usia: "5-7 tahun",
+    flashcard: true,
+    quiz: true
+  },
+  {
+    slug: "Misi-Merauke",
+    judul: "Patrol Helicopter",
+    misi: "Mission Merauke",
+    komponen: ["Push Button", "Motor DC"],
     usia: "5-7 tahun",
     flashcard: true,
     quiz: true
@@ -29,14 +38,14 @@ const MISI = [
     quiz: true
   },
   {
-    slug: "Misi-Merauke",
-    judul: "Patrol Helicopter",
-    misi: "Mission Merauke",
-    komponen: ["Push Button", "Motor DC"],
+    slug: "Misi-RajaAmpat",
+    judul: "Treasure Hunter Robot",
+    misi: "Mission Raja Ampat",
+    komponen: ["Conductivity Sensor", "Motor DC"],
     usia: "5-7 tahun",
     flashcard: true,
     quiz: true
-  }
+  },
 ];
 
 function signFull(secret) {

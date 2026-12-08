@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spice Conveyor · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="wrap" id="tutor-nav" hidden><a href="/quiz">← Daftar misi</a></div>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Spice Conveyor",sub:"Ambon Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Konveyor Rempah",sub:"Misi Ambon · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t": "s", "ans": [3], "id": {"q": "Apa kendala utama yang dihadapi oleh para pekerja di pelabuhan ketika mengangkut karung rempah-rempah ke atas kapal secara manual?", "o": ["Pekerja kesulitan membedakan antara karung cengkeh dan karung pala saat pemuatan.", "Karung rempah-rempah sering kali rusak dan tumpah akibat paparan angin laut di dermaga.", "Kapal pengangkut tidak memiliki kapasitas muat yang cukup untuk menampung seluruh karung.", "Pemindahan karung satu per satu membutuhkan banyak waktu dan tenaga karena bobot karung yang berat."], "x": "Mengangkut karung berat satu per satu memakan banyak waktu dan tenaga pekerja. Itulah alasan konveyor otomatis dibutuhkan."}, "en": {"q": "What is the main obstacle workers at the harbor face when loading spice sacks onto the ship manually?", "o": ["Workers struggle to tell clove sacks from nutmeg sacks during loading.", "Spice sacks often get damaged and spilled by sea wind at the dock.", "The cargo ship does not have enough capacity to hold all the sacks.", "Moving the sacks one by one takes a lot of time and energy because the sacks are heavy."], "x": "Carrying heavy sacks one by one takes a lot of time and worker energy. That is why an automatic conveyor is needed."}},
+{"t": "s", "ans": [2], "id": {"q": "Dalam sistem konveyor rempah-rempah, apakah fungsi utama dari komponen Touch Sensor (Sensor Sentuh)?", "o": ["Menyuplai daya listrik utama ke seluruh modul elektronik pada konveyor.", "Mengatur kecepatan putaran rantai konveyor secara otomatis berdasarkan beban.", "Mendeteksi sentuhan pada permukaannya untuk mengirim sinyal masukan (input) pemicu gerakan.", "Mengubah energi listrik menjadi gerakan mekanis berputar untuk menarik rantai."], "x": "Touch Sensor adalah input: ia merasakan sentuhan lalu mengirim sinyal yang memicu gerakan konveyor."}, "en": {"q": "In the spice conveyor system, what is the main function of the Touch Sensor?", "o": ["To supply the main electrical power to all electronic modules on the conveyor.", "To automatically control the conveyor chain's rotation speed based on the load.", "To detect touch on its surface and send an input signal that triggers movement.", "To convert electrical energy into rotating mechanical motion that pulls the chain."], "x": "The Touch Sensor is an input: it senses a touch and sends a signal that triggers the conveyor to move."}},
+{"t": "s", "ans": [0], "id": {"q": "Bagaimana DC Motor menjalankan fungsinya sebagai komponen output dalam sistem konveyor rempah-rempah?", "o": ["Mengubah energi listrik menjadi gerakan putar yang mendorong rantai konveyor agar berjalan.", "Menyimpan daya listrik cadangan ketika sistem konveyor dihentikan.", "Mengirimkan sinyal listrik ke modul utama saat ada barang yang menindihnya.", "Menahan posisi karung rempah agar tidak meluncur jatuh dari atas ban berjalan."], "x": "DC Motor adalah output: ia mengubah energi listrik menjadi gerak putar yang menggerakkan rantai konveyor."}, "en": {"q": "How does the DC Motor perform its function as an output component in the spice conveyor system?", "o": ["It converts electrical energy into rotational motion that drives the conveyor chain.", "It stores backup electrical power when the conveyor system is stopped.", "It sends an electrical signal to the main module when an item presses on it.", "It holds the spice sacks in place so they do not slide off the conveyor belt."], "x": "The DC Motor is an output: it converts electrical energy into rotational motion that moves the conveyor chain."}},
+{"t": "m", "ans": [1, 2], "id": {"q": "Manakah dari pernyataan berikut yang secara tepat mendeskripsikan peran komponen input dan output pada sistem konveyor rempah?", "o": ["Touch Sensor bertindak sebagai komponen output karena mengeluarkan sinyal cahaya saat ditekan.", "Touch Sensor adalah komponen input karena bertugas menangkap stimulus sentuhan dari operator.", "DC Motor adalah komponen output karena menghasilkan aksi fisik berupa putaran berdasarkan pemicu yang diterima.", "DC Motor berperan sebagai komponen input karena memasukkan daya mekanis ke dalam rantai konveyor."], "x": "Touch Sensor adalah input karena menangkap sentuhan. DC Motor adalah output karena menghasilkan putaran."}, "en": {"q": "Which of the following statements correctly describe the roles of input and output components in the spice conveyor system?", "o": ["The Touch Sensor is an output component because it emits a light signal when pressed.", "The Touch Sensor is an input component because it captures the touch stimulus from the operator.", "The DC Motor is an output component because it produces a physical action, rotation, based on the trigger it receives.", "The DC Motor is an input component because it feeds mechanical power into the conveyor chain."], "x": "The Touch Sensor is an input because it captures touch. The DC Motor is an output because it produces rotation."}},
+{"t": "o", "id": {"q": "Jelaskan alur kerja sistem konveyor otomatis dari saat sensor disentuh hingga karung rempah-rempah bergerak menuju kapal.", "m": "Saat pekerja menyentuh Touch Sensor (input), sensor mengirim sinyal ke modul Main I/O. Modul Main I/O menyalurkan sinyal dan daya dari baterai ke DC Motor (output). Motor berputar dan menggerakkan rantai atau ban berjalan konveyor, sehingga karung rempah-rempah terbawa dari dermaga menuju kapal."}, "en": {"q": "Explain how the automatic conveyor system works, from the moment the sensor is touched until the spice sacks move toward the ship.", "m": "When a worker touches the Touch Sensor (input), it sends a signal to the Main I/O module. The Main I/O module passes the signal and battery power to the DC Motor (output). The motor spins and drives the conveyor chain or belt, so the spice sacks are carried from the dock to the ship."}},
+{"t": "s", "ans": [1], "id": {"q": "Mengapa penggunaan konveyor otomatis berbasis motor dan sensor lebih efisien dibandingkan pemindahan karung secara manual?", "o": ["Motor DC mampu menghasilkan energi listrik cadangan yang dapat dijual kembali ke pelabuhan.", "Pengoperasian konveyor cukup dengan satu sentuhan untuk mengangkut barang secara kontinu tanpa membuang tenaga pekerja.", "Sensor sentuh secara otomatis memilih dan memisahkan kualitas rempah yang baik dari yang buruk.", "Konveyor dapat mengurangi berat asli dari karung rempah-rempah sehingga kapal bisa memuat lebih banyak barang."], "x": "Cukup satu sentuhan, konveyor membawa karung terus-menerus, jadi tenaga pekerja tidak terbuang."}, "en": {"q": "Why is an automatic conveyor based on a motor and a sensor more efficient than moving sacks manually?", "o": ["The DC Motor can generate backup electricity that can be sold back to the harbor.", "The conveyor runs with just one touch and carries goods continuously without wasting workers' energy.", "The touch sensor automatically sorts good spices from bad ones.", "The conveyor reduces the actual weight of the spice sacks so the ship can carry more."], "x": "With just one touch, the conveyor carries sacks continuously, so workers' energy is not wasted."}},
+{"t": "s", "ans": [1], "id": {"q": "Komponen manakah yang bertindak sebagai penghubung dan pengatur alur sinyal antara Touch Sensor dan DC Motor pada kit PLEGO?", "o": ["Poros besi roda", "Modul P1 Main I/O", "Ban berjalan karet", "Rantai penggerak plastik"], "x": "Modul P1 Main I/O adalah pusat yang menghubungkan input dan output serta menyalurkan sinyal dan daya."}, "en": {"q": "Which component connects and routes the signal between the Touch Sensor and the DC Motor in the PLEGO kit?", "o": ["The iron wheel axle", "The P1 Main I/O module", "The rubber conveyor belt", "The plastic drive chain"], "x": "The P1 Main I/O module is the hub that connects inputs and outputs and routes signals and power."}},
+{"t": "m", "ans": [2, 3], "id": {"q": "Berdasarkan konteks misi di Ambon, komoditas rempah-rempah apa saja yang diangkut menggunakan sistem konveyor ke kapal?", "o": ["Tembakau (Tobacco)", "Lada Hitam (Black Pepper)", "Cengkeh (Cloves)", "Pala (Nutmeg)"], "x": "Dalam misi pelabuhan Ambon, rempah yang dimuat ke kapal adalah cengkeh dan pala."}, "en": {"q": "Based on the Ambon mission context, which spice commodities are carried to the ship by the conveyor system?", "o": ["Tobacco", "Black Pepper", "Cloves", "Nutmeg"], "x": "In the Ambon harbor mission, the spices loaded onto the ship are cloves and nutmeg."}},
+{"t": "o", "id": {"q": "Apa peran krusial dari kotak baterai (battery box) dalam memastikan seluruh sistem konveyor rempah dapat berfungsi?", "m": "Kotak baterai adalah sumber daya listrik. Ia memberi energi ke modul Main I/O, Touch Sensor, dan DC Motor. Tanpa baterai, atau jika saklarnya OFF, tidak ada arus listrik sehingga sensor tidak bekerja dan motor tidak berputar."}, "en": {"q": "What is the crucial role of the battery box in making sure the whole spice conveyor system works?", "m": "The battery box is the power source. It supplies energy to the Main I/O module, the Touch Sensor, and the DC Motor. Without the battery, or with its switch OFF, no current flows, so the sensor does not work and the motor does not spin."}},
+{"t": "s", "ans": [0], "id": {"q": "Apa yang akan terjadi pada rantai konveyor apabila pekerja tidak memberikan sentuhan pada Touch Sensor?", "o": ["DC Motor tidak menerima sinyal pemicu sehingga rantai konveyor tetap diam dan tidak mengangkut karung.", "Konveyor akan bergerak mundur secara perlahan untuk menjauhi kapal.", "Modul utama akan mengalami korsleting karena arus listrik tertahan.", "Rantai konveyor akan terus bergerak secara otomatis pada kecepatan minimum."], "x": "Tanpa sentuhan, tidak ada sinyal pemicu. Motor tidak berputar dan konveyor tetap diam."}, "en": {"q": "What will happen to the conveyor chain if the worker does not touch the Touch Sensor?", "o": ["The DC Motor receives no trigger signal, so the conveyor chain stays still and does not carry sacks.", "The conveyor will slowly move backward away from the ship.", "The main module will short-circuit because the current is held back.", "The conveyor chain will keep moving automatically at minimum speed."], "x": "With no touch, there is no trigger signal. The motor does not spin and the conveyor stays still."}},
+{"t": "m", "ans": [1, 2], "id": {"q": "Tindakan apa saja yang wajib dilakukan saat memeriksa rangkaian sebelum menguji (testing) konveyor yang telah dirakit?", "o": ["Memotong kabel sensor untuk memperpendek jarak transmisi sinyal.", "Memastikan sakelar pada kotak baterai berada pada posisi ON untuk menyalurkan daya.", "Memeriksa ketepatan koneksi kabel antara komponen input, output, dan modul pengontrol utama.", "Melepas DC Motor dari modul pengontrol agar tidak terjadi beban berlebih."], "x": "Sebelum tes, pastikan sakelar baterai ON dan semua kabel terhubung dengan benar. Jangan memotong kabel atau melepas motor."}, "en": {"q": "Which actions must be done when checking the circuit before testing the assembled conveyor?", "o": ["Cutting the sensor cable to shorten the signal transmission distance.", "Making sure the switch on the battery box is in the ON position to deliver power.", "Checking that the cable connections between the input component, the output component, and the main control module are correct.", "Disconnecting the DC Motor from the control module to avoid overload."], "x": "Before testing, make sure the battery switch is ON and all cables are connected correctly. Do not cut cables or disconnect the motor."}},
+{"t": "o", "id": {"q": "Apabila DC Motor sudah terdengar berputar tetapi rantai konveyor tetap tidak bergerak, masalah mekanis apa yang paling mungkin terjadi?", "m": "Kemungkinan besar sambungan mekanisnya bermasalah: poros motor tidak terpasang kuat ke roda atau roller penggerak (atau ke rantai), sehingga poros berputar sendiri. Bisa juga rantai atau ban terlalu kendur, atau tersangkut rangka LEGO atau kardus. Periksa pemasangan poros dan kekencangan rantai."}, "en": {"q": "If the DC Motor can be heard spinning but the conveyor chain still does not move, what mechanical problem is most likely?", "m": "Most likely the mechanical connection is the problem: the motor shaft is not firmly attached to the drive wheel or roller (or to the chain), so the shaft just spins on its own. The chain or belt could also be too loose, or caught on the LEGO or cardboard frame. Check how the shaft is attached and how tight the chain is."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("thq-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),fb2=h("div","fb "+(good?"ok":"bad"));
+      fb2.appendChild(h("b",null,good?L("right"):L("wrong")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    li.appendChild(h("span","s",g===null?L("review"):g?L("ok"):L("no")));
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("thq-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+</body>
+</html>
