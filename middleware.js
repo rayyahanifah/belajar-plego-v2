@@ -1,3 +1,10 @@
+// Vercel Routing Middleware.
+// Aturan akses:
+//  - /quiz, /flashcard, /materi (halaman daftar)  -> hanya tutor yang login penuh (cookie plego_auth).
+//  - /<tipe>/<slug>?token=...                      -> hanya untuk misi <slug> milik <tipe> tersebut.
+//    Token dicek di SETIAP request (tanpa cookie), jadi link bisa disalin dari address bar,
+//    dan mengganti nama misi / tipe setelah "/" membuat token tidak cocok -> kembali ke "/".
+// Env: ACCESS_CODE (login tutor) dan SHARE_SECRET (kunci penanda link, acak & panjang, BEDA dari ACCESS_CODE).
 export const config = {
   matcher: [
     "/flashcard",
@@ -10,6 +17,7 @@ export const config = {
 };
 
 const encoder = new TextEncoder();
+const SECTIONS = ["flashcard", "quiz", "materi"];
 
 async function hmacHex(secret, message) {
   const key = await crypto.subtle.importKey(
@@ -23,6 +31,19 @@ async function hmacHex(secret, message) {
   return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Perbandingan waktu-tetap
+function same(a, b) {
+  a = String(a); b = String(b);
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function safeDecode(s) {
+  try { return decodeURIComponent(s); } catch { return ""; }
+}
+
 function getCookies(req) {
   const raw = req.headers.get("cookie") || "";
   return Object.fromEntries(
@@ -31,70 +52,51 @@ function getCookies(req) {
       .filter(Boolean)
       .map(part => {
         const idx = part.indexOf("=");
-        return idx === -1 ? [part, ""] : [part.slice(0, idx), decodeURIComponent(part.slice(idx + 1))];
+        return idx === -1 ? [part, ""] : [part.slice(0, idx), safeDecode(part.slice(idx + 1))];
       })
   );
 }
 
+const toHome = request => Response.redirect(new URL("/", request.url), 302);
+
+const allow = () =>
+  new Response(null, {
+    headers: {
+      "x-middleware-next": "1",
+      "Cache-Control": "private, no-store",
+      "Referrer-Policy": "no-referrer",
+      "X-Robots-Tag": "noindex, nofollow"
+    }
+  });
+
 export default async function middleware(request) {
-  const secret = process.env.ACCESS_CODE || "";
-  if (!secret) {
-    return Response.redirect(new URL("/", request.url), 302);
-  }
+  const accessCode = process.env.ACCESS_CODE || "";
+  const shareSecret = process.env.SHARE_SECRET || "";
+  if (!accessCode || !shareSecret) return toHome(request);
 
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
   const section = parts[0] || "";
-  const missionSlug = parts[1] || "";
+  const slug = parts[1] || "";
 
-  if (!["flashcard", "quiz", "materi"].includes(section)) {
-    return Response.redirect(new URL("/", request.url), 302);
-  }
+  if (!SECTIONS.includes(section)) return toHome(request);
 
   const cookies = getCookies(request);
-  const fullAuthExpected = await hmacHex(secret, "plego-ok");
-  const isFullAuth = cookies.plego_auth === fullAuthExpected;
+  const isFullAuth = same(cookies.plego_auth || "", await hmacHex(accessCode, "plego-ok"));
 
-  // Halaman indeks (/flashcard, /quiz, /materi) hanya boleh dibuka jika login penuh
-  if (!missionSlug) {
-    if (isFullAuth) {
-      return new Response(null, { headers: { "x-middleware-next": "1" } });
-    }
-    return Response.redirect(new URL("/", request.url), 302);
-  }
+  // Halaman daftar: hanya login penuh
+  if (!slug) return isFullAuth ? allow() : toHome(request);
 
-  // Validasi format slug agar konsisten dengan api/misi.js
-  const cleanSlug = missionSlug.replace(/[^a-zA-Z0-9_-]/g, "");
-  if (!cleanSlug || cleanSlug !== missionSlug) {
-    return Response.redirect(new URL("/", request.url), 302);
-  }
+  // Format slug harus sama dengan api/misi.js
+  if (!/^[a-zA-Z0-9_-]+$/.test(slug)) return toHome(request);
 
-  const scope = `${section}:${cleanSlug}`;
-  const expectedSig = await hmacHex(secret, `misi:${scope}`);
-  const queryToken = url.searchParams.get("token") || "";
+  // Tutor login penuh boleh membuka semua misi
+  if (isFullAuth) return allow();
 
-  // Validasi token dari URL (?token=...) lalu pasang cookie misi lewat respons 200
-  if (queryToken && queryToken === expectedSig) {
-    const cleanUrl = url.pathname;
-    const cookieVal = encodeURIComponent(`${scope}.${expectedSig}`);
-    return new Response(
-      `<!doctype html><html><head><meta charset="utf-8"><script>window.location.replace(${JSON.stringify(cleanUrl)});</script></head><body></body></html>`,
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-store",
-          "Set-Cookie": `plego_misi=${cookieVal}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`
-        }
-      }
-    );
-  }
+  // Selain itu wajib membawa token yang cocok persis dengan <tipe>:<slug> ini
+  const expected = await hmacHex(shareSecret, `misi:${section}:${slug}`);
+  const token = url.searchParams.get("token") || "";
+  if (token && same(token, expected)) return allow();
 
-  // Izinkan jika login penuh atau cookie misi cocok dengan section:cleanSlug saat ini
-  if (isFullAuth || cookies.plego_misi === `${scope}.${expectedSig}`) {
-    return new Response(null, { headers: { "x-middleware-next": "1" } });
-  }
-
-  // Jika ganti slash ke misi lain tanpa akses yang sesuai -> kembali ke /
-  return Response.redirect(new URL("/", request.url), 302);
+  return toHome(request);
 }

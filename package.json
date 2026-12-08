@@ -1,1 +1,1 @@
-{ "name": "belajar-plego", "private": true, "dependencies": { "@vercel/functions": "latest" } }
+{ "name": "belajar-plego", "private": true }

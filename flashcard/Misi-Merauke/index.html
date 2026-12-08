@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Patrol Helicopter · Flashcards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +89,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
   footer{padding:18px 20px}
 }
-#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -236,10 +237,6 @@ document.addEventListener("keydown",function(e){
 });
 render();
 </script>
-<script>
-/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
-   Siswa/orang tua yang membuka link misi tidak melihatnya. */
-fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
-</script>
+<script src="/tutor-tools.js" defer></script>
 </body>
 </html>
