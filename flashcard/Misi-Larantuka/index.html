@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesin Pemintal Benang Pintar · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Smart Thread Spinning Machine",sub:"Larantuka · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Mesin Pemintal Benang Pintar",sub:"Larantuka · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+{"en": {"q": "What is the main goal of the smart thread spinning machine control system in the Larantuka Mission?", "a": "To build a thread spinning machine that can be stopped with just one touch."}, "id": {"q": "Apa tujuan utama dari sistem kontrol mesin pemintal benang pintar pada Misi Larantuka?", "a": "Membuat mesin pemintal benang yang dapat berhenti hanya dengan satu sentuhan."}},
+{"en": {"q": "When does the smart thread spinning machine spin or work?", "a": "The machine spins when the Touch Sensor is not being touched."}, "id": {"q": "Kapan mesin pemintal benang pintar berputar atau bekerja?", "a": "Mesin berputar ketika Touch Sensor dalam kondisi tidak disentuh."}},
+{"en": {"q": "What happens to the spinning machine when the Touch Sensor is touched?", "a": "The machine stops spinning immediately."}, "id": {"q": "Apa yang terjadi pada mesin pemintal benang saat Touch Sensor disentuh?", "a": "Mesin pemintal akan langsung berhenti berputar."}},
+{"en": {"q": "Which logic is used to invert the Touch Sensor state on the spinning machine?", "a": "Logic NOT"}, "id": {"q": "Logika (logic) apa yang digunakan untuk membalikkan kondisi Touch Sensor pada mesin pemintal benang?", "a": "Logic NOT"}},
+{"en": {"q": "What is the main function of a NOT logic gate?", "a": "It inverts the input state into the opposite output state."}, "id": {"q": "Apa fungsi utama dari gerbang logika NOT?", "a": "Membalikkan kondisi input menjadi kondisi output yang sebaliknya."}},
+{"en": {"q": "If the input to a NOT logic gate is ON, the output is _____.", "a": "OFF"}, "id": {"q": "Jika kondisi input ke gerbang logika NOT adalah ON, maka kondisi output-nya menjadi _____.", "a": "OFF"}},
+{"en": {"q": "If the input to a NOT logic gate is OFF, the output is _____.", "a": "ON"}, "id": {"q": "Jika kondisi input ke gerbang logika NOT adalah OFF, maka kondisi output-nya menjadi _____.", "a": "ON"}},
+{"en": {"q": "Which component is used as the Input device in this spinning machine system?", "a": "i2 TOUCH (Touch Sensor)"}, "id": {"q": "Komponen apa yang digunakan sebagai perangkat Input pada sistem mesin pemintal ini?", "a": "i2 TOUCH (Touch Sensor)"}},
+{"en": {"q": "Which component is used as the main Output device that drives the spinning machine?", "a": "04 MOTOR"}, "id": {"q": "Komponen apa yang digunakan sebagai perangkat Output utama penggerak mesin pemintal?", "a": "04 MOTOR"}},
+{"en": {"q": "Name the logic component shown above and state its function.", "a": "Logic NOT module: it inverts the input signal (ON becomes OFF, OFF becomes ON)."}, "id": {"q": "Sebutkan nama dan fungsi dari komponen logika di atas.", "a": "Modul Logic NOT: Berfungsi membalikkan sinyal input (ON menjadi OFF, OFF menjadi ON)."}},
+{"en": {"q": "Identify the electronic component shown above.", "a": "P1 MAIN 1/O (the main board of the PLEGO system)"}, "id": {"q": "Identifikasi komponen elektronik di atas.", "a": "P1 MAIN 1/O (Mainboard utama sistem PLEGO)"}},
+{"en": {"q": "Why does the motor spin when the Touch Sensor is NOT touched?", "a": "When the sensor is not touched, the input is OFF. The NOT module inverts OFF to ON, so the motor receives current and spins."}, "id": {"q": "Mengapa motor dapat berputar ketika Touch Sensor TIDAK disentuh?", "a": "Saat sensor tidak disentuh, input bernilai OFF. Modul NOT membalikkan nilai OFF menjadi ON, sehingga motor menerima arus dan berputar."}},
+{"en": {"q": "Why does the motor stop when the Touch Sensor IS touched?", "a": "When the sensor is touched, the input is ON. The NOT module inverts ON to OFF, so current to the motor is cut and the machine stops."}, "id": {"q": "Mengapa motor berhenti berputar ketika Touch Sensor DISENTUH?", "a": "Saat sensor disentuh, input bernilai ON. Modul NOT membalikkan nilai ON menjadi OFF, sehingga arus ke motor terputus dan mesin berhenti."}},
+{"en": {"q": "Which component supplies electrical power to the whole spinning machine circuit?", "a": "Battery Pack"}, "id": {"q": "Komponen apa yang berfungsi menyuplai daya listrik ke seluruh rangkaian mesin pemintal?", "a": "Battery Pack"}},
+{"en": {"q": "State the signal flow from Input to Output in the smart spinning machine control system.", "a": "i2 TOUCH (Input) → Logic NOT module → 04 MOTOR (Output). All modules are connected through the P1 MAIN 1/O (Mainboard)."}, "id": {"q": "Sebutkan urutan alur sinyal dari Input ke Output pada sistem kontrol mesin pemintal pintar!", "a": "i2 TOUCH (Input) → Modul Logic NOT → 04 MOTOR (Output). Semua modul terhubung lewat P1 MAIN 1/O (Mainboard)."}},
+{"en": {"q": "After the spinning machine control circuit has been assembled and tested, what is the next operating step?", "a": "Mount the thread spool on the machine to start the spinning process."}, "id": {"q": "Setelah rangkaian sistem kontrol mesin pemintal selesai dirangkai dan diuji, apa langkah operasional selanjutnya?", "a": "Memasang gulungan benang pada mesin untuk memulai proses pemintalan."}}
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={"7": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"70\" y=\"35\" width=\"180\" height=\"110\" rx=\"14\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"61\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M67 82V98M73 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"241\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M247 82V98M253 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"160\" cy=\"78\" r=\"28\" fill=\"#E8B730\"/><circle cx=\"160\" cy=\"78\" r=\"16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"160\" y=\"130\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">i2 TOUCH</text></svg>", "side": "a", "id": "Modul sensor sentuh i2 TOUCH", "en": "i2 TOUCH sensor module"}, "8": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"55\" y=\"45\" width=\"170\" height=\"95\" rx=\"14\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"80\" y=\"62\" width=\"105\" height=\"42\" rx=\"18\" fill=\"#9AA4BD\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"225\" y=\"83\" width=\"48\" height=\"12\" rx=\"3\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"278\" cy=\"89\" r=\"22\" fill=\"#E8B730\"/><circle cx=\"278\" cy=\"89\" r=\"6\" fill=\"#18223F\"/><rect x=\"46\" y=\"75\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M52 84V100M58 84V100\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"140\" y=\"129\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">04 MOTOR</text></svg>", "side": "a", "id": "Modul motor 04 MOTOR", "en": "04 MOTOR module"}, "9": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"70\" y=\"30\" width=\"180\" height=\"120\" rx=\"14\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"61\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M67 82V98M73 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"241\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M247 82V98M253 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M122 62L184 90L122 118Z\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"193\" cy=\"90\" r=\"8\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M92 90H122M201 90H228\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "side": "q", "id": "Modul transparan dengan simbol gerbang logika berwarna kuning", "en": "Transparent module with a yellow logic gate symbol"}, "10": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"55\" y=\"38\" width=\"210\" height=\"104\" rx=\"14\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"46\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M52 82V98M58 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"256\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M262 82V98M268 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"95\" y=\"55\" width=\"45\" height=\"38\" rx=\"5\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"170\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"170\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"192\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"192\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"214\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"214\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><text x=\"160\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">P1 MAIN 1/O</text></svg>", "side": "q", "id": "Modul persegi panjang berlabel P1 MAIN 1/O dengan dua port konektor", "en": "Rectangular module labeled P1 MAIN 1/O with two connector ports"}, "13": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"45\" y=\"35\" width=\"170\" height=\"112\" rx=\"12\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"60\" y=\"47\" width=\"125\" height=\"24\" rx=\"10\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"185\" y=\"54\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"60\" y=\"80\" width=\"125\" height=\"24\" rx=\"10\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"185\" y=\"87\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"60\" y=\"113\" width=\"125\" height=\"24\" rx=\"10\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"185\" y=\"120\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><path d=\"M215 70C250 70 250 45 292 52\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M215 112C250 112 255 140 292 128\" fill=\"none\" stroke=\"#111\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"222\" y=\"148\" width=\"80\" height=\"24\" rx=\"6\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"262\" y=\"152\" width=\"35\" height=\"16\" rx=\"4\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><text x=\"243\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" fill=\"#18223F\">OFF</text><text x=\"280\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" fill=\"#18223F\">ON</text></svg>", "side": "a", "id": "Kotak baterai hitam dengan sakelar OFF/ON dan kabel konektor", "en": "Black battery pack with an OFF/ON switch and connector wires"}};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("th-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
