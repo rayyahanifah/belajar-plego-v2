@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Rescue Drone · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Night Rescue Drone",sub:"Dompu Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Drone Penyelamat Malam",sub:"Misi Dompu · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[{"t":"s","en":{"q":"Why does the control system of the Night Rescue Drone use OR logic (Logic OR)?","o":["So the drone only departs if the light sensor detects flashlight light AND the push button is pressed at the same time.","So the drone can depart either when the light sensor detects flashlight light OR when the push button is pressed by an officer.","So the drone shuts the system down automatically if two inputs are active at the same time.","So the drone can only be operated automatically, with no manual operation option."],"x":"Logic OR gives an ON output if one or both inputs are active, so the drone can depart through the light sensor OR the push button."},"id":{"q":"Mengapa sistem kontrol pada Drone Penyelamat Malam menggunakan logika OR (Logic OR)?","o":["Agar drone hanya berangkat jika light sensor mendeteksi cahaya senter DAN push button ditekan secara bersamaan.","Agar drone dapat berangkat baik saat light sensor mendeteksi cahaya senter ATAU saat push button ditekan oleh petugas.","Agar drone mematikan sistem secara otomatis jika ada dua input yang aktif secara bersamaan.","Agar drone hanya dapat dioperasikan secara otomatis tanpa adanya opsi pengoperasian manual."],"x":"Logic OR menghasilkan output ON jika salah satu atau kedua input aktif, sehingga drone bisa berangkat lewat light sensor ATAU push button."},"ans":[1]},{"t":"m","en":{"q":"Which components are the inputs used in the trigger control circuit of the Night Rescue Drone?","o":["A light sensor to detect the beam of a flashlight.","A push button for a manual departure command.","A sound sensor to respond to a hiker’s calling voice.","A temperature sensor to measure temperature changes in the mountain area."],"x":"The inputs of this circuit are the light sensor (flashlight light) and the push button (manual command). The sound sensor and temperature sensor are not used."},"id":{"q":"Manakah komponen input yang digunakan dalam rangkaian kontrol pemicu Drone Penyelamat Malam?","o":["Light sensor untuk mendeteksi pancaran cahaya senter.","Push button untuk perintah keberangkatan secara manual.","Sound sensor untuk merespon suara panggilan pendaki.","Temperature sensor untuk mengukur perubahan suhu di area gunung."],"x":"Input rangkaian ini adalah Light sensor (cahaya senter) dan Push button (perintah manual). Sound sensor dan Temperature sensor tidak dipakai."},"ans":[0,1]},{"t":"o","en":{"q":"Why was the Night Rescue Drone designed with two different ways to depart (automatic and manual)?","m":"With Logic OR, the drone can depart automatically when the light sensor detects the hiker’s flashlight. If the sensor detects no light, SAR officers can still send the drone manually by pressing the push button. These two paths make the system more reliable, so the search can continue."},"id":{"q":"Mengapa Drone Penyelamat Malam dirancang untuk memiliki dua cara keberangkatan yang berbeda (otomatis dan manual)?","m":"Dengan Logic OR, drone bisa berangkat otomatis saat light sensor mendeteksi cahaya senter pendaki. Jika sensor tidak mendeteksi cahaya, petugas SAR tetap bisa memberangkatkan drone secara manual dengan menekan push button. Dua jalur ini membuat sistem lebih andal dan pencarian tetap bisa berjalan."}},{"t":"s","en":{"q":"How does the drone’s departure get triggered automatically at night?","o":["The light sensor detects the beam of a flashlight, then commands the drone to depart right away.","The push button is pressed automatically by a robot with no SAR officer involved.","The drone launches automatically at certain time intervals without needing any input signal.","The drone camera detects the hiker’s movement in the dark without needing any light source."],"x":"The automatic trigger is the light sensor detecting flashlight light, then commanding the drone to depart."},"id":{"q":"Bagaimana pemicuan keberangkatan drone terjadi secara otomatis pada malam hari?","o":["Light sensor mendeteksi pancaran cahaya senter lalu memerintahkan drone untuk segera berangkat.","Push button ditekan secara otomatis oleh robot tanpa keterlibatan petugas SAR.","Drone meluncur secara otomatis setiap interval waktu tertentu tanpa perlu sinyal input.","Kamera drone mendeteksi gerakan pendaki di kegelapan tanpa membutuhkan sumber cahaya."],"x":"Pemicu otomatisnya adalah light sensor yang mendeteksi cahaya senter, lalu memerintahkan drone berangkat."},"ans":[0]},{"t":"s","en":{"q":"In the project assembly scenario, what main material do the Little Innovators use to build the physical structure or frame of the drone?","o":["LEGO bricks","Plywood sticks","Aluminum metal plates","Lightweight PVC pipes"],"x":"The drone’s physical frame is built from LEGO bricks."},"id":{"q":"Dalam skenario perakitan proyek, bahan utama apakah yang digunakan Innovator Cilik untuk membangun struktur atau kerangka fisik drone?","o":["LEGO brick","Batangan kayu lapis","Plat logam aluminium","Pipa PVC ringan"],"x":"Kerangka fisik drone dibangun dari LEGO brick."},"ans":[0]},{"t":"m","en":{"q":"Based on the Logic OR principle, which input combinations make the drone depart on its mission?","o":["The light sensor detects no light (inactive) and the push button is not pressed by the officer (inactive).","The light sensor detects flashlight light (active) and the push button is also pressed by the officer (active).","The light sensor detects no light (inactive) and the push button is pressed by the officer (active).","The light sensor detects flashlight light (active) and the push button is not pressed (inactive)."],"x":"In Logic OR, the drone departs if at least one input is active. Only when both inputs are inactive does the drone stay still."},"id":{"q":"Berdasarkan prinsip Logic OR, kombinasi kondisi input manakah yang akan menyebabkan drone berangkat menjalankan misi?","o":["Light sensor tidak mendeteksi cahaya (tidak aktif) dan push button tidak ditekan oleh petugas (tidak aktif).","Light sensor mendeteksi cahaya senter (aktif) dan push button juga ditekan oleh petugas (aktif).","Light sensor tidak mendeteksi cahaya (tidak aktif) dan push button ditekan oleh petugas (aktif).","Light sensor mendeteksi cahaya senter (aktif) dan push button tidak ditekan (tidak aktif)."],"x":"Pada Logic OR, drone berangkat jika minimal satu input aktif. Hanya kondisi ketika kedua input tidak aktif yang membuat drone diam."},"ans":[1,2,3]},{"t":"o","en":{"q":"Explain the situation SAR officers faced on Mount Tambora that required the help of the Night Rescue Drone innovation!","m":"A hiker went missing on Mount Tambora. The search took place at night, in the dark and on difficult, dangerous terrain, so SAR officers struggled to find the hiker. They needed a drone that could depart quickly, either automatically when it sees the hiker’s flashlight or manually through a button, to speed up the search."},"id":{"q":"Jelaskan situasi yang dialami petugas SAR di Gunung Tambora sehingga membutuhkan bantuan inovasi Drone Penyelamat Malam!","m":"Seorang pendaki hilang di Gunung Tambora. Pencarian dilakukan pada malam hari saat gelap dan medannya sulit serta berbahaya, sehingga petugas SAR kesulitan menemukan pendaki. Mereka butuh drone yang bisa berangkat cepat, baik otomatis saat melihat cahaya senter pendaki maupun manual lewat tombol, untuk mempercepat pencarian."}},{"t":"s","en":{"q":"Which statement best describes the general definition of OR logic (Logic OR)?","o":["Logic that automatically shuts a system down when one of its inputs receives a signal.","Logic that lets a system work if one or both of its inputs are active.","Logic that requires all inputs to be active at the same time, without exception, for the system to work.","Logic that only activates the system if all of its inputs are inactive."],"x":"Logic OR: the system works if one or both of its inputs are active."},"id":{"q":"Manakah pernyataan yang paling tepat mengenai definisi umum dari logika OR (Logic OR)?","o":["Logika yang mematikan sistem secara otomatis apabila salah satu inputnya diberikan sinyal.","Logika yang memungkinkan suatu sistem bekerja jika salah satu atau kedua inputnya aktif.","Logika yang mengharuskan seluruh input aktif secara bersamaan tanpa kecuali agar sistem bekerja.","Logika yang hanya mengaktifkan sistem jika semua inputnya berada dalam keadaan tidak aktif."],"x":"Logic OR: sistem bekerja jika salah satu atau kedua inputnya aktif."},"ans":[1]},{"t":"s","en":{"q":"Which of the following is the main benefit of using a light sensor in the night search system?","o":["The system can only work when exposed to direct sunlight.","The system automatically removes the need for a manual control button.","The system can respond directly to the glow of the hiker’s flashlight without delaying the search.","The system no longer needs battery power to move the drone."],"x":"The light sensor responds directly to the glow of the hiker’s flashlight, so the search is not delayed."},"id":{"q":"Manakah dari hal berikut yang merupakan manfaat utama dari penggunaan light sensor pada sistem pencarian malam hari?","o":["Sistem hanya dapat berfungsi ketika mendapat paparan sinar matahari langsung.","Sistem secara otomatis menghapus kebutuhan akan tombol kontrol manual.","Sistem dapat merespon secara langsung pendaran cahaya senter pendaki tanpa menunda waktu pencarian.","Sistem tidak lagi memerlukan pasokan energi baterai untuk menggerakkan drone."],"x":"Light sensor merespons langsung pendaran cahaya senter pendaki, sehingga pencarian tidak tertunda."},"ans":[2]},{"t":"m","en":{"q":"Based on the Dompu Mission scenario, what actions do the Little Innovators take to help the SAR officers?","o":["Helping design the Night Rescue Drone system using a Light Sensor and a Push Button.","Applying the Logic OR principle so the drone can depart both automatically and manually.","Replacing the entire SAR radio communication system with neon light signals.","Climbing Mount Tambora alone to search for the missing hiker directly."],"x":"The Little Innovators help design the system with a Light Sensor and a Push Button and apply Logic OR. Replacing SAR radios or climbing alone are not their actions."},"id":{"q":"Berdasarkan skenario Misi Dompu, tindakan apa saja yang dilakukan Innovator Cilik untuk membantu petugas SAR?","o":["Membantu membuat rancangan sistem Drone Penyelamat Malam menggunakan Light Sensor dan Push Button.","Menerapkan prinsip Logic OR agar drone dapat berangkat secara otomatis maupun manual.","Mengganti seluruh sistem komunikasi radio SAR dengan sinyal lampu neon.","Mendaki Gunung Tambora sendirian untuk mencari pendaki yang hilang secara langsung."],"x":"Innovator Cilik membantu merancang sistem dengan Light Sensor dan Push Button, serta menerapkan Logic OR. Mengganti radio SAR atau mendaki sendirian bukan tindakan mereka."},"ans":[0,1]}];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("tdq-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500"});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),fb2=h("div","fb "+(good?"ok":"bad"));
+      fb2.appendChild(h("b",null,good?L("right"):L("wrong")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    li.appendChild(h("span","s",g===null?L("review"):g?L("ok"):L("no")));
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("tdq-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
