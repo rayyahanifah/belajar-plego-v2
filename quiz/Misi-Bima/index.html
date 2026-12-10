@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peluncuran Roket Pintar · Kuis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F;
+  --ok:#1E7B4B; --ok-bg:#E6F4EC; --bad:#B3321F; --bad-bg:#FBEAE7;
+  --shadow:0 14px 34px rgba(24,34,63,.10);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124;
+    --ok:#6FD39B; --ok-bg:#16382B; --bad:#FF9C8C; --bad-bg:#43211F;
+    --shadow:0 14px 34px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124;
+  --ok:#6FD39B; --ok-bg:#16382B; --bad:#FF9C8C; --bad-bg:#43211F;
+  --shadow:0 14px 34px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.q{margin:0;font-size:clamp(20px,4.2vw,26px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.note{font-size:15px;font-weight:600;color:var(--soft)}
+.opts{display:flex;flex-direction:column;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.opt{position:relative;display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font-size:clamp(16px,2.8vw,18px);line-height:1.4;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--btn-line)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.mark{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--chip);font-size:15px;font-weight:800}
+.multi .mark{border-radius:8px}
+.opt:has(input:checked){border-color:var(--gold);background:var(--chip)}
+.opt:has(input:checked) .mark{background:var(--gold);color:#18223F}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.locked .opt{cursor:default}
+.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .mark,.opt.ok:has(input:checked) .mark{background:var(--ok);color:#fff}
+.opt.bad,.opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .mark,.opt.bad:has(input:checked) .mark{background:var(--bad);color:#fff}
+.opt .flag{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding-top:6px;white-space:nowrap}
+.opt.ok .flag{color:var(--ok)}.opt.bad .flag{color:var(--bad)}
+.opt .txt{flex:1 1 auto;padding-top:3px}
+textarea{width:100%;min-height:130px;resize:vertical;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;line-height:1.45}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+textarea:read-only{background:var(--chip)}
+.count{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+.fb{border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;background:var(--chip)}
+.fb b{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}.fb.key b{color:var(--gold-ink)}
+.fb.ok{background:var(--ok-bg)}.fb.bad{background:var(--bad-bg)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-main{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.score{display:flex;align-items:baseline;gap:10px}
+.score strong{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.score span{font-size:20px;font-weight:700;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rows li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;font-size:16px}
+.rows .n{flex:none;font-weight:800;min-width:28px}
+.rows .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .s{flex:none;font-weight:700;font-size:14px}
+.rows .s.ok{color:var(--ok)}.rows .s.bad{color:var(--bad)}.rows .s.open{color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn,.opt{transition:none}}
+@media (max-width:560px){
+  .panel{padding:22px 18px;border-radius:22px}
+  .big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}
+  .opt .flag{display:none}
+  footer{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · KUIS</div>
+      <h1>Peluncuran Roket Pintar</h1>
+      <div class="sub">Pilih jawabanmu, lalu tekan “Periksa jawaban”</div>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl">Soal</div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap panel" id="panel" aria-live="polite"></div>
+    <div class="wrap actions" id="actions"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+/* type: single | multi | short. c = indeks jawaban benar (mulai dari 0). */
+var Q=[
+{
+"type": "single",
+"q": "Dalam sistem peluncuran roket pintar, petugas mengaktifkan Lock Switch, namun belum menekan Push Button. Bagaimanakah kondisi roket serta alasan di baliknya?",
+"o": [
+"Roket langsung meluncur karena pengaktifan sakelar pengunci keamanan (Lock Switch) sudah cukup untuk menyalakan sistem peluncuran.",
+"Buzzer berbunyi sebagai peringatan awal, tetapi DC motor penggerak roket belum mulai berputar.",
+"Roket tetap diam karena gerbang Logic AND membutuhkan kedua input berada dalam kondisi ON untuk menghasilkan sinyal keluaran ON.",
+"Roket meluncur tetapi buzzer tidak berbunyi karena sinyal peluncuran belum terbagi oleh komponen Splitter."
+],
+"c": [
+2
+],
+"e": "Logic AND hanya menghasilkan output ON jika kedua input ON. Karena Push Button belum ditekan, output tetap OFF dan roket diam."
+},
+{
+"type": "single",
+"q": "Komponen elektronik apakah yang berfungsi membagi sinyal dari output Logic AND agar dapat menyalakan DC Motor dan Buzzer secara bersamaan?",
+"o": [
+"Lock Switch",
+"Logic OR",
+"Splitter",
+"Push Button"
+],
+"c": [
+2
+],
+"e": "Splitter membagi satu sinyal keluaran dari Logic AND menjadi dua jalur, ke DC Motor dan ke Buzzer."
+},
+{
+"type": "multi",
+"q": "Manakah dari pernyataan berikut yang menggambarkan fungsi komponen input dan output secara tepat pada Sistem Peluncuran Roket Pintar?",
+"o": [
+"Buzzer dan DC Motor bertindak sebagai komponen output sistem.",
+"Push Button berperan sebagai pemicu input eksekusi peluncuran.",
+"Logic AND berperan sebagai komponen output penghasil suara.",
+"Lock Switch berperan sebagai pemicu input keamanan utama."
+],
+"c": [
+0,
+1,
+3
+],
+"e": "Input: Lock Switch (keamanan) dan Push Button (eksekusi). Output: DC Motor dan Buzzer. Logic AND adalah pemroses sinyal, bukan penghasil suara."
+},
+{
+"type": "short",
+"q": "Mengapa sistem peluncuran roket pintar disarankan menggunakan dua pemicu input (Lock Switch dan Push Button) secara bersamaan daripada hanya mengandalkan satu tombol tunggal?",
+"key": "Dengan dua input dan Logic AND, roket hanya meluncur jika dua langkah dilakukan: Lock Switch diaktifkan dan Push Button ditekan. Ini mencegah peluncuran tidak sengaja saat satu tombol tertekan tanpa sengaja (safety interlock), sehingga peluncuran lebih aman dan terukur."
+},
+{
+"type": "single",
+"q": "Bagaimanakah prinsip kerja dasar dari komponen Logic AND dalam mengolah sinyal sirkuit?",
+"o": [
+"Menghasilkan output ON apabila minimal salah satu input yang terhubung bernilai ON.",
+"Mengubah sinyal input ON menjadi output OFF secara otomatis tanpa syarat.",
+"Menghasilkan output OFF apabila kedua input yang terhubung berada pada kondisi ON.",
+"Menghasilkan output ON hanya jika seluruh input yang terhubung bernilai ON."
+],
+"c": [
+3
+],
+"e": "Logic AND: output ON hanya jika semua input yang terhubung ON. Jawaban A menggambarkan Logic OR."
+},
+{
+"type": "multi",
+"q": "Kombinasi kondisi masukan manakah yang akan menyebabkan roket tetap diam (output OFF) pada Sistem Peluncuran Roket Pintar?",
+"o": [
+"Lock Switch dalam kondisi OFF dan Push Button dalam kondisi ON.",
+"Lock Switch dalam kondisi ON dan Push Button dalam kondisi OFF.",
+"Lock Switch dalam kondisi OFF dan Push Button dalam kondisi OFF.",
+"Lock Switch dalam kondisi ON dan Push Button dalam kondisi ON."
+],
+"c": [
+0,
+1,
+2
+],
+"e": "Roket hanya meluncur jika kedua input ON. Tiga kombinasi lain, yang memuat minimal satu input OFF, membuat output OFF dan roket diam."
+},
+{
+"type": "single",
+"q": "Manakah urutan alur sinyal yang benar dalam Sistem Peluncuran Roket Pintar dari tahap masukan hingga aktivitas keluaran?",
+"o": [
+"DC Motor & Buzzer → Splitter → Logic AND → Lock Switch & Push Button",
+"Lock Switch & Push Button → Logic AND → Splitter → DC Motor & Buzzer",
+"Logic AND → Lock Switch & Push Button → Splitter → DC Motor & Buzzer",
+"Lock Switch & Push Button → Splitter → Logic AND → DC Motor & Buzzer"
+],
+"c": [
+1
+],
+"e": "Alurnya: Input (Lock Switch dan Push Button) → Logic AND → Splitter → Output (DC Motor dan Buzzer)."
+},
+{
+"type": "short",
+"q": "Jika hanya ada satu input (misalnya Push Button) yang ditekan pada sistem peluncuran ini, jelaskan apa yang terjadi pada sinyal di Splitter dan kondisi output akhir!",
+"key": "Logic AND hanya menerima satu input ON (Lock Switch masih OFF), sehingga outputnya OFF. Splitter tidak menerima sinyal ON, jadi tidak ada sinyal yang dibagi ke dua jalur. Akibatnya DC Motor dan Buzzer tetap mati (OFF) dan roket tidak meluncur."
+},
+{
+"type": "single",
+"q": "Dalam konteks pembelajaran inovasi Misi Bima, bagaimana penerapan gerbang logika dan splitter melatih keterampilan berpikir sistematis?",
+"o": [
+"Dengan merancang bentuk fisik roket tanpa perlu memahami alur sinyal listrik di dalam papan sirkuit.",
+"Dengan mengganti seluruh sakelar kontrol manual menjadi sistem acak agar peluncuran terjadi tanpa diprediksi.",
+"Dengan menghafal urutan tombol tanpa perlu mempraktikkan susunan komponen elektronik secara langsung.",
+"Dengan menganalisis hubungan sebab-akibat antar komponen input, logika pemroses, dan keluaran terbagi dalam sebuah rangkaian terkontrol."
+],
+"c": [
+3
+],
+"e": "Berpikir sistematis berarti memahami hubungan sebab-akibat dari input, logika pemroses, sampai output dalam satu rangkaian terkontrol."
+},
+{
+"type": "multi",
+"q": "Ketika kedua input (Lock Switch dan Push Button) dalam kondisi ON, hal apa saja yang terjadi secara bersamaan pada rangkaian sirkuit peluncuran?",
+"o": [
+"DC Motor berputar untuk mensimulasikan pergerakan peluncuran roket.",
+"Logic AND menghasilkan sinyal keluaran bernilai ON.",
+"Splitter meneruskan sinyal ON ke dua jalur keluaran secara bersamaan.",
+"Buzzer mengeluarkan bunyi indikator peluncuran roket."
+],
+"c": [
+0,
+1,
+2,
+3
+],
+"e": "Kedua input ON membuat Logic AND ON, Splitter meneruskan sinyal ke dua jalur, lalu DC Motor berputar dan Buzzer berbunyi bersamaan."
+}
+];
+var MAXLEN=500,L="ABCD";
+var S,i,done;
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function init(){S=Q.map(function(){return{sel:[],txt:"",done:false,ok:false}});i=0;render()}
+function same(a,b){if(a.length!==b.length)return false;var x=a.slice().sort().join(),y=b.slice().sort().join();return x===y}
+function graded(){return Q.filter(function(q){return q.type!=="short"}).length}
+function ready(k){var q=Q[k],s=S[k];return q.type==="short"?s.txt.trim().length>0:s.sel.length>0}
+
+function render(){
+  var panel=$("panel"),act=$("actions");
+  panel.innerHTML="";act.innerHTML="";
+  if(i>=Q.length){renderResult();return}
+  var q=Q[i],s=S[i];
+  $("prog").hidden=false;
+  $("cnt").textContent=(i+1)+" / "+Q.length;
+  $("fill").style.width=Math.round((i+1)/Q.length*100)+"%";
+  panel.appendChild(el("div","tag","Soal "+String(i+1).padStart(2,"0")));
+  var h=el("h2","q",q.q);h.id="qt";panel.appendChild(h);
+
+  if(q.type==="short"){
+    panel.appendChild(el("div","note","Jawaban singkat · Tulis dengan kata-katamu sendiri"));
+    var ta=el("textarea");ta.maxLength=MAXLEN;ta.placeholder="Ketik jawaban Anda di sini...";ta.value=s.txt;ta.readOnly=s.done;
+    ta.setAttribute("aria-labelledby","qt");
+    var cn=el("span",null,s.txt.length+"/"+MAXLEN+" karakter");
+    ta.addEventListener("input",function(){s.txt=ta.value;cn.textContent=ta.value.length+"/"+MAXLEN+" karakter";syncMain()});
+    panel.appendChild(ta);
+    var row=el("div","count");row.appendChild(el("span",null,"Jawaban terbuka, tidak masuk perhitungan skor"));row.appendChild(cn);panel.appendChild(row);
+    if(s.done){var f=el("div","fb key");f.appendChild(el("b",null,"Contoh jawaban"));f.appendChild(document.createTextNode(q.key));panel.appendChild(f)}
+  }else{
+    var multi=q.type==="multi";
+    if(multi)panel.appendChild(el("div","note","Pilih semua yang sesuai"));
+    var fs=el("fieldset","opts"+(multi?" multi":"")+(s.done?" locked":""));
+    var lg=el("legend","sr","Pilihan jawaban");lg.style.cssText="position:absolute;left:-9999px";fs.appendChild(lg);
+    q.o.forEach(function(t,k){
+      var lab=el("label","opt");
+      var inp=el("input");inp.type=multi?"checkbox":"radio";inp.name="q"+i;inp.value=k;
+      inp.checked=s.sel.indexOf(k)>-1;inp.disabled=s.done;
+      var right=q.c.indexOf(k)>-1,picked=inp.checked;
+      var mk=el("span","mark",multi?(picked||(s.done&&right)?"✓":""):L[k]);
+      if(multi&&!picked&&!(s.done&&right))mk.textContent="";
+      lab.appendChild(inp);lab.appendChild(mk);lab.appendChild(el("span","txt",(multi?"":"")+t));
+      if(s.done){
+        if(right){lab.classList.add("ok");lab.appendChild(el("span","flag",picked?"✓ Benar":"✓ Jawaban benar"))}
+        else if(picked){lab.classList.add("bad");lab.appendChild(el("span","flag","✗ Kurang tepat"))}
+      }
+      inp.addEventListener("change",function(){
+        if(multi){var p=s.sel.indexOf(k);if(inp.checked&&p<0)s.sel.push(k);else if(!inp.checked&&p>-1)s.sel.splice(p,1);mk.textContent=inp.checked?"✓":""}
+        else s.sel=[k];
+        syncMain();
+      });
+      fs.appendChild(lab);
+    });
+    panel.appendChild(fs);
+    if(s.done){
+      var f=el("div","fb "+(s.ok?"ok":"bad"));
+      f.appendChild(el("b",null,s.ok?"Benar!":"Belum tepat"));
+      var ans=q.c.map(function(k){return L[k]}).join(", ");
+      f.appendChild(document.createTextNode((multi?"Jawaban yang benar: ":"Jawaban yang benar: ")+ans+". "+q.e));
+      panel.appendChild(f);
+    }
+  }
+
+  var prev=el("button","btn big b-prev","← Sebelumnya");prev.disabled=i===0;
+  prev.addEventListener("click",function(){i--;render()});
+  var main=el("button","btn big "+(s.done?"b-next":"b-main"));main.id="main";
+  main.addEventListener("click",onMain);
+  act.appendChild(prev);act.appendChild(main);
+  syncMain();
+}
+function syncMain(){
+  var m=$("main");if(!m)return;var s=S[i];
+  m.textContent=s.done?(i===Q.length-1?"Lihat hasil":"Berikutnya →"):"Periksa jawaban";
+  m.disabled=!s.done&&!ready(i);
+}
+function onMain(){
+  var q=Q[i],s=S[i];
+  if(!s.done){
+    s.done=true;
+    s.ok=q.type==="short"?false:same(s.sel,q.c);
+    render();
+    var fb=document.querySelector(".fb");if(fb)fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }else{i++;render();window.scrollTo({top:0})}
+}
+function renderResult(){
+  $("prog").hidden=true;
+  var panel=$("panel"),act=$("actions"),n=graded(),ok=0;
+  Q.forEach(function(q,k){if(q.type!=="short"&&S[k].ok)ok++});
+  panel.appendChild(el("div","tag","Hasil kuis"));
+  var sc=el("div","score");sc.appendChild(el("strong",null,String(ok)));sc.appendChild(el("span",null,"dari "+n+" soal pilihan benar"));panel.appendChild(sc);
+  var tr=el("div","track");var f=el("i");f.style.width=Math.round(ok/n*100)+"%";tr.appendChild(f);panel.appendChild(tr);
+  panel.appendChild(el("div","note","Soal jawaban singkat (nomor 4 dan 8) tidak dinilai otomatis. Bandingkan jawabanmu dengan contoh jawaban."));
+  var ul=el("ul","rows");
+  Q.forEach(function(q,k){
+    var li=el("li");li.appendChild(el("span","n",String(k+1)));li.appendChild(el("span","t",q.q));
+    var st=q.type==="short"?["open","Jawaban terbuka"]:(S[k].ok?["ok","✓ Benar"]:["bad","✗ Kurang tepat"]);
+    li.appendChild(el("span","s "+st[0],st[1]));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var go=function(){i=k;render();window.scrollTo({top:0})};
+    li.addEventListener("click",go);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+    ul.appendChild(li);
+  });
+  panel.appendChild(ul);
+  var again=el("button","btn big b-main","Ulangi kuis");again.addEventListener("click",function(){init();window.scrollTo({top:0})});
+  act.appendChild(again);
+}
+init();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
