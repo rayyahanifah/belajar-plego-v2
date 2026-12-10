@@ -11,7 +11,8 @@ const MISI = [
   { slug: "Misi-RajaAmpat", judul: "Treasure Hunter Robot", misi: "Mission Raja Ampat", komponen: ["Conductivity Sensor", "Motor DC"],    usia: "5-7 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Larantuka", judul: "Smart Thread Spinning Machine", misi: "Mission Larantuka", komponen: ["Touch Sensor", "Logic NOT", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Dompu", judul: "Night Rescue Drone", misi: "Mission Dompu", komponen: ["Light Sensor", "Push Button", "Logic OR" , "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
-  { slug: "Misi-Bima", judul: "Smart Rocket Launcher", misi: "Mission Bima", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true }
+  { slug: "Misi-Bima", judul: "Smart Rocket Launcher", misi: "Mission Bima", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Buton", judul: "Smart Asphalt Conveyor", misi: "Mission Buton", komponen: ["IR Sensor", "Logic NOT", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");

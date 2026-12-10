@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konveyor Aspal Otomatis · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Automatic Conveyor",sub:"Buton · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Konveyor Otomatis",sub:"Buton · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+{"en": {"q": "What is the main purpose of building the automatic conveyor system in the Buton Mission?", "a": "To carry asphalt sacks and stop the conveyor automatically when a sack reaches the end and passes the IR Sensor."}, "id": {"q": "Apa tujuan utama dari pembuatan sistem konveyor otomatis pada Misi Buton?", "a": "Membawa karung aspal dan menghentikan konveyor secara otomatis ketika karung mencapai ujung dan melewati IR Sensor."}},
+{"en": {"q": "Which component is used as the input to detect an asphalt sack on the conveyor?", "a": "IR Sensor (Infrared Sensor)"}, "id": {"q": "Komponen apa yang digunakan sebagai input untuk mendeteksi keberadaan karung aspal di konveyor?", "a": "IR Sensor (Infrared Sensor)"}},
+{"en": {"q": "How does the IR Sensor detect an asphalt sack or another object in front of it?", "a": "The IR Sensor detects objects in front of it by emitting infrared light and receiving the reflection."}, "id": {"q": "Bagaimana IR Sensor mendeteksi karung aspal atau benda lain di depannya?", "a": "IR Sensor mendeteksi benda di depannya dengan memancarkan dan menerima pantulan cahaya inframerah."}},
+{"en": {"q": "Which component acts as the main driving output of the automatic conveyor system?", "a": "Motor (DC Motor)"}, "id": {"q": "Komponen apa yang bertindak sebagai output penggerak utama pada sistem konveyor otomatis?", "a": "Motor (DC Motor)"}},
+{"en": {"q": "Which logic module is used to invert the signal from the IR Sensor to the conveyor motor?", "a": "Logic NOT"}, "id": {"q": "Modul logika apa yang digunakan untuk membalik sinyal dari IR Sensor ke motor konveyor?", "a": "Logic NOT"}},
+{"en": {"q": "What is the main function of the Logic NOT module in an electronic circuit?", "a": "Logic NOT inverts the input signal state into the opposite state on the output (for example ON becomes OFF, or the reverse)."}, "id": {"q": "Apa fungsi utama dari modul Logic NOT dalam suatu rangkaian elektronik?", "a": "Logic NOT membalikkan kondisi sinyal input menjadi kondisi sebaliknya pada sinyal output (misalnya ON menjadi OFF, atau sebaliknya)."}},
+{"en": {"q": "What are the IR Sensor signal and the conveyor motor status when no asphalt sack is detected?", "a": "The IR Sensor input is OFF (0), so Logic NOT turns the signal ON (1) and the conveyor motor keeps running."}, "id": {"q": "Bagaimana kondisi sinyal IR Sensor dan status motor konveyor ketika tidak ada karung aspal yang terdeteksi?", "a": "Input IR Sensor berada dalam kondisi OFF (0), sehingga Logic NOT mengubah sinyal menjadi ON (1) dan motor konveyor tetap berjalan."}},
+{"en": {"q": "What are the IR Sensor signal and the conveyor motor status when an asphalt sack is detected in front of the sensor?", "a": "The IR Sensor input is ON (1), so Logic NOT turns the signal OFF (0) and the conveyor motor stops."}, "id": {"q": "Bagaimana kondisi sinyal IR Sensor dan status motor konveyor ketika karung aspal terdeteksi di depan sensor?", "a": "Input IR Sensor berada dalam kondisi ON (1), sehingga Logic NOT mengubah sinyal menjadi OFF (0) dan motor konveyor berhenti."}},
+{"en": {"q": "Why is the Logic NOT module essential for the conveyor to stop when an asphalt sack is detected?", "a": "Without Logic NOT, the IR Sensor would send an ON signal when it detects a sack, which would switch the motor on instead of stopping it."}, "id": {"q": "Mengapa modul Logic NOT sangat diperlukan agar konveyor berhenti saat karung aspal terdeteksi?", "a": "Tanpa Logic NOT, IR Sensor akan mengirim sinyal ON saat mendeteksi karung, yang justru akan menyalakan motor bukannya menghentikannya."}},
+{"en": {"q": "A sensor that detects objects in front of it using reflected infrared light is called an _____.", "a": "IR Sensor"}, "id": {"q": "Sensor yang dapat mendeteksi benda di depannya menggunakan pantulan sinar inframerah disebut _____.", "a": "IR Sensor"}},
+{"en": {"q": "A control logic that inverts an ON input into an OFF output is called _____ logic.", "a": "NOT"}, "id": {"q": "Logika kontrol yang membalikkan kondisi sinyal input ON menjadi output OFF dinamakan logika _____.", "a": "NOT"}},
+{"en": {"q": "How are the modules connected in the Buton Mission automatic conveyor circuit?", "a": "IR Sensor (Input) → Logic NOT (Processor) → Motor (Output)"}, "id": {"q": "Bagaimana alur hubungan antar modul dalam rangkaian konveyor otomatis Misi Buton?", "a": "IR Sensor (Input) → Logic NOT (Pemproses) → Motor (Output)"}},
+{"en": {"q": "Identify the module in the picture and state its role in the automatic conveyor system.", "a": "IR Sensor module: it detects asphalt sacks passing the end of the conveyor by emitting infrared light."}, "id": {"q": "Identifikasi modul pada gambar dan sebutkan perannya dalam sistem konveyor otomatis.", "a": "Modul IR Sensor: Berfungsi mendeteksi karung aspal yang melewati ujung konveyor dengan memancarkan cahaya inframerah."}},
+{"en": {"q": "Identify the module in the picture and explain how it processes the signal.", "a": "Logic NOT module: it inverts the input signal (ON becomes OFF, OFF becomes ON) so the conveyor motor stops when the IR Sensor detects an object."}, "id": {"q": "Identifikasi modul pada gambar dan jelaskan cara kerja pemrosesan sinyalnya.", "a": "Modul Logic NOT: Membalik sinyal input (ON menjadi OFF, OFF menjadi ON) agar motor konveyor berhenti saat IR Sensor aktif mendeteksi objek."}},
+{"en": {"q": "What is the name of this module and what is its role in the conveyor automation system?", "a": "Motor module: it is the mechanical output that turns the conveyor belt when it receives an ON signal from the logic circuit."}, "id": {"q": "Apa nama modul ini dan apa perannya pada sistem otomatisasi konveyor?", "a": "Modul Motor: Berfungsi sebagai output mekanis yang memutar belt konveyor saat menerima sinyal ON dari rangkaian logika."}},
+{"en": {"q": "Identify this main module and state its function in assembling the system.", "a": "Main I/O module (P1): it is the main hub connecting input, logic and output components, and distributes power."}, "id": {"q": "Identifikasi modul utama ini dan sebutkan fungsinya dalam merangkai sistem.", "a": "Modul Main I/O (P1): Berfungsi sebagai hub utama penghubung antar komponen input, logika, dan output serta penyalur daya."}},
+{"en": {"q": "Based on the two system conditions below, what happens to the conveyor motor when an asphalt sack blocks the sensor?", "a": "When a sack blocks the sensor, the sensor is ON (1). Logic NOT inverts the signal to OFF (0), so the conveyor motor stops (OFF)."}, "id": {"q": "Berdasarkan prinsip kerja dua kondisi sistem di bawah ini, apa yang terjadi pada motor konveyor ketika karung aspal menghalangi sensor?", "a": "Ketika karung menghalangi sensor, sensor bernilai ON (1). Sinyal dibalik oleh Logic NOT menjadi OFF (0), sehingga motor konveyor berhenti (OFF)."}},
+{"en": {"q": "Where must the IR Sensor be placed on the physical asphalt conveyor?", "a": "At the end of the conveyor near the transport truck area, so the conveyor stops right before a sack falls off or piles up."}, "id": {"q": "Di posisi manakah IR Sensor harus diletakkan pada konstruksi fisik konveyor aspal?", "a": "Di bagian ujung konveyor mendekati area truk pengangkut, agar konveyor langsung berhenti sebelum karung terjatuh atau menumpuk."}},
+{"en": {"q": "What danger can occur if the asphalt conveyor has no automatic stopping system when a sack reaches the end?", "a": "Asphalt sacks can keep being pushed until they fall off the conveyor, get damaged, pile up, or endanger workers."}, "id": {"q": "Apa bahaya yang dapat terjadi jika konveyor aspal tidak memiliki sistem penghentian otomatis saat karung mencapai ujung?", "a": "Karung aspal dapat terus terdorong hingga terjatuh dari konveyor, rusak, menumpuk, atau membahayakan pekerja."}},
+{"en": {"q": "What is the main advantage of an automatic IR Sensor system compared with operating the conveyor manually?", "a": "It improves work efficiency, prevents accidents or damage to goods, and reduces dependence on workers stopping it by hand."}, "id": {"q": "Apa keuntungan utama penggunaan sistem otomatis berbasis IR Sensor dibandingkan pengoperasian konveyor secara manual?", "a": "Meningkatkan efisiensi kerja, mencegah kecelakaan atau kerusakan barang, dan mengurangi ketergantungan pada penghentian manual oleh pekerja."}}
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={"12": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"70\" y=\"35\" width=\"180\" height=\"110\" rx=\"14\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"61\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M67 82V98M73 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"241\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M247 82V98M253 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"125\" cy=\"76\" r=\"20\" fill=\"#18223F\"/><circle cx=\"125\" cy=\"76\" r=\"9\" fill=\"#D9483B\"/><circle cx=\"195\" cy=\"76\" r=\"20\" fill=\"#18223F\"/><circle cx=\"195\" cy=\"76\" r=\"9\" fill=\"#7B849C\"/><text x=\"160\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">i9 IR</text></svg>", "side": "q", "id": "Modul IR i9 putih dengan dua lensa inframerah", "en": "White i9 IR module with two infrared lenses"}, "13": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"70\" y=\"30\" width=\"180\" height=\"120\" rx=\"14\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"61\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M67 82V98M73 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"241\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M247 82V98M253 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M122 70L162 90L122 110Z\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"168\" cy=\"90\" r=\"6\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M92 90H122M174 90H228\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "side": "q", "id": "Modul transparan dengan simbol gerbang logika NOT berwarna kuning", "en": "Transparent module with a yellow NOT logic gate symbol"}, "14": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"55\" y=\"45\" width=\"170\" height=\"95\" rx=\"14\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"80\" y=\"62\" width=\"105\" height=\"42\" rx=\"18\" fill=\"#9AA4BD\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"225\" y=\"83\" width=\"48\" height=\"12\" rx=\"3\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"278\" cy=\"89\" r=\"22\" fill=\"#E8B730\"/><circle cx=\"278\" cy=\"89\" r=\"6\" fill=\"#18223F\"/><rect x=\"46\" y=\"75\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M52 84V100M58 84V100\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"140\" y=\"129\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">04 MOTOR</text></svg>", "side": "q", "id": "Modul motor 04 MOTOR dengan poros logam", "en": "04 MOTOR module with a metal shaft"}, "15": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"55\" y=\"38\" width=\"210\" height=\"104\" rx=\"14\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"46\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M52 82V98M58 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"256\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M262 82V98M268 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"95\" y=\"55\" width=\"45\" height=\"38\" rx=\"5\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"170\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"170\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"192\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"192\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"214\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"214\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><text x=\"160\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">P1 MAIN I/O</text></svg>", "side": "q", "id": "Modul pengendali utama P1 MAIN I/O dengan dua port", "en": "P1 MAIN I/O main controller module with two ports"}, "16": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><text x=\"14\" y=\"18\" text-anchor=\"start\" font-size=\"12\" fill=\"#18223F\">Kondisi 1: tidak ada karung</text><rect x=\"14\" y=\"26\" width=\"52\" height=\"28\" rx=\"8\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"40\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">OFF</text><path d=\"M68 40H92\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M92 20L132 40L92 60Z\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"138\" cy=\"40\" r=\"6\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M144 40H168\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"168\" y=\"26\" width=\"52\" height=\"28\" rx=\"8\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"194\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">ON</text><path d=\"M222 40H240\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"256\" cy=\"40\" r=\"8\" fill=\"#E8B730\"/><circle cx=\"256\" cy=\"40\" r=\"8\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"2.5\"/><text x=\"272\" y=\"45\" text-anchor=\"start\" font-size=\"11\" fill=\"#18223F\">Jalan</text><path d=\"M12 88H308\" fill=\"none\" stroke=\"#C3C8D4\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"14\" y=\"106\" text-anchor=\"start\" font-size=\"12\" fill=\"#18223F\">Kondisi 2: karung menghalangi</text><rect x=\"14\" y=\"114\" width=\"52\" height=\"28\" rx=\"8\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"40\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">ON</text><path d=\"M68 128H92\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M92 108L132 128L92 148Z\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"138\" cy=\"128\" r=\"6\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M144 128H168\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"168\" y=\"114\" width=\"52\" height=\"28\" rx=\"8\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"194\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">OFF</text><path d=\"M222 128H240\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"256\" cy=\"128\" r=\"8\" fill=\"#fff\"/><circle cx=\"256\" cy=\"128\" r=\"8\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"2.5\"/><text x=\"272\" y=\"133\" text-anchor=\"start\" font-size=\"11\" fill=\"#18223F\">Berhenti</text></svg>", "side": "q", "id": "Diagram dua kondisi: tanpa karung motor jalan, dengan karung motor berhenti", "en": "Two-condition diagram: no sack and the motor runs, a sack and the motor stops"}};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("th-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
