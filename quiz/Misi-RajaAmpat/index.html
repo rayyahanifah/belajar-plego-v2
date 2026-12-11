@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Treasure Hunter Robot · Quiz</title>
+<title>Robot Pemburu Harta Karun · Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,6 +67,8 @@ textarea:disabled{opacity:.85}
 .fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
 .fb b{display:block;font-size:17px;margin-bottom:4px}
 .fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
 .fb p{margin:0;font-size:16px;color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
@@ -86,6 +88,7 @@ textarea:disabled{opacity:.85}
 .li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
 .li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
 .li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
@@ -125,53 +128,33 @@ var UI={
  en:{title:"Treasure Hunter Robot",sub:"Raja Ampat Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
   one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
   check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
-  right:"Correct!",wrong:"Not quite.",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
   yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
   result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
   m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
  id:{title:"Robot Pemburu Harta Karun",sub:"Misi Raja Ampat · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
   one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
   check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
-  right:"Benar!",wrong:"Belum tepat.",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
   yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
   result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
   m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
 };
 var Q=[
-{t:"s",ans:[1],
- id:{q:"Apa tujuan utama dari pembuatan robot dalam proyek \u201cMisi Raja Ampat: Treasure Hunter Robot\u201d?",o:["Membuat kapal selam berawak untuk membawa peneliti menyelam ke palung laut Raja Ampat.","Membangun robot yang menggunakan sensor untuk mendeteksi harta karun berbahan logam yang tersembunyi di dasar laut.","Mengukur kadar garam dan suhu air laut secara berkala di perairan Raja Ampat.","Menangkap dan mengelompokkan berbagai jenis spesies ikan secara otomatis."],x:"Misi robot ini adalah menjelajahi dasar laut dan mendeteksi harta karun logam yang tersembunyi menggunakan sensor."},
- en:{q:"What is the main goal of building the robot in the \u201cRaja Ampat Mission: Treasure Hunter Robot\u201d project?",o:["Building a crewed submarine to take researchers diving into the Raja Ampat ocean trench.","Building a robot that uses sensors to detect hidden metal treasure on the seabed.","Regularly measuring the salinity and temperature of seawater in Raja Ampat waters.","Automatically catching and sorting different species of fish."],x:"The robot\u2019s mission is to explore the seabed and detect hidden metal treasure using sensors."}},
-{t:"s",ans:[2],
- id:{q:"Bagaimana cara kerja Sensor Konduktivitas (Conductivity Sensor) dalam mengidentifikasi harta karun berupa logam?",o:["Sensor mengukur berat jenis objek yang ada di dalam kotak harta karun.","Sensor memancarkan gelombang inframerah untuk menembus pasir dasar laut.","Sensor mendeteksi konduktivitas saat penjepit buaya (alligator clips) menyentuh objek logam, lalu mengirimkan sinyal.","Sensor merespons warna kuning keemasan dari koin harta karun secara visual."],x:"Logam menghantarkan listrik. Saat penjepit buaya menyentuh logam, rangkaian tertutup dan sensor mengirimkan sinyal."},
- en:{q:"How does the Conductivity Sensor identify metal treasure?",o:["The sensor measures the density of the objects inside the treasure box.","The sensor emits infrared waves to penetrate the seabed sand.","The sensor detects conductivity when the alligator clips touch a metal object, then sends a signal.","The sensor visually responds to the golden-yellow color of the treasure coins."],x:"Metal conducts electricity. When the alligator clips touch metal, the circuit closes and the sensor sends a signal."}},
-{t:"s",ans:[1],
- id:{q:"Komponen manakah yang bertugas menghasilkan pergerakan mekanis pada Treasure Hunter Robot?",o:["Conductivity Sensor","DC Motor","Buzzer","Push Button"],x:"DC Motor mengubah energi listrik menjadi gerakan putar yang menggerakkan robot."},
- en:{q:"Which component produces the mechanical movement in the Treasure Hunter Robot?",o:["Conductivity Sensor","DC Motor","Buzzer","Push Button"],x:"The DC Motor turns electrical energy into rotational motion that moves the robot."}},
-{t:"s",ans:[1],
- id:{q:"Apa peran utama dari komponen Buzzer saat robot berhasil menemukan objek yang dicari?",o:["Memancarkan sinyal radio ke stasiun penerima di permukaan air.","Mengeluarkan suara peringatan untuk memberi tahu bahwa sensor telah mendeteksi kondisi target.","Mengatur kecepatan putaran motor listrik secara otomatis.","Menyerap daya listrik berlebih agar rangkaian robot tidak mengalami korsleting."],x:"Buzzer adalah perangkat keluaran (output) yang membunyikan peringatan saat sensor mendeteksi target."},
- en:{q:"What is the main role of the Buzzer when the robot finds the object it is looking for?",o:["Sending a radio signal to a receiving station on the water surface.","Making a warning sound to signal that the sensor has detected the target condition.","Automatically controlling the rotation speed of the electric motor.","Absorbing excess electrical power so the robot circuit does not short-circuit."],x:"The Buzzer is an output device that sounds an alert when the sensor detects the target."}},
-{t:"m",ans:[0,1,2],
- id:{q:"Berdasarkan materi proyek \u201cTreasure Hunter Robot\u201d, kemampuan (Future Skills) apa saja yang dikembangkan oleh para inovator cilik?",o:["Literasi Teknologi","Problem Solving","Berpikir Sistematis","Keterampilan Menyelam Bebas (Free Diving)"],x:"Literasi Teknologi: siswa mempelajari prinsip kerja sensor, motor, dan indikator suara. Problem Solving: siswa memecahkan masalah eksplorasi bawah laut lewat robot otomatis. Berpikir Sistematis: siswa memahami alur kerja dari masukan sensor hingga keluaran robot. Menyelam bebas tidak dilatih dalam proyek ini."},
- en:{q:"Based on the \u201cTreasure Hunter Robot\u201d project, which Future Skills do the little innovators develop?",o:["Technology Literacy","Problem Solving","Systematic Thinking","Free Diving Skills"],x:"Technology Literacy: students learn how sensors, motors, and sound indicators work. Problem Solving: students solve an underwater exploration problem with an automatic robot. Systematic Thinking: students understand the flow from sensor input to robot output. Free diving is not trained in this project."}},
-{t:"m",ans:[0,2],
- id:{q:"Manakah dari pernyataan berikut yang BENAR mengenai sistem penginderaan pada robot pencari harta karun ini?",o:["Sensor Konduktivitas mendeteksi logam melalui kontak dengan penjepit buaya (alligator clips).","Buzzer akan berbunyi secara terus-menerus meskipun penjepit buaya tidak menyentuh benda apa pun.","Buzzer aktif dan berbunyi secara otomatis setelah menerima sinyal dari modul sensor.","Conductivity Sensor dapat mendeteksi keberadaan logam dari jarak jauh tanpa perlu sentuhan."],x:"Yang benar: sensor mendeteksi logam lewat sentuhan penjepit buaya, dan Buzzer berbunyi setelah menerima sinyal sensor. Buzzer tidak berbunyi terus-menerus, dan sensor tidak bisa mendeteksi logam tanpa sentuhan."},
- en:{q:"Which of the following statements are TRUE about the sensing system of this treasure-hunting robot?",o:["The Conductivity Sensor detects metal through contact with the alligator clips.","The Buzzer sounds continuously even when the alligator clips touch nothing.","The Buzzer activates and sounds automatically after receiving a signal from the sensor module.","The Conductivity Sensor can detect metal from a distance without any touch."],x:"True: the sensor detects metal through the alligator clips\u2019 touch, and the Buzzer sounds after it receives the sensor\u2019s signal. The Buzzer does not sound continuously, and the sensor cannot detect metal without touch."}},
-{t:"o",
- id:{q:"Mengapa eksplorasi dasar laut untuk menemukan harta karun memerlukan bantuan robot yang dilengkapi sensor otomatis?",m:"Dasar laut berisi pasir, batu, dan rintangan tersembunyi yang menutupi harta karun dari pandangan, sehingga sulit dicari secara manual. Robot dengan sensor otomatis bisa mendeteksi logam lewat konduktivitas dan memberi tanda dengan Buzzer tanpa harus melihat harta karunnya."},
- en:{q:"Why does exploring the seabed for treasure need a robot equipped with an automatic sensor?",m:"The seabed contains sand, rocks, and hidden obstacles that hide treasure from view, so searching by hand is difficult. A robot with an automatic sensor can detect metal through conductivity and signal it with the Buzzer without having to see the treasure."}},
-{t:"s",ans:[2],
- id:{q:"Bagaimanakah urutan alur kerja sistem kontrol pada robot saat berhasil mengidentifikasi koin harta karun?",o:["DC Motor berhenti \u2192 Penjepit buaya meleleh \u2192 Buzzer menyalakan lampu \u2192 Sinyal dikirim.","Sensor Konduktivitas memancar suara \u2192 Koin logam bergerak \u2192 Penjepit buaya menangkap koin \u2192 Buzzer mati.","Penjepit buaya menyentuh koin logam \u2192 Sensor Konduktivitas mendeteksi aliran arus \u2192 Sinyal dikirim \u2192 Buzzer berbunyi.","Buzzer berbunyi \u2192 Sinyal dikirim \u2192 Penjepit buaya menyentuh koin logam \u2192 Sensor Konduktivitas aktif."],x:"Alurnya selalu masukan \u2192 proses \u2192 keluaran: sentuhan pada logam, sensor mendeteksi arus, sinyal dikirim, lalu Buzzer berbunyi."},
- en:{q:"What is the sequence of the robot\u2019s control system when it successfully identifies a treasure coin?",o:["DC Motor stops \u2192 Alligator clips melt \u2192 Buzzer turns on a light \u2192 Signal is sent.","Conductivity Sensor makes a sound \u2192 Metal coin moves \u2192 Alligator clips catch the coin \u2192 Buzzer turns off.","Alligator clips touch the metal coin \u2192 Conductivity Sensor detects current flow \u2192 Signal is sent \u2192 Buzzer sounds.","Buzzer sounds \u2192 Signal is sent \u2192 Alligator clips touch the metal coin \u2192 Conductivity Sensor activates."],x:"The flow is always input \u2192 process \u2192 output: touch on metal, sensor detects current, signal is sent, then the Buzzer sounds."}},
-{t:"o",
- id:{q:"Jelaskan hubungan kerja antara Sensor Konduktivitas dan Buzzer saat target kondisi terdeteksi!",m:"Saat penjepit buaya menyentuh logam, rangkaian tertutup dan Sensor Konduktivitas (perangkat masukan) mendeteksi aliran arus. Sensor lalu mengirim sinyal ke Buzzer (perangkat keluaran), sehingga Buzzer berbunyi untuk memberi tahu pengguna."},
- en:{q:"Explain how the Conductivity Sensor and the Buzzer work together when the target condition is detected!",m:"When the alligator clips touch metal, the circuit closes and the Conductivity Sensor (input device) detects current flow. The sensor then sends a signal to the Buzzer (output device), so the Buzzer sounds to notify the user."}},
-{t:"s",ans:[3],
- id:{q:"Dalam proyek Misi Raja Ampat ini, siapakah nama karakter ilmuwan cilik yang menyapa dan mengajak kita menjelajah?",o:["Raja","Innovator","Plego","Astra"],x:"Astra adalah karakter pemandu dalam Raja Ampat Innovator Series."},
- en:{q:"In this Raja Ampat Mission project, what is the name of the little scientist character who greets us and invites us to explore?",o:["Raja","Innovator","Plego","Astra"],x:"Astra is the guide character in the Raja Ampat Innovator Series."}}
+{"t": "s", "ans": [1], "id": {"q": "Apa tujuan utama dari pembuatan robot dalam proyek “Misi Raja Ampat: Treasure Hunter Robot”?", "o": ["Membuat kapal selam berawak untuk membawa peneliti menyelam ke palung laut Raja Ampat.", "Membangun robot yang menggunakan sensor untuk mendeteksi harta karun berbahan logam yang tersembunyi di dasar laut.", "Mengukur kadar garam dan suhu air laut secara berkala di perairan Raja Ampat.", "Menangkap dan mengelompokkan berbagai jenis spesies ikan secara otomatis."], "x": "Misi robot ini adalah menjelajahi dasar laut dan mendeteksi harta karun logam yang tersembunyi menggunakan sensor."}, "en": {"q": "What is the main goal of building the robot in the “Raja Ampat Mission: Treasure Hunter Robot” project?", "o": ["Building a crewed submarine to take researchers diving into the Raja Ampat ocean trench.", "Building a robot that uses sensors to detect hidden metal treasure on the seabed.", "Regularly measuring the salinity and temperature of seawater in Raja Ampat waters.", "Automatically catching and sorting different species of fish."], "x": "The robot’s mission is to explore the seabed and detect hidden metal treasure using sensors."}},
+{"t": "s", "ans": [2], "id": {"q": "Bagaimana cara kerja Sensor Konduktivitas (Conductivity Sensor) dalam mengidentifikasi harta karun berupa logam?", "o": ["Sensor mengukur berat jenis objek yang ada di dalam kotak harta karun.", "Sensor memancarkan gelombang inframerah untuk menembus pasir dasar laut.", "Sensor mendeteksi konduktivitas saat penjepit buaya (alligator clips) menyentuh objek logam, lalu mengirimkan sinyal.", "Sensor merespons warna kuning keemasan dari koin harta karun secara visual."], "x": "Logam menghantarkan listrik. Saat penjepit buaya menyentuh logam, rangkaian tertutup dan sensor mengirimkan sinyal."}, "en": {"q": "How does the Conductivity Sensor identify metal treasure?", "o": ["The sensor measures the density of the objects inside the treasure box.", "The sensor emits infrared waves to penetrate the seabed sand.", "The sensor detects conductivity when the alligator clips touch a metal object, then sends a signal.", "The sensor visually responds to the golden-yellow color of the treasure coins."], "x": "Metal conducts electricity. When the alligator clips touch metal, the circuit closes and the sensor sends a signal."}},
+{"t": "s", "ans": [1], "id": {"q": "Komponen manakah yang bertugas menghasilkan pergerakan mekanis pada Treasure Hunter Robot?", "o": ["Conductivity Sensor", "DC Motor", "Buzzer", "Push Button"], "x": "DC Motor mengubah energi listrik menjadi gerakan putar yang menggerakkan robot."}, "en": {"q": "Which component produces the mechanical movement in the Treasure Hunter Robot?", "o": ["Conductivity Sensor", "DC Motor", "Buzzer", "Push Button"], "x": "The DC Motor turns electrical energy into rotational motion that moves the robot."}},
+{"t": "s", "ans": [1], "id": {"q": "Apa peran utama dari komponen Buzzer saat robot berhasil menemukan objek yang dicari?", "o": ["Memancarkan sinyal radio ke stasiun penerima di permukaan air.", "Mengeluarkan suara peringatan untuk memberi tahu bahwa sensor telah mendeteksi kondisi target.", "Mengatur kecepatan putaran motor listrik secara otomatis.", "Menyerap daya listrik berlebih agar rangkaian robot tidak mengalami korsleting."], "x": "Buzzer adalah perangkat keluaran (output) yang membunyikan peringatan saat sensor mendeteksi target."}, "en": {"q": "What is the main role of the Buzzer when the robot finds the object it is looking for?", "o": ["Sending a radio signal to a receiving station on the water surface.", "Making a warning sound to signal that the sensor has detected the target condition.", "Automatically controlling the rotation speed of the electric motor.", "Absorbing excess electrical power so the robot circuit does not short-circuit."], "x": "The Buzzer is an output device that sounds an alert when the sensor detects the target."}},
+{"t": "m", "ans": [0, 1, 2], "id": {"q": "Berdasarkan materi proyek “Treasure Hunter Robot”, kemampuan (Future Skills) apa saja yang dikembangkan oleh para inovator cilik?", "o": ["Literasi Teknologi", "Problem Solving", "Berpikir Sistematis", "Keterampilan Menyelam Bebas (Free Diving)"], "x": "Literasi Teknologi: siswa mempelajari prinsip kerja sensor, motor, dan indikator suara. Problem Solving: siswa memecahkan masalah eksplorasi bawah laut lewat robot otomatis. Berpikir Sistematis: siswa memahami alur kerja dari masukan sensor hingga keluaran robot. Menyelam bebas tidak dilatih dalam proyek ini."}, "en": {"q": "Based on the “Treasure Hunter Robot” project, which Future Skills do the little innovators develop?", "o": ["Technology Literacy", "Problem Solving", "Systematic Thinking", "Free Diving Skills"], "x": "Technology Literacy: students learn how sensors, motors, and sound indicators work. Problem Solving: students solve an underwater exploration problem with an automatic robot. Systematic Thinking: students understand the flow from sensor input to robot output. Free diving is not trained in this project."}},
+{"t": "m", "ans": [0, 2], "id": {"q": "Manakah dari pernyataan berikut yang BENAR mengenai sistem penginderaan pada robot pencari harta karun ini?", "o": ["Sensor Konduktivitas mendeteksi logam melalui kontak dengan penjepit buaya (alligator clips).", "Buzzer akan berbunyi secara terus-menerus meskipun penjepit buaya tidak menyentuh benda apa pun.", "Buzzer aktif dan berbunyi secara otomatis setelah menerima sinyal dari modul sensor.", "Conductivity Sensor dapat mendeteksi keberadaan logam dari jarak jauh tanpa perlu sentuhan."], "x": "Yang benar: sensor mendeteksi logam lewat sentuhan penjepit buaya, dan Buzzer berbunyi setelah menerima sinyal sensor. Buzzer tidak berbunyi terus-menerus, dan sensor tidak bisa mendeteksi logam tanpa sentuhan."}, "en": {"q": "Which of the following statements are TRUE about the sensing system of this treasure-hunting robot?", "o": ["The Conductivity Sensor detects metal through contact with the alligator clips.", "The Buzzer sounds continuously even when the alligator clips touch nothing.", "The Buzzer activates and sounds automatically after receiving a signal from the sensor module.", "The Conductivity Sensor can detect metal from a distance without any touch."], "x": "True: the sensor detects metal through the alligator clips’ touch, and the Buzzer sounds after it receives the sensor’s signal. The Buzzer does not sound continuously, and the sensor cannot detect metal without touch."}},
+{"t": "o", "id": {"q": "Mengapa eksplorasi dasar laut untuk menemukan harta karun memerlukan bantuan robot yang dilengkapi sensor otomatis?", "m": "Dasar laut berisi pasir, batu, dan rintangan tersembunyi yang menutupi harta karun dari pandangan, sehingga sulit dicari secara manual. Robot dengan sensor otomatis bisa mendeteksi logam lewat konduktivitas dan memberi tanda dengan Buzzer tanpa harus melihat harta karunnya."}, "en": {"q": "Why does exploring the seabed for treasure need a robot equipped with an automatic sensor?", "m": "The seabed contains sand, rocks, and hidden obstacles that hide treasure from view, so searching by hand is difficult. A robot with an automatic sensor can detect metal through conductivity and signal it with the Buzzer without having to see the treasure."}},
+{"t": "s", "ans": [2], "id": {"q": "Bagaimanakah urutan alur kerja sistem kontrol pada robot saat berhasil mengidentifikasi koin harta karun?", "o": ["DC Motor berhenti → Penjepit buaya meleleh → Buzzer menyalakan lampu → Sinyal dikirim.", "Sensor Konduktivitas memancar suara → Koin logam bergerak → Penjepit buaya menangkap koin → Buzzer mati.", "Penjepit buaya menyentuh koin logam → Sensor Konduktivitas mendeteksi aliran arus → Sinyal dikirim → Buzzer berbunyi.", "Buzzer berbunyi → Sinyal dikirim → Penjepit buaya menyentuh koin logam → Sensor Konduktivitas aktif."], "x": "Alurnya selalu masukan → proses → keluaran: sentuhan pada logam, sensor mendeteksi arus, sinyal dikirim, lalu Buzzer berbunyi."}, "en": {"q": "What is the sequence of the robot’s control system when it successfully identifies a treasure coin?", "o": ["DC Motor stops → Alligator clips melt → Buzzer turns on a light → Signal is sent.", "Conductivity Sensor makes a sound → Metal coin moves → Alligator clips catch the coin → Buzzer turns off.", "Alligator clips touch the metal coin → Conductivity Sensor detects current flow → Signal is sent → Buzzer sounds.", "Buzzer sounds → Signal is sent → Alligator clips touch the metal coin → Conductivity Sensor activates."], "x": "The flow is always input → process → output: touch on metal, sensor detects current, signal is sent, then the Buzzer sounds."}},
+{"t": "o", "id": {"q": "Jelaskan hubungan kerja antara Sensor Konduktivitas dan Buzzer saat target kondisi terdeteksi!", "m": "Saat penjepit buaya menyentuh logam, rangkaian tertutup dan Sensor Konduktivitas (perangkat masukan) mendeteksi aliran arus. Sensor lalu mengirim sinyal ke Buzzer (perangkat keluaran), sehingga Buzzer berbunyi untuk memberi tahu pengguna."}, "en": {"q": "Explain how the Conductivity Sensor and the Buzzer work together when the target condition is detected!", "m": "When the alligator clips touch metal, the circuit closes and the Conductivity Sensor (input device) detects current flow. The sensor then sends a signal to the Buzzer (output device), so the Buzzer sounds to notify the user."}},
+{"t": "s", "ans": [3], "id": {"q": "Dalam proyek Misi Raja Ampat ini, siapakah nama karakter ilmuwan cilik yang menyapa dan mengajak kita menjelajah?", "o": ["Raja", "Innovator", "Plego", "Astra"], "x": "Astra adalah karakter pemandu dalam Raja Ampat Innovator Series."}, "en": {"q": "In this Raja Ampat Mission project, what is the name of the little scientist character who greets us and invites us to explore?", "o": ["Raja", "Innovator", "Plego", "Astra"], "x": "Astra is the guide character in the Raja Ampat Innovator Series."}}
 ];
 var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
 var lang="id",pos=0,view="quiz",sel,txt,done;
-try{var sv=localStorage.getItem("thq-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
 var $=function(id){return document.getElementById(id)};
 function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
@@ -203,7 +186,7 @@ function render(){
   if(q.t==="o"){
     var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
     var tc=h("div","tc",txt[pos].length+" / 500");
-    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500"});
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
     card.appendChild(ta);card.appendChild(tc);
     if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
   }else{
@@ -233,8 +216,25 @@ function render(){
     });
     card.appendChild(list);
     if(lock){
-      var good=ok(pos),fb2=h("div","fb "+(good?"ok":"bad"));
-      fb2.appendChild(h("b",null,good?L("right"):L("wrong")));
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
       fb2.appendChild(h("p",null,d.x));
       card.appendChild(fb2);
     }
@@ -270,7 +270,13 @@ function renderResult(body,acts){
       t.appendChild(h("small",null,L("model")+": "+q[lang].m));
     }
     li.appendChild(t);
-    li.appendChild(h("span","s",g===null?L("review"):g?L("ok"):L("no")));
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
     list.appendChild(li);
   });
   card.appendChild(list);
@@ -279,7 +285,7 @@ function renderResult(body,acts){
   again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
   acts.appendChild(again);
 }
-function setLang(l){lang=l;try{localStorage.setItem("thq-lang",l)}catch(e){}render()}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
 $("l-id").addEventListener("click",function(){setLang("id")});
 $("l-en").addEventListener("click",function(){setLang("en")});
 reset();render();

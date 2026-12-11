@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spice Conveyor · Flashcards</title>
+<title>Konveyor Rempah · Flashcards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;lette
 .tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
 .back .tag{color:var(--gold)}
 .ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
-.text{font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
 .back .text{font-weight:600;color:#fff}
 .hint{font-size:16px;font-weight:600;color:var(--soft)}
 .back .hint{color:var(--navy-soft)}
@@ -89,6 +89,8 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
   footer{padding:18px 20px}
 }
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
 </style>
 </head>
 <body>
@@ -112,18 +114,20 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     </div>
 
     <div class="wrap stage">
-      <button class="flipcard" id="card" aria-label="Flip card">
+      <button class="flipcard" id="card">
         <div class="inner">
           <div class="face front">
             <div class="row">
               <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
               <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
             </div>
+            <div class="pic" id="pq" role="img" hidden></div>
             <div class="text" id="q"></div>
             <div class="hint" data-i="tapFlip"></div>
           </div>
           <div class="face back">
             <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
             <div class="text" id="a"></div>
             <div class="hint" data-i="tapBack"></div>
           </div>
@@ -176,8 +180,11 @@ var DECK=[
 {"en": {"q": "What is the primary mission objective in the Spice Conveyor project?", "a": "To construct a touch-activated conveyor using a Touch Sensor and DC Motor to transport spice sacks to a boat."}, "id": {"q": "Apa tujuan utama misi pada proyek Konveyor Rempah?", "a": "Membuat konveyor yang aktif saat disentuh, memakai Touch Sensor dan Motor DC, untuk mengangkut karung rempah ke kapal."}}
 ];
 
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={};
+
 var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
-try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
 var $=function(id){return document.getElementById(id)};
 var card=$("card");
 
@@ -186,9 +193,17 @@ function render(){
   document.documentElement.lang=lang;
   document.title=UI[lang].title+" · Flashcards";
   Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
-  card.setAttribute("aria-label",UI[lang].aria);
+  card.setAttribute("title",UI[lang].aria);
   $("q").textContent=d.q;
   $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
   $("num").textContent=String(order[pos]+1).padStart(2,"0");
   $("cnt").textContent=(pos+1)+" / "+n;
   $("fill").style.width=Math.round((pos+1)/n*100)+"%";
@@ -209,7 +224,7 @@ function go(delta){
 function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
 function setLang(l){
   lang=l;
-  try{localStorage.setItem("th-lang",l)}catch(e){}
+  try{localStorage.setItem("plego-lang",l)}catch(e){}
   render();
 }
 

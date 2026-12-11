@@ -88,6 +88,7 @@ textarea:disabled{opacity:.85}
 .li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
 .li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
 .li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
@@ -153,7 +154,7 @@ var Q=[
 ];
 var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
 var lang="id",pos=0,view="quiz",sel,txt,done;
-try{var sv=localStorage.getItem("thq-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
 var $=function(id){return document.getElementById(id)};
 function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
@@ -272,6 +273,10 @@ function renderResult(body,acts){
     var lab=g===null?L("review"):g?L("ok"):L("no");
     if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
     li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
     list.appendChild(li);
   });
   card.appendChild(list);
@@ -280,7 +285,7 @@ function renderResult(body,acts){
   again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
   acts.appendChild(again);
 }
-function setLang(l){lang=l;try{localStorage.setItem("thq-lang",l)}catch(e){}render()}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
 $("l-id").addEventListener("click",function(){setLang("id")});
 $("l-en").addEventListener("click",function(){setLang("en")});
 reset();render();
