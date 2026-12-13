@@ -259,6 +259,6 @@ render();
    Siswa/orang tua yang membuka link misi tidak melihatnya. */
 fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
 </script>
-<script src="tutor-tools.js" defer ></script>
+<script src="/tutor-tools.js" defer></script>
 </body>
 </html>
