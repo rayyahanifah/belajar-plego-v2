@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurir Kopi · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.text{white-space:pre-line}.text.long{font-size:clamp(14px,3.3vw,17px);line-height:1.35}.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+#tutor-nav{padding:0}#tutor-nav[hidden]{display:none}#tutor-nav a{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}#tutor-nav a:hover{color:var(--ink);text-decoration:underline}#tutor-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Coffee Courier",sub:"Ruteng · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Kurir Kopi",sub:"Ruteng · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+{"en": {"q": "Where does the Coffee Courier and Gate Barrier Mission take place?", "a": "Ruteng, Flores"}, "id": {"q": "Di daerah mana latar tempat berlangsungnya Misi Kurir Kopi dan Palang Gerbang?", "a": "Ruteng, Flores"}},
+{"en": {"q": "What is the main problem faced by coffee farmers in Ruteng, Flores?", "a": "Carrying the harvested coffee sacks one by one from the gate post to the warehouse is very tiring."}, "id": {"q": "Apa masalah utama yang dihadapi oleh para petani kopi di Ruteng, Flores?", "a": "Mengangkut karung kopi hasil panen satu per satu dari pos gerbang menuju gudang sangat melelahkan."}},
+{"en": {"q": "What automation solution did the Little Innovators build to help the farmers in Ruteng?", "a": "A Coffee Delivery Robot (Coffee Courier Rover) and a motorized Gate Barrier with a Push Button."}, "id": {"q": "Solusi otomatisasi apa yang dibuat oleh Inovator Cilik untuk membantu petani di Ruteng?", "a": "Robot Pengantar Kopi (Rover Kurir Kopi) dan Palang Gerbang bermotor dengan Push Button."}},
+{"en": {"q": "Which sensor does the rover use to detect a closed gate barrier?", "a": "Ultrasonic Sensor"}, "id": {"q": "Sensor apa yang digunakan oleh rover untuk mendeteksi palang gerbang yang tertutup?", "a": "Ultrasonic Sensor"}},
+{"en": {"q": "How does the rover respond when it detects a closed gate barrier?", "a": "The rover stops automatically right in front of the gate barrier."}, "id": {"q": "Bagaimana respon rover ketika mendeteksi palang gerbang dalam keadaan tertutup?", "a": "Rover berhenti secara otomatis tepat di depan palang gerbang."}},
+{"en": {"q": "Which input component is pressed manually to open the gate barrier?", "a": "Push Button"}, "id": {"q": "Komponen input apa yang ditekan secara manual untuk membuka palang gerbang?", "a": "Push Button"}},
+{"en": {"q": "When does the rover continue its journey after stopping at the gate?", "a": "After the Push Button is pressed and the gate barrier opens."}, "id": {"q": "Kapan rover melanjutkan perjalanannya setelah berhenti di depan gerbang?", "a": "Setelah Push Button ditekan dan palang gerbang terbuka."}},
+{"en": {"q": "Which sensor at the drop-off point stops the rover when it arrives at the destination warehouse?", "a": "Touch Sensor"}, "id": {"q": "Sensor apa yang berada di titik drop-off untuk menghentikan perjalanan rover saat tiba di gudang tujuan?", "a": "Touch Sensor"}},
+{"en": {"q": "Why does the rover stop automatically in the situation shown in the picture?", "a": "Because the rover's Ultrasonic Sensor detects an obstacle: the closed gate barrier."}, "id": {"q": "Mengapa rover berhenti otomatis pada situasi yang ditunjukkan pada gambar?", "a": "Karena Ultrasonic Sensor pada rover mendeteksi rintangan berupa palang gerbang yang sedang tertutup."}},
+{"en": {"q": "What event lets the barrier lift and the rover drive on again, as shown in the picture?", "a": "The Push Button was pressed to open the barrier, clearing the path so the rover can drive on to the drop-off point."}, "id": {"q": "Peristiwa apa yang terjadi sehingga palang terangkat dan rover dapat kembali melaju, seperti pada gambar?", "a": "Push Button telah ditekan untuk membuka palang, membebaskan jalur sehingga rover dapat melaju menuju titik drop-off."}},
+{"en": {"q": "What is the main role of the '04 MOTOR' module in the gate barrier and rover system?", "a": "It is an Output component that turns electrical energy into mechanical motion (turning the rover's wheels and lifting the gate barrier)."}, "id": {"q": "Apa peran utama modul '04 MOTOR' dalam sistem palang gerbang dan rover?", "a": "Sebagai komponen Output yang mengubah energi listrik menjadi gerakan mekanis (memutar roda rover dan menaikkan palang gerbang)."}},
+{"en": {"q": "What is the function of the P1 MAIN I/O module in the PLEGO robotic system?", "a": "It is the main controller module that connects and processes signals from Input components to Output components."}, "id": {"q": "Apa fungsi dari modul P1 MAIN I/O pada sistem robotik PLEGO?", "a": "Sebagai modul pengontrol utama yang menghubungkan dan memproses sinyal dari komponen Input ke komponen Output."}},
+{"en": {"q": "What is the main function of the battery box in the robot's electronic circuit?", "a": "It provides and supplies the electrical power needed to run the controller module, sensors and motors."}, "id": {"q": "Apa fungsi utama komponen tempat baterai (battery box) pada rangkaian elektronika robot?", "a": "Menyediakan dan menyuplai sumber daya listrik untuk mengoperasikan modul pengontrol, sensor, dan motor."}},
+{"en": {"q": "Which sensor is mounted on the upper front of the rover in this coffee delivery robot?", "a": "Ultrasonic Sensor (it detects distance and obstacles in front of the robot)."}, "id": {"q": "Sensor apa yang terpasang di bagian depan atas rover pada rakitan robot pengantar kopi ini?", "a": "Ultrasonic Sensor (berfungsi mendeteksi jarak dan rintangan di depan robot)."}},
+{"en": {"q": "Why does the coffee delivery robot need a sensor to stop in front of the gate barrier?", "a": "To prevent collisions with the gate, keep the delivery safe, and provide access control before entering the warehouse."}, "id": {"q": "Mengapa robot pengantar kopi perlu menggunakan sensor untuk berhenti di depan palang gerbang?", "a": "Untuk mencegah tabrakan dengan gerbang, memastikan keamanan pengiriman, dan memberikan kontrol akses sebelum memasuki gudang."}},
+{"en": {"q": "Which components are classified as Input modules in the Ruteng Mission?", "a": "Push Button, Ultrasonic Sensor, and Touch Sensor."}, "id": {"q": "Komponen apa saja yang dikategorikan sebagai modul Input pada Misi Ruteng ini?", "a": "Push Button, Ultrasonic Sensor, dan Touch Sensor."}},
+{"en": {"q": "Which component acts as the main Output in the Ruteng Mission?", "a": "Motor (04 Motor module)."}, "id": {"q": "Komponen apa yang bertindak sebagai Output utama pada Misi Ruteng ini?", "a": "Motor (Modul 04 Motor)."}},
+{"en": {"q": "What is the difference in role between the Push Button and the Touch Sensor in this mission?", "a": "The Push Button is triggered manually by a person to open the gate, while the Touch Sensor is triggered by the rover bumping or touching it at the destination."}, "id": {"q": "Apa perbedaan peran antara Push Button dan Touch Sensor dalam misi ini?", "a": "Push Button dipicu manual oleh manusia untuk membuka gerbang, sedangkan Touch Sensor dipicu oleh benturan/sentuhan rover saat sampai di titik tujuan."}},
+{"en": {"q": "Which 21st-century skills (Future Skills) do students learn by solving the Ruteng Mission problem?", "a": "Systematic Thinking, Problem Solving, and Basic Technology Literacy."}, "id": {"q": "Keterampilan abad 21 (Future Skills) apa saja yang dipelajari siswa melalui pemecahan masalah dalam Misi Ruteng?", "a": "Berpikir Sistematis, Problem Solving, dan Literasi Dasar Teknologi."}},
+{"en": {"q": "What is the complete working sequence (algorithm) of the Coffee Courier Rover's delivery, from start to the drop-off point?", "a": "1. The rover drives carrying the coffee.\n2. The Ultrasonic Sensor detects the closed barrier → the rover stops.\n3. The Push Button is pressed → the gate motor opens the barrier.\n4. The rover drives on again.\n5. The rover presses the Touch Sensor at the drop-off point → the rover stops at the warehouse."}, "id": {"q": "Bagaimana urutan kerja lengkap (algoritma) pengiriman kopi oleh Rover Kurir Kopi dari awal hingga titik drop-off?", "a": "1. Rover melaju membawa kopi.\n2. Ultrasonic Sensor mendeteksi palang tertutup → Rover berhenti.\n3. Push Button ditekan → Motor gerbang membuka palang.\n4. Rover melaju kembali.\n5. Rover menekan Touch Sensor di titik drop-off → Rover berhenti di gudang."}}
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={"8": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><path d=\"M10 150H310\" fill=\"none\" stroke=\"#9AA4BD\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"108\" width=\"86\" height=\"34\" rx=\"8\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"146\" r=\"11\" fill=\"#18223F\"/><circle cx=\"36\" cy=\"146\" r=\"4\" fill=\"#fff\"/><circle cx=\"86\" cy=\"146\" r=\"11\" fill=\"#18223F\"/><circle cx=\"86\" cy=\"146\" r=\"4\" fill=\"#fff\"/><rect x=\"26\" y=\"94\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"32\" y=\"86\" width=\"32\" height=\"10\" rx=\"3\" fill=\"#8B5E34\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"88\" y=\"96\" width=\"22\" height=\"14\" rx=\"3\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"94\" cy=\"103\" r=\"3.5\" fill=\"#18223F\"/><circle cx=\"105\" cy=\"103\" r=\"3.5\" fill=\"#18223F\"/><rect x=\"226\" y=\"60\" width=\"14\" height=\"80\" rx=\"3\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"212\" y=\"128\" width=\"42\" height=\"14\" rx=\"3\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"134\" y=\"62\" width=\"100\" height=\"12\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M142 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M162 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M182 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M202 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M222 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M112 98H132\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M118 88Q134 98 118 108\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M124 82Q146 98 124 114\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" fill=\"#D9483B\">STOP</text><text x=\"236\" y=\"172\" text-anchor=\"middle\" font-size=\"1\" fill=\"#18223F\"></text></svg>", "side": "q", "id": "Rover berhenti di depan palang gerbang yang tertutup", "en": "The rover stopped in front of the closed gate barrier"}, "9": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><path d=\"M10 150H310\" fill=\"none\" stroke=\"#9AA4BD\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"88\" y=\"60\" width=\"14\" height=\"80\" rx=\"3\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"74\" y=\"128\" width=\"42\" height=\"14\" rx=\"3\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><path d=\"M95 66L95 18\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M95 66L95 18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"130\" y=\"108\" width=\"86\" height=\"34\" rx=\"8\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"148\" cy=\"146\" r=\"11\" fill=\"#18223F\"/><circle cx=\"148\" cy=\"146\" r=\"4\" fill=\"#fff\"/><circle cx=\"198\" cy=\"146\" r=\"11\" fill=\"#18223F\"/><circle cx=\"198\" cy=\"146\" r=\"4\" fill=\"#fff\"/><rect x=\"138\" y=\"94\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"144\" y=\"86\" width=\"32\" height=\"10\" rx=\"3\" fill=\"#8B5E34\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"200\" y=\"96\" width=\"22\" height=\"14\" rx=\"3\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"206\" cy=\"103\" r=\"3.5\" fill=\"#18223F\"/><circle cx=\"217\" cy=\"103\" r=\"3.5\" fill=\"#18223F\"/><path d=\"M222 98H246M238 90L248 98L238 106\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"256\" y=\"92\" width=\"50\" height=\"58\" rx=\"4\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"262\" y=\"98\" width=\"38\" height=\"14\" rx=\"3\" fill=\"#8B5E34\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"281\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" fill=\"#18223F\">DROP</text><text x=\"60\" y=\"172\" text-anchor=\"middle\" font-size=\"1\" fill=\"#18223F\"></text></svg>", "side": "q", "id": "Palang gerbang terbuka dan rover melaju menuju titik drop-off", "en": "The gate barrier is open and the rover drives toward the drop-off point"}, "10": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"55\" y=\"45\" width=\"170\" height=\"95\" rx=\"14\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"80\" y=\"62\" width=\"105\" height=\"42\" rx=\"18\" fill=\"#9AA4BD\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"225\" y=\"83\" width=\"48\" height=\"12\" rx=\"3\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"278\" cy=\"89\" r=\"22\" fill=\"#E8B730\"/><circle cx=\"278\" cy=\"89\" r=\"6\" fill=\"#18223F\"/><rect x=\"46\" y=\"75\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M52 84V100M58 84V100\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"140\" y=\"128\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">04 MOTOR</text></svg>", "side": "q", "id": "Modul 04 MOTOR dengan motor dan roda kuning", "en": "The 04 MOTOR module with a motor and a yellow wheel"}, "11": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"55\" y=\"38\" width=\"210\" height=\"104\" rx=\"14\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"46\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M52 82V98M58 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"256\" y=\"73\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M262 82V98M268 82V98\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"95\" y=\"55\" width=\"45\" height=\"38\" rx=\"5\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"170\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"170\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"192\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"192\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"214\" cy=\"63\" r=\"5\" fill=\"#E8B730\"/><circle cx=\"214\" cy=\"84\" r=\"5\" fill=\"#E8B730\"/><text x=\"160\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" fill=\"#18223F\">P1 MAIN I/O</text></svg>", "side": "q", "id": "Modul P1 MAIN I/O", "en": "The P1 MAIN I/O module"}, "12": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"90\" y=\"48\" width=\"140\" height=\"84\" rx=\"12\" fill=\"#3A4363\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"104\" y=\"60\" width=\"112\" height=\"60\" rx=\"8\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"112\" y=\"70\" width=\"26\" height=\"40\" rx=\"4\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"146\" y=\"70\" width=\"26\" height=\"40\" rx=\"4\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"180\" y=\"70\" width=\"26\" height=\"40\" rx=\"4\" fill=\"#E8B730\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"230\" y=\"80\" width=\"12\" height=\"24\" rx=\"3\" fill=\"#7B849C\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M242 92H282Q296 92 296 110V140\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 92H60Q46 92 46 110V140\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" fill=\"#18223F\">BATTERY</text></svg>", "side": "q", "id": "Tempat baterai dengan kabel penyambung", "en": "A battery box with connecting wire"}, "13": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><path d=\"M10 150H310\" fill=\"none\" stroke=\"#9AA4BD\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"100\" y=\"108\" width=\"86\" height=\"34\" rx=\"8\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"118\" cy=\"146\" r=\"11\" fill=\"#18223F\"/><circle cx=\"118\" cy=\"146\" r=\"4\" fill=\"#fff\"/><circle cx=\"168\" cy=\"146\" r=\"11\" fill=\"#18223F\"/><circle cx=\"168\" cy=\"146\" r=\"4\" fill=\"#fff\"/><rect x=\"108\" y=\"94\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"114\" y=\"86\" width=\"32\" height=\"10\" rx=\"3\" fill=\"#8B5E34\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"170\" y=\"96\" width=\"22\" height=\"14\" rx=\"3\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"176\" cy=\"103\" r=\"3.5\" fill=\"#18223F\"/><circle cx=\"187\" cy=\"103\" r=\"3.5\" fill=\"#18223F\"/><path d=\"M222 84H238\" fill=\"none\" stroke=\"#9AA4BD\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M232 76Q246 84 232 92\" fill=\"none\" stroke=\"#9AA4BD\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M240 70Q258 84 240 98\" fill=\"none\" stroke=\"#9AA4BD\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"272\" y=\"60\" width=\"14\" height=\"80\" rx=\"3\" fill=\"#18223F\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"258\" y=\"128\" width=\"42\" height=\"14\" rx=\"3\" fill=\"#7B849C\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"180\" y=\"62\" width=\"100\" height=\"12\" rx=\"3\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M188 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M208 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M228 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M248 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><path d=\"M268 62l10 12\" stroke=\"#D9483B\" stroke-width=\"5\"/><text x=\"190\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" fill=\"#18223F\">Ultrasonic Sensor</text><path d=\"M200 38L196 78\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "side": "q", "id": "Robot rover kurir kopi dengan sensor ultrasonik di depan atas", "en": "The coffee courier rover with the ultrasonic sensor on the upper front"}};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  $("a").classList.toggle("long",d.a.length>150);
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("th-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script>
+/* Link "Daftar misi" hanya tampil untuk tutor yang sudah login.
+   Siswa/orang tua yang membuka link misi tidak melihatnya. */
+fetch('/api/login',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){document.getElementById('tutor-nav').hidden=false}}).catch(function(){});
+</script>
+<script src="tutor-tools.js" defer ></script>
+</body>
+</html>

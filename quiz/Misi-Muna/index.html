@@ -5,86 +5,71 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Konveyor Otomatis · Kuis</title>
+<title>Kereta Penjelajah Kabori · Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
-  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
-  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F;
-  --ok:#1E7B4B; --ok-bg:#E6F4EC; --bad:#B3321F; --bad-bg:#FBEAE7;
-  --shadow:0 14px 34px rgba(24,34,63,.10);
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
-    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
-    --gold-ink:#E8B730; --navy:#0A1124;
-    --ok:#6FD39B; --ok-bg:#16382B; --bad:#FF9C8C; --bad-bg:#43211F;
-    --shadow:0 14px 34px rgba(0,0,0,.35); color-scheme:dark;
-  }
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
 }
-:root[data-theme="dark"]{
-  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
-  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
-  --gold-ink:#E8B730; --navy:#0A1124;
-  --ok:#6FD39B; --ok-bg:#16382B; --bad:#FF9C8C; --bad-bg:#43211F;
-  --shadow:0 14px 34px rgba(0,0,0,.35); color-scheme:dark;
-}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
 .page{display:flex;flex-direction:column;min-height:100vh}
-.bar-top{display:flex;height:10px}
-.bar-top i{display:block}
-.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
-.bar-top i:last-child{flex:1;background:var(--navy)}
-main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:36px 20px 44px}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
 .head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
-h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
 .sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
 .lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
 .lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
 .lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
-.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{width:100%;max-width:760px}
 .meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
-.meta .cnt{font-size:18px;font-weight:700}
-.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
 .track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
-.q{margin:0;font-size:clamp(20px,4.2vw,26px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
-.note{font-size:15px;font-weight:600;color:var(--soft)}
-.opts{display:flex;flex-direction:column;gap:10px;border:0;margin:0;padding:0;min-width:0}
-.opt{position:relative;display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font-size:clamp(16px,2.8vw,18px);line-height:1.4;transition:border-color .12s,background .12s}
-.opt:hover{border-color:var(--btn-line)}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.mark{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--chip);font-size:15px;font-weight:800}
-.multi .mark{border-radius:8px}
-.opt:has(input:checked){border-color:var(--gold);background:var(--chip)}
-.opt:has(input:checked) .mark{background:var(--gold);color:#18223F}
-.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
-.locked .opt{cursor:default}
-.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
-.opt.ok .mark,.opt.ok:has(input:checked) .mark{background:var(--ok);color:#fff}
-.opt.bad,.opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-bg)}
-.opt.bad .mark,.opt.bad:has(input:checked) .mark{background:var(--bad);color:#fff}
-.opt .flag{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding-top:6px;white-space:nowrap}
-.opt.ok .flag{color:var(--ok)}.opt.bad .flag{color:var(--bad)}
-.opt .txt{flex:1 1 auto;padding-top:3px}
-textarea{width:100%;min-height:130px;resize:vertical;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;line-height:1.45}
-textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
-textarea:read-only{background:var(--chip)}
-.count{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
-.fb{border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;background:var(--chip)}
-.fb b{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
-.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}.fb.key b{color:var(--gold-ink)}
-.fb.ok{background:var(--ok-bg)}.fb.bad{background:var(--bad-bg)}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
 .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
@@ -92,29 +77,24 @@ textarea:read-only{background:var(--chip)}
 .btn:disabled{cursor:not-allowed;opacity:.4}
 .big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
 .b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
-.b-main{border:0;background:var(--gold);color:#18223F}
+.b-chk{border:0;background:var(--gold);color:#18223F}
 .b-next{border:0;background:var(--navy);color:#fff}
 :root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
-.score{display:flex;align-items:baseline;gap:10px}
-.score strong{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.score span{font-size:20px;font-weight:700;color:var(--muted)}
-.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rows li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;font-size:16px}
-.rows .n{flex:none;font-weight:800;min-width:28px}
-.rows .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rows .s{flex:none;font-weight:700;font-size:14px}
-.rows .s.ok{color:var(--ok)}.rows .s.bad{color:var(--bad)}.rows .s.open{color:var(--soft)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
 .logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
-@media (prefers-reduced-motion:reduce){.track i,.btn,.opt{transition:none}}
-@media (max-width:560px){
-  .panel{padding:22px 18px;border-radius:22px}
-  .big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}
-  .opt .flag{display:none}
-  footer{padding:18px 20px}
-}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
 </style>
 </head>
 <body>
@@ -122,20 +102,20 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   <div class="bar-top"><i></i><i></i></div>
   <main>
     <div class="head">
-      <div class="eyebrow" id="eyebrow"></div>
-      <h1 id="h1"></h1>
-      <div class="sub" id="sub"></div>
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
     </div>
     <div class="lang" role="group" aria-label="Language / Bahasa">
       <button id="l-id" aria-pressed="true">Indonesia</button>
       <button id="l-en" aria-pressed="false">English</button>
     </div>
     <div class="wrap" id="prog">
-      <div class="meta"><div class="lbl" id="lbl"></div><div class="cnt" id="cnt"></div></div>
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
       <div class="track"><i id="fill"></i></div>
     </div>
-    <div class="wrap panel" id="panel" aria-live="polite"></div>
-    <div class="wrap actions" id="actions"></div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
   </main>
   <footer>
     <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
@@ -144,344 +124,160 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 </div>
 
 <script>
-/* type: single | multi | short. c = indeks jawaban benar (mulai dari 0). */
-var Q=[
-{
-"type": "single",
-"c": [
-2
-],
-"q": "Dalam proyek Kereta Penjelajah Kabori, sistem kontrol menggunakan gerbang logika AND untuk menggabungkan dua sakelar. Manakah syarat utama agar kereta dapat mulai berjalan?",
-"o": [
-"Cukup mengaktifkan Lock Switch di pos penjaga tanpa perlu menekan Push Button di dalam kereta.",
-"Kereta akan otomatis berjalan begitu catu daya baterai dihubungkan tanpa memerlukan pengaktifan sakelar.",
-"Kedua sakelar, yaitu Lock Switch di pos penjaga dan Push Button di kereta, harus aktif secara bersamaan.",
-"Push Button di dalam kereta ditekan saat Lock Switch di pos penjaga dalam kondisi mati."
-],
-"e": "Logic AND hanya menghasilkan keluaran ON jika semua masukan ON, jadi Lock Switch dan Push Button harus aktif bersamaan.",
-"en": {
-"q": "In the Kabori Explorer Train project, the control system uses an AND logic gate to combine two switches. What is the main requirement for the train to start moving?",
-"o": [
-"Just activating the Lock Switch at the guard post, without pressing the Push Button inside the train.",
-"The train runs automatically as soon as the battery is connected, with no switch needed.",
-"Both switches, the Lock Switch at the guard post and the Push Button on the train, must be active at the same time.",
-"The Push Button inside the train is pressed while the Lock Switch at the guard post is off."
-],
-"e": "Logic AND only gives an ON output if all inputs are ON, so the Lock Switch and the Push Button must both be active at the same time."
-}
-},
-{
-"type": "single",
-"c": [
-0
-],
-"q": "Seorang petugas di pos penjaga telah mengaktifkan Lock Switch, tetapi penumpang di dalam kereta belum menekan Push Button. Apakah yang terjadi pada Kereta Penjelajah Kabori?",
-"o": [
-"Kereta tetap diam karena salah satu input pada gerbang logika AND masih bernilai OFF.",
-"Kereta langsung berjalan karena sakelar utama di pos penjaga sudah diaktifkan.",
-"Kereta bergerak mundur secara otomatis menuju stasiun awal.",
-"Kereta bergerak perlahan hanya sampai pertengahan lintasan."
-],
-"e": "Input Push Button masih OFF, jadi Logic AND menghasilkan keluaran OFF dan kereta tetap diam.",
-"en": {
-"q": "A guard at the guard post has activated the Lock Switch, but the passenger inside the train has not yet pressed the Push Button. What happens to the Kabori Explorer Train?",
-"o": [
-"The train stays still because one input of the AND logic gate is still OFF.",
-"The train starts at once because the main switch at the guard post is active.",
-"The train automatically moves backward to the starting station.",
-"The train moves slowly only up to the middle of the track."
-],
-"e": "The Push Button input is still OFF, so Logic AND outputs OFF and the train stays still."
-}
-},
-{
-"type": "multi",
-"c": [
-0,
-1
-],
-"q": "Komponen manakah yang berfungsi sebagai sinyal masukan (input) dalam rangkaian sistem kontrol Kereta Penjelajah Kabori? (Pilih semua jawaban yang benar)",
-"o": [
-"Lock Switch (i4 LOCK) di pos penjaga",
-"Push Button di dalam kereta penjelajah",
-"Kotak baterai (Power Supply)",
-"Motor penggerak (O4 MOTOR)"
-],
-"e": "Input berasal dari Lock Switch dan Push Button. Baterai adalah sumber daya, sedangkan motor adalah output.",
-"en": {
-"q": "Which components act as input signals in the Kabori Explorer Train control circuit? (Select all correct answers)",
-"o": [
-"Lock Switch (i4 LOCK) at the guard post",
-"Push Button inside the explorer train",
-"Battery box (Power Supply)",
-"Drive motor (O4 MOTOR)"
-],
-"e": "The inputs come from the Lock Switch and the Push Button. The battery is the power source and the motor is the output."
-}
-},
-{
-"type": "short",
-"q": "Mengapa sistem pengoperasian Kereta Penjelajah Kabori dirancang menggunakan dua sakelar input (Lock Switch dari petugas dan Push Button dari penumpang) sebelum kereta dapat berjalan?",
-"key": "Dengan Logic AND, kereta hanya berjalan jika petugas mengaktifkan Lock Switch dan penumpang menekan Push Button. Dua syarat ini menjadi pengaman: petugas memastikan jalur aman, penumpang memastikan siap berangkat, sehingga kereta tidak berjalan secara tidak sengaja dan perjalanan lebih aman dan terkendali.",
-"en": {
-"q": "Why is the Kabori Explorer Train operating system designed with two input switches (the guard's Lock Switch and the passenger's Push Button) before the train can move?",
-"key": "With Logic AND, the train only moves when the guard activates the Lock Switch and the passenger presses the Push Button. The two conditions act as a safeguard: the guard confirms the track is safe and the passenger confirms they are ready, so the train cannot start by accident and the trip is safer and more controlled."
-}
-},
-{
-"type": "single",
-"c": [
-3
-],
-"q": "Jika sebuah modul Logic Element dipasang dengan kondisi Input 1 = ON dan Input 2 = ON, bagaimanakah status sinyal pada Output modul tersebut?",
-"o": [
-"Output menjadi terputus (short circuit).",
-"Output bernilai OFF (mati).",
-"Output berganti-ganti antara ON dan OFF.",
-"Output bernilai ON (aktif)."
-],
-"e": "Pada Logic AND, jika kedua input ON maka output ON.",
-"en": {
-"q": "If a Logic Element module is set with Input 1 = ON and Input 2 = ON, what is the signal status at the module's Output?",
-"o": [
-"The output is cut off (short circuit).",
-"The output is OFF.",
-"The output alternates between ON and OFF.",
-"The output is ON (active)."
-],
-"e": "In Logic AND, if both inputs are ON then the output is ON."
-}
-},
-{
-"type": "multi",
-"c": [
-0,
-3
-],
-"q": "Manakah dari pernyataan berikut yang menggambarkan sifat dan prinsip kerja gerbang Logic AND? (Pilih semua jawaban yang benar)",
-"o": [
-"Menghasilkan keluaran OFF jika salah satu masukan berada dalam kondisi OFF.",
-"Menghasilkan keluaran ON apabila salah satu masukan bernilai ON.",
-"Membalikkan status masukan dari ON menjadi OFF pada bagian keluaran.",
-"Menghasilkan keluaran ON hanya ketika semua masukan bernilai ON."
-],
-"e": "Logic AND: keluaran OFF jika ada masukan OFF, dan ON hanya jika semua masukan ON. Pilihan B menggambarkan OR dan pilihan C menggambarkan NOT.",
-"en": {
-"q": "Which of the following statements describe the properties and working principle of the Logic AND gate? (Select all correct answers)",
-"o": [
-"Produces an OFF output if any input is OFF.",
-"Produces an ON output if any one input is ON.",
-"Inverts the input state from ON to OFF at the output.",
-"Produces an ON output only when all inputs are ON."
-],
-"e": "Logic AND: the output is OFF if any input is OFF, and ON only when all inputs are ON. Option B describes OR and option C describes NOT."
-}
-},
-{
-"type": "single",
-"c": [
-2
-],
-"q": "Dalam tahap merakit fisik Kereta Penjelajah Kabori, bagian apakah yang berfungsi menyalurkan putaran dari modul Motor ke roda atau sistem gerak kereta?",
-"o": [
-"Kabel Push Button",
-"Sakelar Lock Switch",
-"Belt penggerak",
-"Modul Main I/O"
-],
-"e": "Belt penggerak menyalurkan putaran motor ke roda atau sistem gerak kereta.",
-"en": {
-"q": "When physically assembling the Kabori Explorer Train, which part transfers the rotation from the Motor module to the wheels or the train's movement system?",
-"o": [
-"Push Button cable",
-"Lock Switch",
-"Drive belt",
-"Main I/O module"
-],
-"e": "The drive belt transfers the motor's rotation to the wheels or the train's movement system."
-}
-},
-{
-"type": "short",
-"q": "Jelaskan apa yang terjadi pada kereta penjelajah jika penumpang melepas dorongan pada Push Button setelah kereta sempat berjalan beberapa saat!",
-"key": "Saat penumpang melepas Push Button, input tersebut berubah menjadi OFF. Karena Logic AND membutuhkan semua input ON, keluarannya ikut OFF sehingga motor berhenti dan kereta berhenti, walaupun Lock Switch masih aktif. Kereta hanya berjalan selama kedua sakelar aktif bersamaan.",
-"en": {
-"q": "Explain what happens to the explorer train if the passenger releases the Push Button after the train has been moving for a while!",
-"key": "When the passenger releases the Push Button, that input turns OFF. Because Logic AND needs all inputs ON, its output also turns OFF, so the motor stops and the train stops, even though the Lock Switch is still active. The train only moves while both switches are active at the same time."
-}
-},
-{
-"type": "single",
-"c": [
-2
-],
-"q": "Ketika melakukan pengujian sirkuit kontrol, terdeteksi bahwa Input 1 bernilai ON namun Output tetap bernilai OFF. Manakah analisis penyebab yang paling tepat berdasarkan prinsip Logic AND?",
-"o": [
-"Logika AND memerlukan minimal tiga input aktif secara bersamaan.",
-"Sinyal pada Input 1 terlalu kuat sehingga mengunci jalur keluaran.",
-"Input 2 masih dalam kondisi OFF sehingga syarat logika AND belum terpenuhi.",
-"Motor penggerak kekurangan pelumas sehingga menahan arus listrik."
-],
-"e": "Output Logic AND tetap OFF selama masih ada input OFF. Kemungkinan terbesar Input 2 masih OFF.",
-"en": {
-"q": "While testing the control circuit, Input 1 is ON but the Output stays OFF. Based on the Logic AND principle, what is the most accurate cause?",
-"o": [
-"Logic AND needs at least three inputs active at the same time.",
-"The signal at Input 1 is too strong and locks the output path.",
-"Input 2 is still OFF, so the AND logic condition is not yet met.",
-"The drive motor lacks lubricant and is blocking the electric current."
-],
-"e": "A Logic AND output stays OFF as long as any input is OFF. Most likely Input 2 is still OFF."
-}
-},
-{
-"type": "multi",
-"c": [
-0,
-3
-],
-"q": "Manakah di antara pilihan berikut yang merupakan komponen penyusun sirkuit utama dalam proyek pembuatan sistem kontrol kereta penjelajah? (Pilih semua jawaban yang benar)",
-"o": [
-"Lock Switch (i4 LOCK)",
-"Modul Motor (O4 MOTOR)",
-"Sensor Jarak Ultrasonik",
-"Modul Logic Element (Logic AND)"
-],
-"e": "Menurut kunci, komponen penyusun utama yang dipilih adalah Lock Switch dan modul Logic Element (Logic AND). Sensor jarak ultrasonik tidak dipakai dalam proyek ini.",
-"en": {
-"q": "Which of the following are the main circuit components in the explorer train control system project? (Select all correct answers)",
-"o": [
-"Lock Switch (i4 LOCK)",
-"Motor module (O4 MOTOR)",
-"Ultrasonic Distance Sensor",
-"Logic Element module (Logic AND)"
-],
-"e": "According to the answer key, the main building components are the Lock Switch and the Logic Element module (Logic AND). The ultrasonic distance sensor is not used in this project."
-}
-}
-];
-var UI={"id": {"eyebrow": "PLEGO INNOVATION CLASS · KUIS", "sub": "Pilih jawabanmu, lalu tekan “Periksa jawaban”", "lbl": "Soal", "qtag": "Soal", "shortnote": "Jawaban singkat · Tulis dengan kata-katamu sendiri", "ph": "Ketik jawaban Anda di sini...", "chars": "karakter", "opennote": "Jawaban terbuka, tidak masuk perhitungan skor", "key": "Contoh jawaban", "multi": "Pilih semua yang sesuai", "legend": "Pilihan jawaban", "right": "Benar!", "wrong": "Belum tepat", "ans": "Jawaban yang benar: ", "prev": "← Sebelumnya", "check": "Periksa jawaban", "next": "Berikutnya →", "res": "Lihat hasil", "rtag": "Hasil kuis", "of1": "dari ", "of2": " soal pilihan benar", "note1": "Soal jawaban singkat (nomor ", "note2": ") tidak dinilai otomatis. Bandingkan jawabanmu dengan contoh jawaban.", "and": " dan ", "openst": "Jawaban terbuka", "f1": "✓ Benar", "f2": "✓ Jawaban benar", "f3": "✗ Kurang tepat", "again": "Ulangi kuis", "legendlang": "Bahasa", "qs": "Kuis"}, "en": {"eyebrow": "PLEGO INNOVATION CLASS · QUIZ", "sub": "Choose your answer, then press “Check answer”", "lbl": "Question", "qtag": "Question", "shortnote": "Short answer · Write in your own words", "ph": "Type your answer here...", "chars": "characters", "opennote": "Open-ended, not counted in the score", "key": "Sample answer", "multi": "Select all that apply", "legend": "Answer choices", "right": "Correct!", "wrong": "Not quite", "ans": "Correct answer: ", "prev": "← Previous", "check": "Check answer", "next": "Next →", "res": "See results", "rtag": "Quiz results", "of1": "out of ", "of2": " multiple-choice questions correct", "note1": "Short-answer questions (no. ", "note2": ") are not graded automatically. Compare your answer with the sample answer.", "and": " and ", "openst": "Open-ended", "f1": "✓ Correct", "f2": "✓ Correct answer", "f3": "✗ Not quite", "again": "Retry quiz", "legendlang": "Language", "qs": "Quiz"}};
-var TITLE={"id":"Kereta Penjelajah Kabori","en":"Kabori Explorer Train"};
-var MAXLEN=500,L="ABCD";
-var S,i,lang="id";
-try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var UI={
+ en:{title:"Kabori Explorer Train",sub:"Muna Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Kereta Penjelajah Kabori",sub:"Misi Muna · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[{"t":"s","ans":[2],"en":{"q":"In the Kabori Explorer Train project, the control system uses an AND logic gate to combine two switches. What is the main requirement for the train to start moving?","o":["Just activating the Lock Switch at the guard post, without pressing the Push Button inside the train.","The train runs automatically as soon as the battery is connected, with no switch needed.","Both switches, the Lock Switch at the guard post and the Push Button on the train, must be active at the same time.","The Push Button inside the train is pressed while the Lock Switch at the guard post is off."],"x":"Logic AND only gives an ON output if all inputs are ON, so the Lock Switch and the Push Button must both be active at the same time."},"id":{"q":"Dalam proyek Kereta Penjelajah Kabori, sistem kontrol menggunakan gerbang logika AND untuk menggabungkan dua sakelar. Manakah syarat utama agar kereta dapat mulai berjalan?","o":["Cukup mengaktifkan Lock Switch di pos penjaga tanpa perlu menekan Push Button di dalam kereta.","Kereta akan otomatis berjalan begitu catu daya baterai dihubungkan tanpa memerlukan pengaktifan sakelar.","Kedua sakelar, yaitu Lock Switch di pos penjaga dan Push Button di kereta, harus aktif secara bersamaan.","Push Button di dalam kereta ditekan saat Lock Switch di pos penjaga dalam kondisi mati."],"x":"Logic AND hanya menghasilkan keluaran ON jika semua masukan ON, jadi Lock Switch dan Push Button harus aktif bersamaan."}},{"t":"s","ans":[0],"en":{"q":"A guard at the guard post has activated the Lock Switch, but the passenger inside the train has not yet pressed the Push Button. What happens to the Kabori Explorer Train?","o":["The train stays still because one input of the AND logic gate is still OFF.","The train starts at once because the main switch at the guard post is active.","The train automatically moves backward to the starting station.","The train moves slowly only up to the middle of the track."],"x":"The Push Button input is still OFF, so Logic AND outputs OFF and the train stays still."},"id":{"q":"Seorang petugas di pos penjaga telah mengaktifkan Lock Switch, tetapi penumpang di dalam kereta belum menekan Push Button. Apakah yang terjadi pada Kereta Penjelajah Kabori?","o":["Kereta tetap diam karena salah satu input pada gerbang logika AND masih bernilai OFF.","Kereta langsung berjalan karena sakelar utama di pos penjaga sudah diaktifkan.","Kereta bergerak mundur secara otomatis menuju stasiun awal.","Kereta bergerak perlahan hanya sampai pertengahan lintasan."],"x":"Input Push Button masih OFF, jadi Logic AND menghasilkan keluaran OFF dan kereta tetap diam."}},{"t":"m","ans":[0,1],"en":{"q":"Which components act as input signals in the Kabori Explorer Train control circuit? (Select all correct answers)","o":["Lock Switch (i4 LOCK) at the guard post","Push Button inside the explorer train","Battery box (Power Supply)","Drive motor (04 MOTOR)"],"x":"The inputs come from the Lock Switch and the Push Button. The battery is the power source and the motor is the output."},"id":{"q":"Komponen manakah yang berfungsi sebagai sinyal masukan (input) dalam rangkaian sistem kontrol Kereta Penjelajah Kabori? (Pilih semua jawaban yang benar)","o":["Lock Switch (i4 LOCK) di pos penjaga","Push Button di dalam kereta penjelajah","Kotak baterai (Power Supply)","Motor penggerak (04 MOTOR)"],"x":"Input berasal dari Lock Switch dan Push Button. Baterai adalah sumber daya, sedangkan motor adalah output."}},{"t":"o","en":{"q":"Why is the Kabori Explorer Train operating system designed with two input switches (the guard's Lock Switch and the passenger's Push Button) before the train can move?","m":"With Logic AND, the train only moves when the guard activates the Lock Switch and the passenger presses the Push Button. The two conditions act as a safeguard: the guard confirms the track is safe and the passenger confirms they are ready, so the train cannot start by accident and the trip is safer and more controlled."},"id":{"q":"Mengapa sistem pengoperasian Kereta Penjelajah Kabori dirancang menggunakan dua sakelar input (Lock Switch dari petugas dan Push Button dari penumpang) sebelum kereta dapat berjalan?","m":"Dengan Logic AND, kereta hanya berjalan jika petugas mengaktifkan Lock Switch dan penumpang menekan Push Button. Dua syarat ini menjadi pengaman: petugas memastikan jalur aman, penumpang memastikan siap berangkat, sehingga kereta tidak berjalan secara tidak sengaja dan perjalanan lebih aman dan terkendali."}},{"t":"s","ans":[3],"en":{"q":"If a Logic Element module is set with Input 1 = ON and Input 2 = ON, what is the signal status at the module's Output?","o":["The output is cut off (short circuit).","The output is OFF.","The output alternates between ON and OFF.","The output is ON (active)."],"x":"In Logic AND, if both inputs are ON then the output is ON."},"id":{"q":"Jika sebuah modul Logic Element dipasang dengan kondisi Input 1 = ON dan Input 2 = ON, bagaimanakah status sinyal pada Output modul tersebut?","o":["Output menjadi terputus (short circuit).","Output bernilai OFF (mati).","Output berganti-ganti antara ON dan OFF.","Output bernilai ON (aktif)."],"x":"Pada Logic AND, jika kedua input ON maka output ON."}},{"t":"m","ans":[0,3],"en":{"q":"Which of the following statements describe the properties and working principle of the Logic AND gate? (Select all correct answers)","o":["Produces an OFF output if any input is OFF.","Produces an ON output if any one input is ON.","Inverts the input state from ON to OFF at the output.","Produces an ON output only when all inputs are ON."],"x":"Logic AND: the output is OFF if any input is OFF, and ON only when all inputs are ON. Option B describes OR and option C describes NOT."},"id":{"q":"Manakah dari pernyataan berikut yang menggambarkan sifat dan prinsip kerja gerbang Logic AND? (Pilih semua jawaban yang benar)","o":["Menghasilkan keluaran OFF jika salah satu masukan berada dalam kondisi OFF.","Menghasilkan keluaran ON apabila salah satu masukan bernilai ON.","Membalikkan status masukan dari ON menjadi OFF pada bagian keluaran.","Menghasilkan keluaran ON hanya ketika semua masukan bernilai ON."],"x":"Logic AND: keluaran OFF jika ada masukan OFF, dan ON hanya jika semua masukan ON. Pilihan B menggambarkan OR dan pilihan C menggambarkan NOT."}},{"t":"s","ans":[2],"en":{"q":"When physically assembling the Kabori Explorer Train, which part transfers the rotation from the Motor module to the wheels or the train's movement system?","o":["Push Button cable","Lock Switch","Drive belt","Main I/O module"],"x":"The drive belt transfers the motor's rotation to the wheels or the train's movement system."},"id":{"q":"Dalam tahap merakit fisik Kereta Penjelajah Kabori, bagian apakah yang berfungsi menyalurkan putaran dari modul Motor ke roda atau sistem gerak kereta?","o":["Kabel Push Button","Sakelar Lock Switch","Belt penggerak","Modul Main I/O"],"x":"Belt penggerak menyalurkan putaran motor ke roda atau sistem gerak kereta."}},{"t":"o","en":{"q":"Explain what happens to the explorer train if the passenger releases the Push Button after the train has been moving for a while!","m":"When the passenger releases the Push Button, that input turns OFF. Because Logic AND needs all inputs ON, its output also turns OFF, so the motor stops and the train stops, even though the Lock Switch is still active. The train only moves while both switches are active at the same time."},"id":{"q":"Jelaskan apa yang terjadi pada kereta penjelajah jika penumpang melepas dorongan pada Push Button setelah kereta sempat berjalan beberapa saat!","m":"Saat penumpang melepas Push Button, input tersebut berubah menjadi OFF. Karena Logic AND membutuhkan semua input ON, keluarannya ikut OFF sehingga motor berhenti dan kereta berhenti, walaupun Lock Switch masih aktif. Kereta hanya berjalan selama kedua sakelar aktif bersamaan."}},{"t":"s","ans":[2],"en":{"q":"While testing the control circuit, Input 1 is ON but the Output stays OFF. Based on the Logic AND principle, what is the most accurate cause?","o":["Logic AND needs at least three inputs active at the same time.","The signal at Input 1 is too strong and locks the output path.","Input 2 is still OFF, so the AND logic condition is not yet met.","The drive motor lacks lubricant and is blocking the electric current."],"x":"A Logic AND output stays OFF as long as any input is OFF. Most likely Input 2 is still OFF."},"id":{"q":"Ketika melakukan pengujian sirkuit kontrol, terdeteksi bahwa Input 1 bernilai ON namun Output tetap bernilai OFF. Manakah analisis penyebab yang paling tepat berdasarkan prinsip Logic AND?","o":["Logika AND memerlukan minimal tiga input aktif secara bersamaan.","Sinyal pada Input 1 terlalu kuat sehingga mengunci jalur keluaran.","Input 2 masih dalam kondisi OFF sehingga syarat logika AND belum terpenuhi.","Motor penggerak kekurangan pelumas sehingga menahan arus listrik."],"x":"Output Logic AND tetap OFF selama masih ada input OFF. Kemungkinan terbesar Input 2 masih OFF."}},{"t":"m","ans":[0,3],"en":{"q":"Which of the following are the main circuit components in the explorer train control system project? (Select all correct answers)","o":["Lock Switch (i4 LOCK)","Motor module (04 MOTOR)","Ultrasonic Distance Sensor","Logic Element module (Logic AND)"],"x":"According to the answer key, the main building components are the Lock Switch and the Logic Element module (Logic AND). The ultrasonic distance sensor is not used in this project."},"id":{"q":"Manakah di antara pilihan berikut yang merupakan komponen penyusun sirkuit utama dalam proyek pembuatan sistem kontrol kereta penjelajah? (Pilih semua jawaban yang benar)","o":["Lock Switch (i4 LOCK)","Modul Motor (04 MOTOR)","Sensor Jarak Ultrasonik","Modul Logic Element (Logic AND)"],"x":"Menurut kunci, komponen penyusun utama yang dipilih adalah Lock Switch dan modul Logic Element (Logic AND). Sensor jarak ultrasonik tidak dipakai dalam proyek ini."}}];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
 var $=function(id){return document.getElementById(id)};
-function U(k){return UI[lang][k]}
-function T(q){return lang==="en"?q.en:q}
-function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function init(){S=Q.map(function(){return{sel:[],txt:"",done:false,ok:false}});i=0;render()}
-function same(a,b){if(a.length!==b.length)return false;var x=a.slice().sort().join(),y=b.slice().sort().join();return x===y}
-function graded(){return Q.filter(function(q){return q.type!=="short"}).length}
-function ready(k){var q=Q[k],s=S[k];return q.type==="short"?s.txt.trim().length>0:s.sel.length>0}
-function statics(){
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
   document.documentElement.lang=lang;
-  document.title=TITLE[lang]+" · "+U("qs");
-  $("eyebrow").textContent=U("eyebrow");$("h1").textContent=TITLE[lang];$("sub").textContent=U("sub");$("lbl").textContent=U("lbl");
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
   $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
 }
-function setLang(l){lang=l;try{localStorage.setItem("th-lang",l)}catch(e){}render()}
-
 function render(){
-  statics();
-  var panel=$("panel"),act=$("actions");
-  panel.innerHTML="";act.innerHTML="";
-  if(i>=Q.length){renderResult();return}
-  var q=Q[i],t=T(q),s=S[i];
-  $("prog").hidden=false;
-  $("cnt").textContent=(i+1)+" / "+Q.length;
-  $("fill").style.width=Math.round((i+1)/Q.length*100)+"%";
-  panel.appendChild(el("div","tag",U("qtag")+" "+String(i+1).padStart(2,"0")));
-  var h=el("h2","q",t.q);h.id="qt";panel.appendChild(h);
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
 
-  if(q.type==="short"){
-    panel.appendChild(el("div","note",U("shortnote")));
-    var ta=el("textarea");ta.maxLength=MAXLEN;ta.placeholder=U("ph");ta.value=s.txt;ta.readOnly=s.done;
-    ta.setAttribute("aria-labelledby","qt");
-    var cn=el("span",null,s.txt.length+"/"+MAXLEN+" "+U("chars"));
-    ta.addEventListener("input",function(){s.txt=ta.value;cn.textContent=ta.value.length+"/"+MAXLEN+" "+U("chars");syncMain()});
-    panel.appendChild(ta);
-    var row=el("div","count");row.appendChild(el("span",null,U("opennote")));row.appendChild(cn);panel.appendChild(row);
-    if(s.done){var f=el("div","fb key");f.appendChild(el("b",null,U("key")));f.appendChild(document.createTextNode(t.key));panel.appendChild(f)}
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
   }else{
-    var multi=q.type==="multi";
-    if(multi)panel.appendChild(el("div","note",U("multi")));
-    var fs=el("fieldset","opts"+(multi?" multi":"")+(s.done?" locked":""));
-    var lg=el("legend","sr",U("legend"));lg.style.cssText="position:absolute;left:-9999px";fs.appendChild(lg);
-    t.o.forEach(function(txt,k){
-      var lab=el("label","opt");
-      var inp=el("input");inp.type=multi?"checkbox":"radio";inp.name="q"+i;inp.value=k;
-      inp.checked=s.sel.indexOf(k)>-1;inp.disabled=s.done;
-      var right=q.c.indexOf(k)>-1,picked=inp.checked;
-      var mk=el("span","mark",multi?(picked||(s.done&&right)?"✓":""):L[k]);
-      if(multi&&!picked&&!(s.done&&right))mk.textContent="";
-      lab.appendChild(inp);lab.appendChild(mk);lab.appendChild(el("span","txt",txt));
-      if(s.done){
-        if(right){lab.classList.add("ok");lab.appendChild(el("span","flag",picked?U("f1"):U("f2")))}
-        else if(picked){lab.classList.add("bad");lab.appendChild(el("span","flag",U("f3")))}
-      }
-      inp.addEventListener("change",function(){
-        if(multi){var p=s.sel.indexOf(k);if(inp.checked&&p<0)s.sel.push(k);else if(!inp.checked&&p>-1)s.sel.splice(p,1);mk.textContent=inp.checked?"✓":""}
-        else s.sel=[k];
-        syncMain();
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
       });
-      fs.appendChild(lab);
+      list.appendChild(b);
     });
-    panel.appendChild(fs);
-    if(s.done){
-      var f=el("div","fb "+(s.ok?"ok":"bad"));
-      f.appendChild(el("b",null,s.ok?U("right"):U("wrong")));
-      var ans=q.c.map(function(k){return L[k]}).join(", ");
-      f.appendChild(document.createTextNode(U("ans")+ans+". "+t.e));
-      panel.appendChild(f);
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
     }
   }
+  body.appendChild(card);
 
-  var prev=el("button","btn big b-prev",U("prev"));prev.disabled=i===0;
-  prev.addEventListener("click",function(){i--;render()});
-  var main=el("button","btn big "+(s.done?"b-next":"b-main"));main.id="main";
-  main.addEventListener("click",onMain);
-  act.appendChild(prev);act.appendChild(main);
-  syncMain();
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
 }
-function syncMain(){
-  var m=$("main");if(!m)return;var s=S[i];
-  m.textContent=s.done?(i===Q.length-1?U("res"):U("next")):U("check");
-  m.disabled=!s.done&&!ready(i);
-}
-function onMain(){
-  var q=Q[i],s=S[i];
-  if(!s.done){
-    s.done=true;
-    s.ok=q.type==="short"?false:same(s.sel,q.c);
-    render();
-    var fb=document.querySelector(".fb");if(fb)fb.scrollIntoView({block:"nearest",behavior:"smooth"});
-  }else{i++;render();window.scrollTo({top:0})}
-}
-function renderResult(){
-  $("prog").hidden=true;
-  var panel=$("panel"),act=$("actions"),n=graded(),ok=0,shorts=[];
-  Q.forEach(function(q,k){if(q.type==="short")shorts.push(k+1);else if(S[k].ok)ok++});
-  panel.appendChild(el("div","tag",U("rtag")));
-  var sc=el("div","score");sc.appendChild(el("strong",null,String(ok)));sc.appendChild(el("span",null,U("of1")+n+U("of2")));panel.appendChild(sc);
-  var tr=el("div","track");var f=el("i");f.style.width=Math.round(ok/n*100)+"%";tr.appendChild(f);panel.appendChild(tr);
-  panel.appendChild(el("div","note",U("note1")+shorts.join(U("and"))+U("note2")));
-  var ul=el("ul","rows");
-  Q.forEach(function(q,k){
-    var li=el("li");li.appendChild(el("span","n",String(k+1)));li.appendChild(el("span","t",T(q).q));
-    var st=q.type==="short"?["open",U("openst")]:(S[k].ok?["ok",U("f1")]:["bad",U("f3")]);
-    li.appendChild(el("span","s "+st[0],st[1]));
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
     li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
-    var go=function(){i=k;render();window.scrollTo({top:0})};
-    li.addEventListener("click",go);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
-    ul.appendChild(li);
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
   });
-  panel.appendChild(ul);
-  var again=el("button","btn big b-main",U("again"));again.addEventListener("click",function(){init();window.scrollTo({top:0})});
-  act.appendChild(again);
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
 }
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
 $("l-id").addEventListener("click",function(){setLang("id")});
 $("l-en").addEventListener("click",function(){setLang("en")});
-init();
+reset();render();
 </script>
 <script src="/tutor-tools.js" defer></script>
 </body>
