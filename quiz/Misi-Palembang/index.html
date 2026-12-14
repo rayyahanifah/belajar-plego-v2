@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jembatan Angkat Ampera · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Ampera Lift Bridge",sub:"Palembang Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Jembatan Angkat Ampera",sub:"Misi Palembang · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[{"t":"s","ans":[2],"en":{"q":"What main problem do large cargo ships face when passing the Ampera Bridge area on the Musi River?","o":["Ships are banned from passing because the Ampera Bridge is reserved for an elevated toll road.","The Musi River current is too strong, so ships cannot control their rudder direction.","The middle section of the Ampera Bridge blocks the ships' passage because it sits too low.","The Musi River is too shallow, so cargo ships risk running aground."],"x":"When lowered, the middle section of the bridge blocks the waterway, so large ships struggle to pass. This is why the lift bridge concept is used."},"id":{"q":"Permasalahan utama apa yang dihadapi oleh kapal kargo besar saat melintas di Sungai Musi pada area Jembatan Ampera?","o":["Kapal dilarang melintas karena Jembatan Ampera khusus difungsikan untuk jalur jalan tol melayang.","Arus Sungai Musi terlalu deras sehingga kapal tidak bisa mengendalikan arah kemudinya.","Bagian tengah Jembatan Ampera menghalangi jalur lintasan kapal karena posisinya yang terlalu rendah.","Kedalaman air Sungai Musi terlalu dangkal sehingga kapal kargo rentan terdampar."],"x":"Saat berada pada posisi turun, bagian tengah jembatan menghalangi alur sungai sehingga kapal besar sulit lewat. Karena itu dibuat konsep jembatan angkat."}},{"t":"m","ans":[0,1],"en":{"q":"Based on the \"Ampera Bridge Lift\" project design, which of the following are electronic Input and Output components?","o":["The DC motor acts as an Output component.","The push button acts as an Input component.","The battery box acts as an electrical Output component.","The pulley wheel acts as a mechanical Input component."],"x":"The push button is the Input and the DC motor is the Output. The battery box is the power source, and the pulley is a mechanical part, not an electronic Input or Output."},"id":{"q":"Berdasarkan rancangan proyek \"Ampera Bridge Lift\", manakah di antara pilihan berikut yang termasuk dalam komponen Input dan Output elektronika?","o":["Motor DC berfungsi sebagai komponen Output.","Tombol tekan (push button) berfungsi sebagai komponen Input.","Kotak Baterai (battery box) berfungsi sebagai komponen Output listrik.","Roda katrol (pulley) berfungsi sebagai komponen Input mekanis."],"x":"Push button adalah Input dan Motor DC adalah Output. Kotak baterai adalah sumber daya, sedangkan katrol adalah komponen mekanis, bukan komponen elektronika Input atau Output."}},{"t":"s","ans":[0],"en":{"q":"According to the system requirements, what happens to the movement of the Ampera Bridge when the push button is released?","o":["The DC motor switches off and the lifting movement stops immediately.","The DC motor spins in the opposite direction so the bridge automatically lowers again.","The DC motor keeps spinning at low speed to hold the bridge position.","The bridge keeps rising automatically until it reaches its upper limit."],"x":"When the push button is released, power to the motor is cut, so the motor switches off and the bridge stops moving at once."},"id":{"q":"Sesuai persyaratan sistem, apa yang akan terjadi pada pergerakan Jembatan Ampera ketika tombol tekan berada dalam kondisi dilepas (released)?","o":["Motor DC mati dan pergerakan pengangkatan jembatan seketika berhenti.","Motor DC berputar ke arah berlawanan sehingga jembatan otomatis turun kembali.","Motor DC tetap berputar dengan kecepatan rendah untuk menahan posisi jembatan.","Jembatan terus terangkat secara otomatis hingga mencapai batas maksimum atas."],"x":"Saat push button dilepas, daya ke motor terputus sehingga motor mati dan jembatan langsung berhenti bergerak."}},{"t":"s","ans":[0],"en":{"q":"In the Ampera Bridge simulation design, what is the main mechanical function of using a pulley and rope?","o":["To convert and redirect the DC motor's rotational force into a vertical pulling force that lifts the bridge.","To store electrical energy from the battery so the lifting is more powerful.","To automatically set the DC motor's rotation direction when the bridge load is too heavy.","To replace the P1 MAIN I/O control module as the signal processing center."],"x":"The pulley and rope convert and redirect the motor's rotation into a vertical pulling force that lifts the bridge deck."},"id":{"q":"Dalam perancangan simulasi Jembatan Ampera, apa fungsi mekanis utama dari penggunaan katrol (pulley) dan tali?","o":["Mengubah dan mengarahkan gaya putar motor DC menjadi gaya tarik vertikal untuk mengangkat jembatan.","Menyimpan energi listrik dari baterai agar pengangkatan jembatan lebih bertenaga.","Mengatur arah putaran motor DC secara otomatis saat beban jembatan terlalu berat.","Menggantikan peran modul kontrol P1 MAIN I/O sebagai pusat pemrosesan sinyal."],"x":"Katrol dan tali mengubah dan mengarahkan putaran motor menjadi gaya tarik vertikal yang mengangkat lantai jembatan."}},{"t":"m","ans":[1,3],"en":{"q":"Which of the following devices use a working principle similar to the Ampera Lift Bridge, combining a motor and pulley/rope to lift heavy loads?","o":["A ceiling fan indoors.","A goods or passenger elevator in a tall building.","An escalator in a shopping center.","A cargo crane that lifts loads at a construction site."],"x":"Elevators and cranes both use a motor with pulleys/ropes to lift loads. Ceiling fans and escalators do not work on that principle."},"id":{"q":"Di antara alat-alat berikut, manakah yang menerapkan prinsip kerja mirip dengan Ampera Lift Bridge, yaitu memanfaatkan kombinasi motor dan katrol/tali untuk mengangkat beban berat?","o":["Kipas angin gantung di dalam ruangan.","Lift barang atau penumpang pada gedung bertingkat.","Eskalator (tangga berjalan) di pusat perbelanjaan.","Derekan kargo (crane) pengangkat beban di area konstruksi."],"x":"Lift dan derek (crane) sama-sama memakai motor dengan katrol/tali untuk mengangkat beban. Kipas angin dan eskalator tidak bekerja dengan prinsip itu."}},{"t":"o","en":{"q":"Why is applying a lift bridge system an efficient solution to the water and road traffic problem around the Musi River?","m":"A lift bridge lets the middle section rise when large ships pass and lower again so vehicles can still cross. Water and road traffic can then take turns without dismantling the bridge or building a very tall one, which is more efficient in cost and space."},"id":{"q":"Mengapa penerapan sistem pengangkat jembatan (lift bridge) menjadi solusi yang efisien untuk masalah lalu lintas air dan darat di area Sungai Musi?","m":"Jembatan angkat membuat bagian tengah jembatan dapat naik saat kapal besar lewat dan turun kembali agar kendaraan tetap bisa menyeberang. Dengan begitu lalu lintas air dan darat bisa berjalan bergantian tanpa membongkar jembatan atau membangun jembatan yang sangat tinggi, sehingga lebih efisien dari sisi biaya dan ruang."}},{"t":"s","ans":[3],"en":{"q":"When assembling the P1 MAIN I/O controller circuit, what is the correct way to connect the modules so the system works according to the button command?","o":["The battery is connected to the Input port, while the push button and DC motor are combined on the Output port.","The push button is plugged into the Output port, while the DC motor is plugged into the Input port.","The DC motor and push button are both plugged in parallel into the Input port without a battery power source.","The battery box is connected to the power socket, the push button is plugged into the Input port, and the DC motor is plugged into the Output port."],"x":"The correct scheme: battery box to the power socket, push button (input) to the Input port, and DC motor (output) to the Output port of the P1 MAIN I/O."},"id":{"q":"Dalam perakitan sirkuit pengontrol P1 MAIN I/O, bagaimana skema penghubungan modul yang benar agar sistem dapat beroperasi sesuai perintah tombol?","o":["Baterai dihubungkan ke port Input, sementara tombol tekan dan motor DC digabungkan pada port Output.","Tombol tekan dipasang di port Output, sedangkan motor DC dipasang di port Input.","Motor DC dan tombol tekan keduanya dipasang secara sejajar di port Input tanpa sumber daya baterai.","Kotak baterai terhubung ke soket daya, tombol tekan dipasang di port Input, dan motor DC dipasang di port Output."],"x":"Skema yang benar: kotak baterai ke soket daya, push button (input) ke port Input, dan motor DC (output) ke port Output pada P1 MAIN I/O."}},{"t":"o","en":{"q":"Explain the cause-and-effect relationship between pressing the button, the DC motor spinning, and the lifting of the middle section of the Ampera Bridge.","m":"When the button is pressed, an Input signal goes to the P1 MAIN I/O and power is sent to the Output port, so the DC motor spins. The motor's rotation pulls the rope over the pulleys, and that pull lifts the middle section of the bridge. When the button is released, power is cut, the motor stops, and the lifting stops too."},"id":{"q":"Jelaskan hubungan sebab-akibat antara aksi penekanan tombol, putaran motor DC, dan pengangkatan bagian tengah Jembatan Ampera.","m":"Saat tombol ditekan, sinyal Input masuk ke P1 MAIN I/O dan daya dialirkan ke port Output sehingga motor DC berputar. Putaran motor menarik tali melalui katrol, dan tarikan itu mengangkat bagian tengah jembatan. Saat tombol dilepas, daya terputus, motor berhenti, dan pengangkatan ikut berhenti."}},{"t":"s","ans":[3],"en":{"q":"A student presses the push button in the Ampera Bridge simulation, but the DC motor does not spin at all. Which assembly problem is the most likely cause?","o":["The lifting rope is wrapped around the pulley wheel on the bridge frame.","The push button is correctly plugged into the Input port of the P1 MAIN I/O module.","The bridge support frame is built from LEGO bricks.","The main switch on the battery box is still in the OFF position."],"x":"The other three options are correct assembly conditions. If the battery switch is still OFF, the system gets no power, so the motor does not spin."},"id":{"q":"Seorang siswa mencoba menekan tombol tekan pada simulasi Jembatan Ampera, tetapi motor DC tidak berputar sama sekali. Manakah kendala perakitan yang paling mungkin menjadi penyebabnya?","o":["Tali pengangkat dipasang melingkari roda katrol pada kerangka jembatan.","Tombol tekan terpasang dengan benar pada port Input modul P1 MAIN I/O.","Kerangka penopang jembatan dirakit menggunakan balok-balok LEGO.","Sakelar utama pada kotak baterai masih berada dalam posisi OFF."],"x":"Tiga pilihan lain adalah kondisi perakitan yang benar. Jika sakelar baterai masih OFF, sistem tidak mendapat daya sehingga motor tidak berputar."}},{"t":"m","ans":[1,2,3],"en":{"q":"Which of the following statements TRULY describe the technical characteristics of the \"Ampera Bridge Lift\" project?","o":["The bridge works automatically using a distance sensor without any push button.","The DC motor is used as the Output actuator element to produce motion.","The system uses a push button switch as the Input component for manual control.","The hanging lift mechanism is helped by a combination of pulleys and rope."],"x":"The project is controlled manually with a push button (input), uses a DC motor as the output actuator, and lifts the bridge with pulleys and rope. There is no distance sensor."},"id":{"q":"Manakah di antara pernyataan berikut yang BENAR menggambarkan karakteristik teknis dari proyek \"Ampera Bridge Lift\"?","o":["Jembatan bekerja secara otomatis menggunakan sensor jarak tanpa bantuan tombol tekan.","Motor DC digunakan sebagai elemen aktuator Output untuk menghasilkan gaya gerak.","Sistem memanfaatkan sakelar tombol tekan (push button) sebagai komponen Input kendali manual.","Mekanisme pengangkatan gantung dibantu oleh kombinasi perantara katrol dan tali."],"x":"Proyek ini dikendalikan manual lewat push button (input), memakai motor DC sebagai aktuator output, dan mengangkat jembatan dengan katrol dan tali. Tidak ada sensor jarak."}}];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
