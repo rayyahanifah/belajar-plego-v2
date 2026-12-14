@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konveyor Otomatis · Kuis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F;
+  --ok:#1E7B4B; --ok-bg:#E6F4EC; --bad:#B3321F; --bad-bg:#FBEAE7;
+  --shadow:0 14px 34px rgba(24,34,63,.10);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124;
+    --ok:#6FD39B; --ok-bg:#16382B; --bad:#FF9C8C; --bad-bg:#43211F;
+    --shadow:0 14px 34px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124;
+  --ok:#6FD39B; --ok-bg:#16382B; --bad:#FF9C8C; --bad-bg:#43211F;
+  --shadow:0 14px 34px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.q{margin:0;font-size:clamp(20px,4.2vw,26px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.note{font-size:15px;font-weight:600;color:var(--soft)}
+.opts{display:flex;flex-direction:column;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.opt{position:relative;display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font-size:clamp(16px,2.8vw,18px);line-height:1.4;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--btn-line)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.mark{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--chip);font-size:15px;font-weight:800}
+.multi .mark{border-radius:8px}
+.opt:has(input:checked){border-color:var(--gold);background:var(--chip)}
+.opt:has(input:checked) .mark{background:var(--gold);color:#18223F}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.locked .opt{cursor:default}
+.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .mark,.opt.ok:has(input:checked) .mark{background:var(--ok);color:#fff}
+.opt.bad,.opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .mark,.opt.bad:has(input:checked) .mark{background:var(--bad);color:#fff}
+.opt .flag{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding-top:6px;white-space:nowrap}
+.opt.ok .flag{color:var(--ok)}.opt.bad .flag{color:var(--bad)}
+.opt .txt{flex:1 1 auto;padding-top:3px}
+textarea{width:100%;min-height:130px;resize:vertical;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;line-height:1.45}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+textarea:read-only{background:var(--chip)}
+.count{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+.fb{border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;background:var(--chip)}
+.fb b{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}.fb.key b{color:var(--gold-ink)}
+.fb.ok{background:var(--ok-bg)}.fb.bad{background:var(--bad-bg)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-main{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.score{display:flex;align-items:baseline;gap:10px}
+.score strong{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.score span{font-size:20px;font-weight:700;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rows li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;font-size:16px}
+.rows .n{flex:none;font-weight:800;min-width:28px}
+.rows .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .s{flex:none;font-weight:700;font-size:14px}
+.rows .s.ok{color:var(--ok)}.rows .s.bad{color:var(--bad)}.rows .s.open{color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn,.opt{transition:none}}
+@media (max-width:560px){
+  .panel{padding:22px 18px;border-radius:22px}
+  .big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}
+  .opt .flag{display:none}
+  footer{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="h1"></h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" id="lbl"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap panel" id="panel" aria-live="polite"></div>
+    <div class="wrap actions" id="actions"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+/* type: single | multi | short. c = indeks jawaban benar (mulai dari 0). */
+var Q=[
+{
+"type": "single",
+"c": [
+2
+],
+"q": "Dalam sistem peluncuran roket pintar, komponen manakah yang berfungsi sebagai input untuk mendeteksi sentuhan tangan operator guna mengaktifkan sistem?",
+"o": [
+"Buzzer",
+"Vibrator Motor",
+"Touch Sensor",
+"Splitter"
+],
+"e": "Touch Sensor adalah komponen input yang mendeteksi sentuhan tangan operator. Buzzer dan Vibrator Motor adalah output, sedangkan Splitter membagi sinyal.",
+"en": {
+"q": "In the smart rocket launch system, which component acts as the input that detects the operator's hand touch to activate the system?",
+"o": [
+"Buzzer",
+"Vibrator Motor",
+"Touch Sensor",
+"Splitter"
+],
+"e": "The Touch Sensor is the input component that detects the operator's touch. The Buzzer and Vibrator Motor are outputs, and the Splitter divides the signal."
+}
+},
+{
+"type": "single",
+"c": [
+2
+],
+"q": "Bagaimana perubahan sinyal yang terjadi pada Touch Sensor saat permukaannya yang semula tidak disentuh kemudian ditekan oleh jari?",
+"o": [
+"Sinyal tetap dalam kondisi ON secara kontinu.",
+"Sinyal berubah dari ON menjadi OFF.",
+"Sinyal berubah dari OFF menjadi ON.",
+"Sinyal berfluktuasi tanpa mengubah status kelistrikan."
+],
+"e": "Tanpa sentuhan, sinyal Touch Sensor OFF. Saat disentuh jari, sinyal berubah menjadi ON.",
+"en": {
+"q": "How does the signal change on the Touch Sensor when its surface, which was not touched, is then pressed by a finger?",
+"o": [
+"The signal stays ON continuously.",
+"The signal changes from ON to OFF.",
+"The signal changes from OFF to ON.",
+"The signal fluctuates without changing the electrical state."
+],
+"e": "With no touch, the Touch Sensor signal is OFF. When a finger touches it, the signal changes to ON."
+}
+},
+{
+"type": "single",
+"c": [
+0
+],
+"q": "Mengapa modul Splitter diperlukan dalam rangkaian simulator peluncuran roket ini?",
+"o": [
+"Untuk membagi sinyal dari P1 Main I/O agar Vibrator Motor dan Buzzer dapat bekerja bersamaan.",
+"Untuk menggantikan modul P1 Main I/O sebagai pusat pemroses data.",
+"Untuk meningkatkan tegangan listrik dari baterai agar getaran roket lebih kuat.",
+"Untuk mengubah sinyal suara dari Buzzer menjadi sinyal getaran mekanis."
+],
+"e": "Splitter membagi satu sinyal output dari P1 Main I/O ke dua jalur, sehingga Vibrator Motor dan Buzzer bekerja bersamaan.",
+"en": {
+"q": "Why is the Splitter module needed in this rocket launch simulator circuit?",
+"o": [
+"To split the signal from the P1 Main I/O so the Vibrator Motor and Buzzer can work at the same time.",
+"To replace the P1 Main I/O module as the data processing center.",
+"To raise the battery voltage so the rocket's vibration is stronger.",
+"To convert the Buzzer's sound signal into mechanical vibration."
+],
+"e": "The Splitter divides one output signal from the P1 Main I/O into two paths, so the Vibrator Motor and Buzzer work together."
+}
+},
+{
+"type": "single",
+"c": [
+0
+],
+"q": "Seorang siswa mendapati bahwa saat Touch Sensor ditekan, roket simulatornya hanya bersuara tetapi tidak bergetar. Manakah kemungkinan penyebab teknis yang paling tepat?",
+"o": [
+"Kabel penghubung Vibrator Motor ke port Splitter terlepas atau tidak terpasang dengan baik.",
+"Modul Splitter mematikan seluruh port keluarannya secara otomatis.",
+"Touch Sensor mengalami kerusakan total sehingga tidak mengirim sinyal ON.",
+"Daya baterai habis total sehingga sistem mati keseluruhan."
+],
+"e": "Buzzer berbunyi, jadi sensor, baterai, dan Splitter berfungsi. Yang bermasalah hanya jalur ke Vibrator Motor, kemungkinan besar kabelnya terlepas.",
+"en": {
+"q": "A student finds that when the Touch Sensor is pressed, the simulator rocket only makes a sound but does not vibrate. What is the most likely technical cause?",
+"o": [
+"The cable connecting the Vibrator Motor to the Splitter port is loose or not connected properly.",
+"The Splitter module automatically turns off all of its output ports.",
+"The Touch Sensor is completely broken so it does not send an ON signal.",
+"The battery is completely drained so the whole system is off."
+],
+"e": "The Buzzer sounds, so the sensor, battery and Splitter work. Only the path to the Vibrator Motor is faulty, most likely a loose cable."
+}
+},
+{
+"type": "multi",
+"c": [
+0,
+2
+],
+"q": "Manakah di antara komponen berikut yang dikategorikan sebagai perangkat Output dalam rangkaian simulator roket ini? (Pilih semua yang benar)",
+"o": [
+"Vibrator Motor",
+"Battery Box",
+"Buzzer",
+"Touch Sensor"
+],
+"e": "Output: Vibrator Motor dan Buzzer. Touch Sensor adalah input, sedangkan Battery Box adalah sumber daya.",
+"en": {
+"q": "Which of the following components are categorized as Output devices in this rocket simulator circuit? (Select all correct answers)",
+"o": [
+"Vibrator Motor",
+"Battery Box",
+"Buzzer",
+"Touch Sensor"
+],
+"e": "Outputs: Vibrator Motor and Buzzer. The Touch Sensor is an input and the Battery Box is the power source."
+}
+},
+{
+"type": "multi",
+"c": [
+1,
+2,
+3
+],
+"q": "Berdasarkan alur sistem simulator peluncuran roket, peristiwa apa saja yang terjadi secara bersamaan saat Touch Sensor disentuh? (Pilih semua yang benar)",
+"o": [
+"Aliran listrik dari baterai terputus secara otomatis.",
+"Buzzer membunyikan suara peringatan peluncuran.",
+"Motor Vibrator bergetar mensimulasikan getaran mesin roket.",
+"Status sinyal pada kontroler P1 Main I/O berubah menjadi ON."
+],
+"e": "Saat Touch Sensor disentuh, sinyal pada P1 Main I/O menjadi ON, lalu Buzzer berbunyi dan Vibrator Motor bergetar bersamaan. Aliran listrik baterai tidak terputus.",
+"en": {
+"q": "Based on the flow of the rocket launch simulator system, which events happen at the same time when the Touch Sensor is touched? (Select all correct answers)",
+"o": [
+"The electric current from the battery is cut off automatically.",
+"The Buzzer sounds the launch warning.",
+"The Vibrator Motor vibrates, simulating the rocket engine's vibration.",
+"The signal status at the P1 Main I/O controller changes to ON."
+],
+"e": "When the Touch Sensor is touched, the signal at the P1 Main I/O becomes ON, then the Buzzer sounds and the Vibrator Motor vibrates together. The battery current is not cut off."
+}
+},
+{
+"type": "multi",
+"c": [
+2,
+3
+],
+"q": "Pernyataan manakah yang benar mengenai karakteristik dan fungsi Touch Sensor pada rangkaian PLEGO? (Pilih semua yang benar)",
+"o": [
+"Menghasilkan getaran mekanis saat dialiri arus listrik.",
+"Berfungsi membagi sinyal tunggal menjadi dua jalur keluaran.",
+"Mengirim sinyal bernilai OFF jika permukaannya tidak disentuh.",
+"Berfungsi sebagai sakelar masukan (input) untuk memicu sistem."
+],
+"e": "Touch Sensor adalah sakelar input yang mengirim sinyal OFF saat tidak disentuh dan ON saat disentuh. Menghasilkan getaran adalah tugas Vibrator Motor dan membagi sinyal adalah tugas Splitter.",
+"en": {
+"q": "Which statements are true about the characteristics and function of the Touch Sensor in the PLEGO circuit? (Select all correct answers)",
+"o": [
+"Produces mechanical vibration when electric current flows through it.",
+"Splits a single signal into two output paths.",
+"Sends an OFF signal if its surface is not touched.",
+"Acts as an input switch to trigger the system."
+],
+"e": "The Touch Sensor is an input switch that sends OFF when not touched and ON when touched. Producing vibration is the Vibrator Motor's job and splitting the signal is the Splitter's job."
+}
+},
+{
+"type": "single",
+"c": [
+3
+],
+"q": "Jika Anda ingin menambahkan modul keluaran ketiga (misalnya lampu LED) agar ikut menyala bersama Buzzer dan Vibrator Motor saat Touch Sensor disentuh, langkah apakah yang harus dilakukan?",
+"o": [
+"Menghubungkan lampu LED langsung ke port input pada P1 Main I/O.",
+"Mengganti Touch Sensor dengan dua Battery Box tambahan.",
+"Melepaskan P1 Main I/O dari rangkaian agar arus mengalir langsung.",
+"Menambahkan modul Splitter tambahan untuk membagi kembali jalur sinyal keluaran."
+],
+"e": "Setiap Splitter membagi sinyal menjadi dua jalur. Untuk jalur ketiga, tambahkan Splitter lagi agar sinyal output dibagi kembali ke LED.",
+"en": {
+"q": "If you want to add a third output module (for example an LED) so it also lights up together with the Buzzer and Vibrator Motor when the Touch Sensor is touched, what step should you take?",
+"o": [
+"Connect the LED directly to an input port on the P1 Main I/O.",
+"Replace the Touch Sensor with two extra Battery Boxes.",
+"Remove the P1 Main I/O from the circuit so current flows directly.",
+"Add an extra Splitter module to divide the output signal path again."
+],
+"e": "Each Splitter divides a signal into two paths. For a third path, add another Splitter so the output signal is split again to the LED."
+}
+},
+{
+"type": "short",
+"q": "Jelaskan alur perjalanan sinyal listrik mulai dari saat operator menyentuh Touch Sensor hingga roket simulator mengeluarkan suara dan getaran!",
+"key": "Operator menyentuh Touch Sensor, sinyalnya berubah dari OFF menjadi ON dan dikirim ke P1 Main I/O. Kontroler memprosesnya dan mengirim sinyal output ON ke Splitter. Splitter membagi sinyal menjadi dua jalur: satu ke Buzzer yang berbunyi, satu ke Vibrator Motor yang bergetar. Semua modul mendapat daya dari Battery Box.",
+"en": {
+"q": "Explain the path of the electrical signal from the moment the operator touches the Touch Sensor until the simulator rocket produces sound and vibration!",
+"key": "The operator touches the Touch Sensor, its signal changes from OFF to ON and is sent to the P1 Main I/O. The controller processes it and sends an ON output signal to the Splitter. The Splitter divides the signal into two paths: one to the Buzzer, which sounds, and one to the Vibrator Motor, which vibrates. All modules are powered by the Battery Box."
+}
+},
+{
+"type": "short",
+"q": "Mengapa roket asli maupun simulatornya memancarkan suara keras dan getaran kencang saat mesinnya dinyalakan menjelang peluncuran?",
+"key": "Pada roket asli, mesin membakar bahan bakar dan mendorong gas panas dengan sangat cepat. Ledakan energi ini menghasilkan gelombang suara yang keras dan getaran kuat pada badan roket. Pada simulator, Buzzer dan Vibrator Motor meniru efek itu sehingga siswa bisa merasakan suasana peluncuran sekaligus tanda bahwa mesin sudah aktif.",
+"en": {
+"q": "Why do both the real rocket and the simulator give off loud sound and strong vibration when the engine is started before launch?",
+"key": "In a real rocket, the engine burns fuel and pushes out hot gas at very high speed. This burst of energy produces loud sound waves and strong vibration in the rocket body. In the simulator, the Buzzer and Vibrator Motor imitate these effects so students can feel the launch atmosphere and know the engine is active."
+}
+}
+];
+var UI={"id": {"eyebrow": "PLEGO INNOVATION CLASS · KUIS", "sub": "Pilih jawabanmu, lalu tekan “Periksa jawaban”", "lbl": "Soal", "qtag": "Soal", "shortnote": "Jawaban singkat · Tulis dengan kata-katamu sendiri", "ph": "Ketik jawaban Anda di sini...", "chars": "karakter", "opennote": "Jawaban terbuka, tidak masuk perhitungan skor", "key": "Contoh jawaban", "multi": "Pilih semua yang sesuai", "legend": "Pilihan jawaban", "right": "Benar!", "wrong": "Belum tepat", "ans": "Jawaban yang benar: ", "prev": "← Sebelumnya", "check": "Periksa jawaban", "next": "Berikutnya →", "res": "Lihat hasil", "rtag": "Hasil kuis", "of1": "dari ", "of2": " soal pilihan benar", "note1": "Soal jawaban singkat (nomor ", "note2": ") tidak dinilai otomatis. Bandingkan jawabanmu dengan contoh jawaban.", "and": " dan ", "openst": "Jawaban terbuka", "f1": "✓ Benar", "f2": "✓ Jawaban benar", "f3": "✗ Kurang tepat", "again": "Ulangi kuis", "legendlang": "Bahasa", "qs": "Kuis"}, "en": {"eyebrow": "PLEGO INNOVATION CLASS · QUIZ", "sub": "Choose your answer, then press “Check answer”", "lbl": "Question", "qtag": "Question", "shortnote": "Short answer · Write in your own words", "ph": "Type your answer here...", "chars": "characters", "opennote": "Open-ended, not counted in the score", "key": "Sample answer", "multi": "Select all that apply", "legend": "Answer choices", "right": "Correct!", "wrong": "Not quite", "ans": "Correct answer: ", "prev": "← Previous", "check": "Check answer", "next": "Next →", "res": "See results", "rtag": "Quiz results", "of1": "out of ", "of2": " multiple-choice questions correct", "note1": "Short-answer questions (no. ", "note2": ") are not graded automatically. Compare your answer with the sample answer.", "and": " and ", "openst": "Open-ended", "f1": "✓ Correct", "f2": "✓ Correct answer", "f3": "✗ Not quite", "again": "Retry quiz", "legendlang": "Language", "qs": "Quiz"}};
+var TITLE={"id":"Simulator Peluncuran Roket","en":"Rocket Launch Simulator"};
+var MAXLEN=500,L="ABCD";
+var S,i,lang="id";
+try{var sv=localStorage.getItem("th-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function U(k){return UI[lang][k]}
+function T(q){return lang==="en"?q.en:q}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function init(){S=Q.map(function(){return{sel:[],txt:"",done:false,ok:false}});i=0;render()}
+function same(a,b){if(a.length!==b.length)return false;var x=a.slice().sort().join(),y=b.slice().sort().join();return x===y}
+function graded(){return Q.filter(function(q){return q.type!=="short"}).length}
+function ready(k){var q=Q[k],s=S[k];return q.type==="short"?s.txt.trim().length>0:s.sel.length>0}
+function statics(){
+  document.documentElement.lang=lang;
+  document.title=TITLE[lang]+" · "+U("qs");
+  $("eyebrow").textContent=U("eyebrow");$("h1").textContent=TITLE[lang];$("sub").textContent=U("sub");$("lbl").textContent=U("lbl");
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function setLang(l){lang=l;try{localStorage.setItem("th-lang",l)}catch(e){}render()}
+
+function render(){
+  statics();
+  var panel=$("panel"),act=$("actions");
+  panel.innerHTML="";act.innerHTML="";
+  if(i>=Q.length){renderResult();return}
+  var q=Q[i],t=T(q),s=S[i];
+  $("prog").hidden=false;
+  $("cnt").textContent=(i+1)+" / "+Q.length;
+  $("fill").style.width=Math.round((i+1)/Q.length*100)+"%";
+  panel.appendChild(el("div","tag",U("qtag")+" "+String(i+1).padStart(2,"0")));
+  var h=el("h2","q",t.q);h.id="qt";panel.appendChild(h);
+
+  if(q.type==="short"){
+    panel.appendChild(el("div","note",U("shortnote")));
+    var ta=el("textarea");ta.maxLength=MAXLEN;ta.placeholder=U("ph");ta.value=s.txt;ta.readOnly=s.done;
+    ta.setAttribute("aria-labelledby","qt");
+    var cn=el("span",null,s.txt.length+"/"+MAXLEN+" "+U("chars"));
+    ta.addEventListener("input",function(){s.txt=ta.value;cn.textContent=ta.value.length+"/"+MAXLEN+" "+U("chars");syncMain()});
+    panel.appendChild(ta);
+    var row=el("div","count");row.appendChild(el("span",null,U("opennote")));row.appendChild(cn);panel.appendChild(row);
+    if(s.done){var f=el("div","fb key");f.appendChild(el("b",null,U("key")));f.appendChild(document.createTextNode(t.key));panel.appendChild(f)}
+  }else{
+    var multi=q.type==="multi";
+    if(multi)panel.appendChild(el("div","note",U("multi")));
+    var fs=el("fieldset","opts"+(multi?" multi":"")+(s.done?" locked":""));
+    var lg=el("legend","sr",U("legend"));lg.style.cssText="position:absolute;left:-9999px";fs.appendChild(lg);
+    t.o.forEach(function(txt,k){
+      var lab=el("label","opt");
+      var inp=el("input");inp.type=multi?"checkbox":"radio";inp.name="q"+i;inp.value=k;
+      inp.checked=s.sel.indexOf(k)>-1;inp.disabled=s.done;
+      var right=q.c.indexOf(k)>-1,picked=inp.checked;
+      var mk=el("span","mark",multi?(picked||(s.done&&right)?"✓":""):L[k]);
+      if(multi&&!picked&&!(s.done&&right))mk.textContent="";
+      lab.appendChild(inp);lab.appendChild(mk);lab.appendChild(el("span","txt",txt));
+      if(s.done){
+        if(right){lab.classList.add("ok");lab.appendChild(el("span","flag",picked?U("f1"):U("f2")))}
+        else if(picked){lab.classList.add("bad");lab.appendChild(el("span","flag",U("f3")))}
+      }
+      inp.addEventListener("change",function(){
+        if(multi){var p=s.sel.indexOf(k);if(inp.checked&&p<0)s.sel.push(k);else if(!inp.checked&&p>-1)s.sel.splice(p,1);mk.textContent=inp.checked?"✓":""}
+        else s.sel=[k];
+        syncMain();
+      });
+      fs.appendChild(lab);
+    });
+    panel.appendChild(fs);
+    if(s.done){
+      var f=el("div","fb "+(s.ok?"ok":"bad"));
+      f.appendChild(el("b",null,s.ok?U("right"):U("wrong")));
+      var ans=q.c.map(function(k){return L[k]}).join(", ");
+      f.appendChild(document.createTextNode(U("ans")+ans+". "+t.e));
+      panel.appendChild(f);
+    }
+  }
+
+  var prev=el("button","btn big b-prev",U("prev"));prev.disabled=i===0;
+  prev.addEventListener("click",function(){i--;render()});
+  var main=el("button","btn big "+(s.done?"b-next":"b-main"));main.id="main";
+  main.addEventListener("click",onMain);
+  act.appendChild(prev);act.appendChild(main);
+  syncMain();
+}
+function syncMain(){
+  var m=$("main");if(!m)return;var s=S[i];
+  m.textContent=s.done?(i===Q.length-1?U("res"):U("next")):U("check");
+  m.disabled=!s.done&&!ready(i);
+}
+function onMain(){
+  var q=Q[i],s=S[i];
+  if(!s.done){
+    s.done=true;
+    s.ok=q.type==="short"?false:same(s.sel,q.c);
+    render();
+    var fb=document.querySelector(".fb");if(fb)fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }else{i++;render();window.scrollTo({top:0})}
+}
+function renderResult(){
+  $("prog").hidden=true;
+  var panel=$("panel"),act=$("actions"),n=graded(),ok=0,shorts=[];
+  Q.forEach(function(q,k){if(q.type==="short")shorts.push(k+1);else if(S[k].ok)ok++});
+  panel.appendChild(el("div","tag",U("rtag")));
+  var sc=el("div","score");sc.appendChild(el("strong",null,String(ok)));sc.appendChild(el("span",null,U("of1")+n+U("of2")));panel.appendChild(sc);
+  var tr=el("div","track");var f=el("i");f.style.width=Math.round(ok/n*100)+"%";tr.appendChild(f);panel.appendChild(tr);
+  panel.appendChild(el("div","note",U("note1")+shorts.join(U("and"))+U("note2")));
+  var ul=el("ul","rows");
+  Q.forEach(function(q,k){
+    var li=el("li");li.appendChild(el("span","n",String(k+1)));li.appendChild(el("span","t",T(q).q));
+    var st=q.type==="short"?["open",U("openst")]:(S[k].ok?["ok",U("f1")]:["bad",U("f3")]);
+    li.appendChild(el("span","s "+st[0],st[1]));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var go=function(){i=k;render();window.scrollTo({top:0})};
+    li.addEventListener("click",go);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+    ul.appendChild(li);
+  });
+  panel.appendChild(ul);
+  var again=el("button","btn big b-main",U("again"));again.addEventListener("click",function(){init();window.scrollTo({top:0})});
+  act.appendChild(again);
+}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+init();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
