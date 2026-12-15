@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lampu Nelayan Otomatis · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+.topnav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 15px);right:20px;display:flex;gap:10px;z-index:5}
+.tn{font:inherit;font-size:15px;font-weight:600;height:46px;padding:0 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:0;transition:transform .12s ease,box-shadow .12s ease}
+.tn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.18)}
+.tn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tn-back{background:#FFFFFF;color:#18223F;border:1.5px solid var(--btn-line)}
+.tn-copy{background:var(--gold);color:#18223F}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p + p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn,.tn{transition:none}}
+@media (max-width:900px){.topnav{position:static;justify-content:flex-end;padding:14px 20px 0}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}.tn{height:40px;padding:0 16px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <nav class="topnav" aria-label="Navigasi">
+    <a class="tn tn-back" id="back" href="../">← Daftar misi</a>
+    <button class="tn tn-copy" id="copy" type="button">Salin link</button>
+  </nav>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Automatic Fisherman's Lamp",sub:"Nusa Penida Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Lampu Nelayan Otomatis",sub:"Misi Nusa Penida · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t":"s","ans":[0],
+ "id":{"q":"Mengapa Pak Wayan lebih memilih berangkat melaut untuk mencari ikan pada malam hari dibandingkan siang hari?","o":["Karena adanya angin darat yang bertiup dari darat ke laut untuk membantu perahu berlayar.","Karena ikan-ikan di Nusa Penida hanya berenang di permukaan laut saat matahari tenggelam.","Karena suhu udara di tengah laut pada malam hari jauh lebih hangat daripada di daratan.","Karena adanya angin laut yang bertiup dari laut ke darat sehingga air laut menjadi lebih tenang."],"x":"Angin darat bertiup pada malam hari dari arah daratan menuju laut, sehingga membantu nelayan mendorong perahu mereka melaut ke tengah perairan."},
+ "en":{"q":"Why does Pak Wayan prefer to go out to sea to fish at night rather than during the day?","o":["Because a land breeze blows from the land toward the sea, helping his boat sail out.","Because the fish in Nusa Penida only swim near the surface once the sun sets.","Because the air temperature out at sea at night is much warmer than on land.","Because a sea breeze blows from the sea toward the land, making the water calmer."],"x":"The land breeze blows at night from the land toward the sea, helping fishermen push their boats out into open water."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Sinar bulan purnama dapat membantu menerangi laut di malam hari. Mengapa Pak Wayan tidak bisa selalu mengandalkan bulan purnama saat melaut?","o":["Bulan purnama menyebabkan ombak laut menjadi sangat tinggi sehingga perahu tidak bisa melaut.","Cahaya bulan purnama hanya memantul di pantai dan tidak mencapai laut lepas.","Bulan purnama tidak muncul setiap malam dan cahayanya sering terhalang oleh awan.","Cahaya bulan purnama terlalu silau sehingga menyulitkan navigasi perahu nelayan."],"x":"Fase bulan purnama hanya terjadi pada waktu tertentu dan tutupan awan dapat menghalangi cahayanya sehingga kondisi laut tetap gelap gulita."},
+ "en":{"q":"Full moonlight can help light up the sea at night. Why can't Pak Wayan always rely on the full moon when going out to sea?","o":["The full moon makes the waves very high so boats cannot go out.","Full moonlight only reflects on the beach and does not reach the open sea.","The full moon does not appear every night and its light is often blocked by clouds.","Full moonlight is too glaring, making it hard to navigate the fishing boat."],"x":"The full moon phase only happens at certain times, and cloud cover can block its light, so the sea can still be pitch dark."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Komponen elektronik manakah yang paling tepat digunakan dalam proyek Pak Wayan untuk menghasilkan penerangan visual di laut?","o":["Battery Pack","LED (Light Emitting Diode)","Buzzer","Motor DC"],"x":"LED merupakan komponen keluaran (output) yang dirancang khusus untuk mengubah energi listrik menjadi cahaya visual."},
+ "en":{"q":"Which electronic component is the most suitable for Pak Wayan's project to produce visual lighting at sea?","o":["Battery Pack","LED (Light Emitting Diode)","Buzzer","DC Motor"],"x":"An LED is an output component designed specifically to convert electrical energy into visible light."}},
+{"t":"s","ans":[0],
+ "id":{"q":"Dalam sebuah rangkaian listrik sederhana, komponen apakah yang berfungsi sebagai 'Input' agar Pak Wayan dapat menyalakan lampunya kapan saja ia mau?","o":["Push-button (tombol tekan)","Kabel Konektor","Buzzer","Mainboard"],"x":"Push-button berfungsi sebagai alat masukan (input) yang menerima perintah mekanis dari pengguna untuk mengaktifkan arus rangkaian."},
+ "en":{"q":"In a simple electric circuit, which component works as the 'Input' so that Pak Wayan can turn on his lamp whenever he wants?","o":["Push-button","Connector Cable","Buzzer","Mainboard"],"x":"The push-button is an input device that receives a mechanical command from the user to activate the current in the circuit."}},
+{"t":"m","ans":[0,1,2],
+ "id":{"q":"Berdasarkan materi rangkaian listrik dasar pada cerita, manakah di antara komponen berikut yang termasuk ke dalam kategori komponen 'Output' (aksi/hasil)?","o":["Motor DC (gerak/getar)","Buzzer (suara)","LED (cahaya)","Push-button (tombol)"],"x":"Motor DC menghasilkan putaran/getaran, Buzzer menghasilkan suara, dan LED menghasilkan cahaya sebagai luaran (output); sedangkan Push-button adalah komponen input."},
+ "en":{"q":"Based on the basic electric circuit material in the story, which of the following components belong to the 'Output' (action/result) category?","o":["DC Motor (movement/vibration)","Buzzer (sound)","LED (light)","Push-button (button)"],"x":"The DC Motor produces rotation or vibration, the Buzzer produces sound, and the LED produces light as outputs; the push-button, on the other hand, is an input component."}},
+{"t":"m","ans":[1,2,3],
+ "id":{"q":"Komponen utama apa saja yang diperlukan dalam sebuah sistem rangkaian listrik teknologi dasar agar dapat bekerja dengan utuh?","o":["Kipas angin dan panel surya otomatis","Mainboard dan Kabel Konektor","Sumber daya listrik (Power / Battery)","Perangkat masukan (Input) dan luaran (Output)"],"x":"Sistem rangkaian listrik dasar memerlukan sumber daya listrik, mainboard/kabel konektor untuk menyalurkan sinyal, serta input dan output; kipas angin dan panel surya otomatis bersifat opsional."},
+ "en":{"q":"Which main components are needed in a basic technology electric circuit system so that it can work as a whole?","o":["An electric fan and an automatic solar panel","Mainboard and Connector Cable","Electric power source (Power / Battery)","Input devices and Output devices"],"x":"A basic electric circuit needs a power source, a mainboard and connector cables to carry the signal, plus inputs and outputs; the electric fan and automatic solar panel are optional."}},
+{"t":"m","ans":[2,3],
+ "id":{"q":"Dalam proyek Pak Wayan, komponen 'Splitter' ditambahkan ke dalam rangkaian. Apa saja keuntungan dari penggunaan Splitter tersebut?","o":["Menggantikan fungsi baterai sehingga perahu tidak membutuhkan Battery Pack.","Daya baterai menjadi dua kali lebih hemat saat digunakan melaut.","Pak Wayan mendapatkan penerangan cahaya sekaligus sinyal suara peringatan untuk nelayan lain.","Satu tombol input dapat menyalakan lampu LED dan membunyikan buzzer secara bersamaan."],"x":"Splitter membagi satu jalur sinyal input ke beberapa output sekaligus (seperti LED dan buzzer) sehingga memberi cahaya dan suara peringatan bersama, tanpa menggantikan baterai atau menghemat daya."},
+ "en":{"q":"In Pak Wayan's project, a 'Splitter' component is added to the circuit. What are the benefits of using the Splitter?","o":["It replaces the battery, so the boat does not need a Battery Pack.","The battery power becomes twice as efficient when used at sea.","Pak Wayan gets light and also a warning sound signal for other fishermen.","One input button can turn on the LED and sound the buzzer at the same time."],"x":"The Splitter divides one input signal path to several outputs at once (such as the LED and the buzzer), giving light and a warning sound together, without replacing the battery or saving power."}},
+{"t":"o",
+ "id":{"q":"Jelaskan fungsi utama dari komponen 'Splitter' ketika dipasang pada rangkaian lampu milik Pak Wayan!","m":"Membagi satu jalur sinyal input (misalnya dari push-button) ke beberapa komponen output sekaligus (seperti LED dan buzzer) secara bersamaan.","x":"Splitter berfungsi mendistribusikan satu sinyal input ke beberapa perangkat output secara serentak, bukan sebagai sumber daya maupun penghemat baterai."},
+ "en":{"q":"Explain the main function of the 'Splitter' component when it is installed in Pak Wayan's lamp circuit!","m":"It divides one input signal path (for example from the push-button) to several output components at the same time (such as the LED and the buzzer).","x":"The Splitter distributes one input signal to several output devices simultaneously; it is not a power source and it does not save battery."}},
+{"t":"o",
+ "id":{"q":"Mengapa perahu nelayan yang gelap tanpa penerangan di tengah laut pada malam hari dapat membahayakan keselamatan nelayan?","m":"Karena kondisi gelap membuat perahu sulit terlihat oleh nelayan atau perahu lain serta menyulitkan visibilitas dan keamanan saat melaut di malam hari.","x":"Tanpa penerangan di malam hari, perahu berisiko tidak terlihat oleh kapal lain dan menyulitkan nelayan menjaga keselamatan di laut gelap."},
+ "en":{"q":"Why can a dark fishing boat without lighting in the middle of the sea at night endanger the fishermen's safety?","m":"Because the darkness makes the boat hard for other fishermen or boats to see, and it reduces visibility and safety when out at sea at night.","x":"Without lighting at night, the boat risks not being seen by other vessels, making it harder for fishermen to stay safe on the dark sea."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Jika rangkaian lampu Pak Wayan TIDAK menggunakan Splitter dan hanya terhubung langsung dari push-button ke satu port output, apa yang terjadi saat tombol ditekan?","o":["Lampu LED akan menyala dan berkedip secara otomatis tanpa berhenti.","Seluruh sistem akan mengalami hubungan pendek (korsleting) dan merusak baterai.","Hanya satu komponen output (LED saja atau Buzzer saja) yang dapat menyala.","LED dan Buzzer tetap menyala bersamaan tetapi dengan suara yang lebih redup."],"x":"Tanpa percabangan dari Splitter, alur sinyal input hanya dapat tersambung ke satu perangkat output tunggal."},
+ "en":{"q":"If Pak Wayan's lamp circuit does NOT use a Splitter and is connected directly from the push-button to just one output port, what happens when the button is pressed?","o":["The LED will light up and blink automatically without stopping.","The whole system will short-circuit and damage the battery.","Only one output component (either the LED or the Buzzer) can turn on.","The LED and Buzzer still turn on together, but with a dimmer sound."],"x":"Without the branching from the Splitter, the input signal path can only connect to a single output device."}},
+{"t":"s","ans":[3],
+ "id":{"q":"Manakah di bawah ini yang merupakan contoh penerapan sistem Input-Output dalam kehidupan sehari-hari yang mirip dengan prinsip kerja penerangan Pak Wayan?","o":["Membiarkan es batu mencair secara alami di dalam gelas pada suhu ruangan.","Mendidihkan air menggunakan kompor gas hingga mengeluarkan uap panas.","Menjemur pakaian di bawah terik sinar matahari hingga airnya menguap.","Menekan tombol bel rumah (input) yang menghasilkan suara dering bel (output)."],"x":"Bel rumah bekerja persis seperti rangkaian push-button dan output, di mana penekanan tombol langsung memicu luaran bunyi."},
+ "en":{"q":"Which of the following is an everyday example of an Input-Output system that works like Pak Wayan's lighting?","o":["Letting ice cubes melt naturally in a glass at room temperature.","Boiling water on a gas stove until it gives off hot steam.","Drying clothes under the hot sun until the water evaporates.","Pressing a doorbell button (input) that produces the ringing sound (output)."],"x":"A doorbell works exactly like a push-button and output circuit: pressing the button immediately triggers the sound output."}},
+{"t":"o",
+ "id":{"q":"Jelaskan alur kerja singkat dari rangkaian lampu Pak Wayan mulai dari tindakan Pak Wayan hingga lampu menyala!","m":"Pak Wayan menekan komponen input (push-button) → daya dari baterai dan sinyal diteruskan melalui mainboard/kabel (dan splitter bila memakai beberapa output) → komponen output (lampu LED/buzzer) menyala.","x":"Alur dasarnya dimulai dari aksi input oleh pengguna yang mengalirkan sinyal/daya melalui rangkaian ke komponen output agar lampu menyala."},
+ "en":{"q":"Briefly explain how Pak Wayan's lamp circuit works, from Pak Wayan's action until the lamp turns on!","m":"Pak Wayan presses the input component (push-button) → power from the battery and the signal are passed through the mainboard/cables (and the splitter if there are several outputs) → the output component (LED lamp/buzzer) turns on.","x":"The basic flow starts with the user's input action, which sends the signal and power through the circuit to the output component so that the lamp turns on."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));if(d.x){fb.appendChild(h("p",null,L("why")+" "+d.x))}fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+var copyTimer;
+$("copy").addEventListener("click",function(){
+  var btn=this,url=location.href;
+  function flash(){btn.textContent="Tersalin!";clearTimeout(copyTimer);copyTimer=setTimeout(function(){btn.textContent="Salin link"},1600)}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");flash()}catch(e){}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(flash,fallback)}else{fallback()}
+});
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

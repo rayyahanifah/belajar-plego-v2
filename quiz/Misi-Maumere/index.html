@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terbang Seimbang · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+.topnav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 15px);right:20px;display:flex;gap:10px;z-index:5}
+.tn{font:inherit;font-size:15px;font-weight:600;height:46px;padding:0 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:0;transition:transform .12s ease,box-shadow .12s ease}
+.tn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.18)}
+.tn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tn-back{background:#FFFFFF;color:#18223F;border:1.5px solid var(--btn-line)}
+.tn-copy{background:var(--gold);color:#18223F}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p + p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn,.tn{transition:none}}
+@media (max-width:900px){.topnav{position:static;justify-content:flex-end;padding:14px 20px 0}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}.tn{height:40px;padding:0 16px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <nav class="topnav" aria-label="Navigasi">
+    <a class="tn tn-back" id="back" href="../">← Daftar misi</a>
+    <button class="tn tn-copy" id="copy" type="button">Salin link</button>
+  </nav>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Balanced Flight",sub:"Maumere Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Terbang Seimbang",sub:"Misi Maumere · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t":"s","ans":[2],
+ "id":{"q":"Berdasarkan informasi mengenai penerbangan di Indonesia Tengah, apa peran utama Bandara Maumere yang terletak di Flores, NTT?","o":["Menjadi pusat perawatan utama untuk seluruh jenis pesawat komersial berbadan lebar.","Menjadi tempat akademi tunggal bagi pelatihan pilot pesawat jet tempur.","Berfungsi sebagai titik berangkat pesawat perintis untuk menghubungkan pulau-pulau terpencil.","Melayani rute penerbangan transit internasional antarbenua."],"x":"Bandara kecil di Maumere menjadi hub penting bagi pesawat perintis untuk membuka aksesibilitas ke wilayah-wilayah terisolasi di sekitarnya."},
+ "en":{"q":"Based on the information about aviation in Central Indonesia, what is the main role of Maumere Airport, located in Flores, NTT?","o":["To be the main maintenance center for all types of wide-body commercial aircraft.","To be the only academy for training fighter jet pilots.","To serve as the departure point for pioneer aircraft that connect remote islands.","To serve intercontinental international transit flight routes."],"x":"The small airport in Maumere is an important hub for pioneer aircraft, opening up access to the isolated areas around it."}},
+{"t":"s","ans":[3],
+ "id":{"q":"Mengapa keberadaan Tilt Sensor sangat membantu Kapten Ary saat mengemudikan pesawat perintis?","o":["Alat ini secara otomatis mengatur kecepatan baling-baling mesin pesawat.","Alat ini berfungsi mengukur sisa bahan bakar yang berada di dalam tangki pesawat.","Alat ini mengendalikan kemudi secara otomatis agar pesawat kembali ke posisi datar.","Alat ini memberi tahu secara langsung saat pesawat miring meskipun perhatian pilot sedang fokus memegang kemudi."],"x":"Tilt Sensor bertindak sebagai pengingat instan yang menyalakan sinyal peringatan saat pesawat mengalami kemiringan tanpa mewajibkan pilot terus melihat indikator manual."},
+ "en":{"q":"Why is the Tilt Sensor so helpful to Captain Ary when flying a pioneer aircraft?","o":["It automatically controls the speed of the aircraft's engine propeller.","It measures the remaining fuel inside the aircraft's tank.","It automatically controls the steering so the aircraft returns to a level position.","It tells the pilot immediately when the aircraft tilts, even while the pilot's attention is focused on holding the controls."],"x":"The Tilt Sensor acts as an instant reminder that turns on a warning signal when the aircraft tilts, without requiring the pilot to keep watching a manual indicator."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Dalam konsep alur kerja elektronik (Input - Konektor - Output) pada kit PLEGO, Tilt Sensor dikategorikan sebagai...","o":["Sumber energi utama, yang menyuplai tegangan listrik ke seluruh modul.","Output (aksi), karena memberikan tanggapan fisik berupa pancaran cahaya.","Input (alat indra), karena bertugas mendeteksi perubahan kondisi atau posisi fisik.","Konektor utama, yang menyatukan dua jalur data secara bersamaan."],"x":"Sensor berfungsi menyerupai alat indra yang menerima rangsangan fisik berupa kemiringan dari lingkungan sekitarnya."},
+ "en":{"q":"In the electronic workflow concept (Input - Connector - Output) of the PLEGO kit, the Tilt Sensor is categorized as...","o":["The main energy source, which supplies electrical voltage to all modules.","Output (action), because it gives a physical response in the form of emitted light.","Input (sense organ), because it detects changes in physical condition or position.","The main connector, which joins two data paths at once."],"x":"A sensor works like a sense organ that receives physical stimuli, such as tilting, from its surroundings."}},
+{"t":"s","ans":[0],
+ "id":{"q":"Bagaimana respons awal Tilt Sensor ketika pesawat terbang lurus dan berada dalam kondisi seimbang?","o":["Tilt Sensor berada dalam kondisi diam dan tidak menyalakan lampu indikator.","Tilt Sensor membuat lampu indikator berkedip-kedip secara perlahan.","Tilt Sensor mematikan aliran listrik dari baterai secara permanen.","Tilt Sensor mengirimkan sinyal bahaya terus-menerus ke mainboard."],"x":"Selama posisi sejajar/lurus dan tidak ada kemiringan, sensor tetap berada pada keadaan tenang (inaktif) sehingga lampu tanda tidak terpicu."},
+ "en":{"q":"What is the Tilt Sensor's initial response when the aircraft flies straight and is in a balanced condition?","o":["The Tilt Sensor stays idle and does not turn on the indicator light.","The Tilt Sensor makes the indicator light blink slowly.","The Tilt Sensor permanently cuts the electricity flow from the battery.","The Tilt Sensor continuously sends a danger signal to the mainboard."],"x":"As long as the position is level/straight and there is no tilt, the sensor stays calm (inactive), so the indicator light is not triggered."}},
+{"t":"m","ans":[0,1,3],
+ "id":{"q":"Manakah dari pernyataan berikut yang secara tepat menggambarkan alur kerja komponen kit PLEGO saat mendeteksi kemiringan?","o":["Mainboard bertindak sebagai penyambung dan pemroses sinyal antara komponen input dan output.","Tilt Sensor berfungsi sebagai masukan (input) yang mengindera perubahan kemiringan.","Battery Pack berfungsi sebagai komponen output yang menampilkan data hasil pengukuran.","LED bertindak sebagai keluaran (output) yang memberikan tanda berupa pancaran cahaya."],"x":"Tilt Sensor mendeteksi kemiringan sebagai input, Mainboard menyambungkan dan memproses sinyal, serta LED menyala sebagai output; Battery Pack adalah penyedia daya, bukan output."},
+ "en":{"q":"Which of the following statements correctly describe the workflow of the PLEGO kit components when detecting a tilt?","o":["The Mainboard acts as the connector and signal processor between the input and output components.","The Tilt Sensor works as an input that senses changes in tilt.","The Battery Pack works as an output component that displays the measurement data.","The LED acts as an output that gives a sign in the form of emitted light."],"x":"The Tilt Sensor detects tilt as an input, the Mainboard connects and processes the signal, and the LED lights up as an output; the Battery Pack is the power supplier, not an output."}},
+{"t":"m","ans":[0,3],
+ "id":{"q":"Berdasarkan aktivitas tantangan inovasi cilik, bagaimana prinsip sistem Tilt Sensor dapat dimanfaatkan untuk membantu warga di desa rawan longsor?","o":["Memasang Tilt Sensor pada pergerakan tanah lereng untuk memberikan sinyal peringatan dini saat tanah mulai bergeser.","Menggantikan seluruh proses evakuasi warga dengan menghentikan hujan secara otomatis.","Menggunakan sistem sensor untuk secara otomatis menahan runtuhan tanah tanpa bantuan alat fisik lain.","Mengintegrasikan sensor kemiringan pada fondasi tiang atau bangunan untuk mendeteksi potensi fondasi yang miring."],"x":"Tilt Sensor dapat dipasang pada lereng atau fondasi bangunan untuk mendeteksi pergeseran/kemiringan awal sebagai peringatan dini, bukan untuk menahan longsor secara fisik atau menggantikan evakuasi."},
+ "en":{"q":"Based on the little innovator challenge activity, how can the principle of the Tilt Sensor system be used to help residents of a landslide-prone village?","o":["Attaching a Tilt Sensor to the movement of the slope's soil to give an early warning signal when the ground starts to shift.","Replacing the whole evacuation process by automatically stopping the rain.","Using a sensor system to automatically hold back falling soil without any other physical equipment.","Integrating a tilt sensor into the foundation of a pole or building to detect a potentially tilting foundation."],"x":"A Tilt Sensor can be installed on a slope or a building foundation to detect early shifting/tilting as an early warning, not to physically hold back a landslide or replace evacuation."}},
+{"t":"m","ans":[0,1,3],
+ "id":{"q":"Keterampilan masa depan (Future Skills) apa saja yang dilatih ketika siswa mempelajari dan merangkai sistem Tilt Sensor dengan PLEGO?","o":["Berpikir sistematis dalam memahami keterkaitan antar-komponen alur elektronik.","Pemecahan masalah (Problem Solving) dalam merancang solusi nyata untuk kondisi darurat.","Penghafalan nama-nama seluruh bandara internasional di dunia.","Pengembangan literasi dan pemahaman dasar-dasar teknologi."],"x":"Merangkai sistem Tilt Sensor melatih berpikir sistematis, pemecahan masalah (problem solving), dan literasi dasar teknologi."},
+ "en":{"q":"Which future skills are trained when students learn about and assemble a Tilt Sensor system with PLEGO?","o":["Systematic thinking in understanding how the components of the electronic flow relate to each other.","Problem solving in designing real solutions for emergency conditions.","Memorizing the names of all international airports in the world.","Developing literacy and a basic understanding of technology."],"x":"Assembling a Tilt Sensor system trains systematic thinking, problem solving, and basic technology literacy."}},
+{"t":"o",
+ "id":{"q":"Jelaskan mengapa lampu LED dipasang sebagai komponen keluaran (output) pada sistem deteksi kemiringan pesawat!","m":"Karena LED berfungsi memberikan tanda atau peringatan visual berupa cahaya saat mendeteksi adanya kemiringan berdasarkan sinyal input dari Tilt Sensor.","x":"LED menjadi indikator keluaran visual untuk memberi tahu kondisi kemiringan kepada pengguna/pilot."},
+ "en":{"q":"Explain why an LED lamp is installed as the output component in the aircraft tilt detection system!","m":"Because the LED gives a visual sign or warning in the form of light when a tilt is detected, based on the input signal from the Tilt Sensor.","x":"The LED serves as a visual output indicator that tells the user/pilot about the tilt condition."}},
+{"t":"o",
+ "id":{"q":"Bandingkan kondisi Tilt Sensor saat pesawat terbang dalam posisi lurus seimbang dengan kondisi saat pesawat mulai miring!","m":"Saat posisi lurus seimbang (datar), Tilt Sensor berada dalam kondisi diam/inaktif sehingga tidak memicu sinyal peringatan/lampu indikator; saat pesawat mulai miring, sakelar/mekanisme internal sensor terpicu dan mengirimkan sinyal input melalui mainboard untuk mengaktifkan komponen output (seperti LED).","x":"Perbedaan utamanya ada pada status pemicuan sinyal input akibat perubahan sudut kemiringan (datar = diam/tidak terpicu, miring = terpicu/mengirim sinyal)."},
+ "en":{"q":"Compare the condition of the Tilt Sensor when the aircraft flies in a straight, balanced position with its condition when the aircraft starts to tilt!","m":"In a straight, balanced (level) position, the Tilt Sensor is idle/inactive, so it does not trigger a warning signal/indicator light; when the aircraft starts to tilt, the sensor's internal switch/mechanism is triggered and sends an input signal through the mainboard to activate the output component (such as the LED).","x":"The main difference is the triggering status of the input signal due to the change in tilt angle (level = idle/not triggered, tilted = triggered/sending a signal)."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Dalam simulasi kit PLEGO, jika siswa menghubungkan Tilt Sensor ke port input Mainboard dan modul LED ke port output Mainboard lalu menyambungkan daya baterai, apa yang terjadi saat modul Tilt Sensor dimiringkan?","o":["Lampu LED tetap mati karena sinyal kemiringan tidak dapat dibaca oleh Mainboard.","Mainboard akan memutuskan seluruh arus listrik agar modul LED tidak rusak.","Sinyal dari Tilt Sensor diteruskan oleh Mainboard untuk menyalakan LED sebagai tanda peringatan.","Battery Pack secara otomatis terisi ulang energinya."],"x":"Ketika sensor miring, pemicunya terbaca dan sinyal diteruskan oleh Mainboard agar daya mengalir ke modul LED sehingga lampu menyala."},
+ "en":{"q":"In the PLEGO kit simulation, if a student connects the Tilt Sensor to the Mainboard's input port and the LED module to the Mainboard's output port, then connects the battery power, what happens when the Tilt Sensor module is tilted?","o":["The LED stays off because the tilt signal cannot be read by the Mainboard.","The Mainboard cuts off all electric current so the LED module is not damaged.","The signal from the Tilt Sensor is passed on by the Mainboard to turn on the LED as a warning sign.","The Battery Pack automatically recharges its energy."],"x":"When the sensor tilts, its trigger is read and the signal is passed on by the Mainboard so power flows to the LED module and the lamp lights up."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));if(d.x){fb.appendChild(h("p",null,L("why")+" "+d.x))}fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+var copyTimer;
+$("copy").addEventListener("click",function(){
+  var btn=this,url=location.href;
+  function flash(){btn.textContent="Tersalin!";clearTimeout(copyTimer);copyTimer=setTimeout(function(){btn.textContent="Salin link"},1600)}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");flash()}catch(e){}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(flash,fallback)}else{fallback()}
+});
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
