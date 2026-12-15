@@ -12,6 +12,7 @@ const MISI = [
   { slug: "Misi-Larantuka", judul: "Smart Thread Spinning Machine", misi: "Mission Larantuka", komponen: ["Touch Sensor", "Logic NOT", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Dompu",     judul: "Night Rescue Drone", misi: "Mission Dompu", komponen: ["Light Sensor", "Push Button", "Logic OR" , "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Buton",     judul: "Smart Asphalt Conveyor", misi: "Mission Buton", komponen: ["IR Sensor", "Logic NOT", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Bima",      judul: "Smart Rocket Launch System", misi: "Mission Bima", komponen: ["Push Button", "Logic AND", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Muna",      judul: "Kabori Explorer Car", misi: "Mission Muna", komponen: ["Push Button", "Lock Switch", "Logic AND", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Ruteng",    judul: "Coffee Courier", misi: "Mission Ruteng", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Enggano",   judul: "Smart Rocket Launch System Enggano", misi: "Mission Enggano", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
