@@ -18,6 +18,8 @@ const MISI = [
   { slug: "Misi-Enggano",   judul: "Smart Rocket Launch System Enggano", misi: "Mission Enggano", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bangka",    judul: "Dome Dryer Exhaust Fan", misi: "Mission Bangka", komponen: ["Light Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Palembang", judul: "Smart Lift Bridge Palembang", misi: "Mission Palembang", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Riau",      judul: "Pacu Jalur Boat", misi: "Mission Riau", komponen: ["Push Button", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Padang",    judul: "Nasi Padang Delivery Bot", misi: "Mission Padang", komponen: ["Robot", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-NusaPenida", judul: "Automated Fisherman’s Lights", misi: "Mission Nusa Penida", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Wakatobi",  judul: "Footsteps of a Marine Researcher", misi: "Mission Wakatobi", komponen: ["Push Button", "Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-SulawesiTengah", judul: "Disaster Response Simulation: Alert Signal", misi: "Mission Sulawesi Tengah", komponen: ["LED", "Buzzer", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
