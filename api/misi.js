@@ -17,7 +17,12 @@ const MISI = [
   { slug: "Misi-Enggano", judul: "Smart Rocket Launch System Enggano", misi: "Mission Enggano", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bangka", judul: "Dome Dryer Exhaust Fan", misi: "Mission Bangka", komponen: ["Light Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Palembang", judul: "Smart Lift Bridge Palembang", misi: "Mission Palembang", komponen: ["Touch Sensor", "Logic AND", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
-];  
+  { slug: "Misi-NusaPenida", judul: "Lampu Nelayan Otomatis", misi: "Misi Nusa Penida", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Wakatobi", judul: "Jejak Sang Peneliti Laut", misi: "Misi Wakatobi", komponen: ["Push Button", "Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-SulawesiTengah", judul: "Simulasi Tanggap Bencana Sinyal Siaga", misi: "Misi Sulawesi Tengah", komponen: ["LED", "Buzzer", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Maumere", judul: "Terbang Seimbang", misi: "Misi Maumere", komponen: ["Tilt Sensor", "LED"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Banjarmasin", judul: "Perahu Klotok", misi: "Misi Banjarmasin", komponen: ["Lock Switch", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
+]; 
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
 const signScope = (secret, scope) => crypto.createHmac("sha256", secret).update(`misi:${scope}`).digest("hex");
