@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robot Pengantar Nasi Padang · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Nasi Padang Delivery Robot",sub:"Padang · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Robot Pengantar Nasi Padang",sub:"Padang · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t": "s", "id": {"q": "Dalam pembuatan robot pengantar makanan, komponen motor listrik memainkan peranan yang sangat krusial. Apa fungsi utama dari motor listrik pada robot pengantar nasi Padang tersebut?", "o": ["Mengubah energi listrik dari baterai menjadi gerakan putar untuk menggerakkan bagian robot.", "Memutus dan menghubungkan arus listrik secara otomatis saat robot menabrak rintangan.", "Mengatur arah navigasi robot menggunakan pemancar inframerah.", "Menyimpan daya listrik agar robot dapat beroperasi tanpa memerlukan baterai."], "x": "Motor listrik mengubah energi listrik dari baterai menjadi gerakan putar yang menggerakkan roda atau bagian robot lainnya."}, "en": {"q": "In building a food delivery robot, the electric motor plays a crucial role. What is the main function of the electric motor in the Nasi Padang delivery robot?", "o": ["Converting electrical energy from the battery into rotational motion to move parts of the robot.", "Automatically cutting and connecting the current when the robot hits an obstacle.", "Setting the robot's navigation direction using an infrared emitter.", "Storing electrical power so the robot can run without needing a battery."], "x": "The electric motor converts electrical energy from the battery into rotational motion that drives the wheels or other parts of the robot."}, "ans": [0]},
+{"t": "s", "id": {"q": "Pada modul pembelajaran, Saka menunjukkan sebuah sakelar (tombol/switch) yang terpasang di bagian blok motor robot. Apa fungsi utama sakelar tersebut dalam sistem kelistrikan robot?", "o": ["Mengontrol dan mengatur mengalirnya arus listrik ke motor agar motor dapat dinyalakan atau dimatikan.", "Meningkatkan tegangan baterai secara otomatis agar kecepatan robot bertambah.", "Mengisi ulang daya baterai ketika robot sedang bergerak di jalanan.", "Mengubah arah putaran roda robot secara otomatis setiap beberapa detik."], "x": "Sakelar membuka atau menutup aliran arus listrik ke motor, sehingga motor dapat dinyalakan atau dimatikan."}, "en": {"q": "In the learning module, Saka shows a switch mounted on the robot's motor block. What is the main function of this switch in the robot's electrical system?", "o": ["Controlling the flow of electric current to the motor so the motor can be switched on or off.", "Automatically raising the battery voltage so the robot goes faster.", "Recharging the battery while the robot is moving along the road.", "Automatically changing the spinning direction of the robot's wheels every few seconds."], "x": "The switch opens or closes the flow of current to the motor, so the motor can be switched on or off."}, "ans": [0]},
+{"t": "m", "id": {"q": "Berdasarkan cerita latar belakang Misi Padang, latar belakang apa saja yang mendorong perlunya dirancang robot pengantar nasi Padang di rumah makan Sumatra Barat?", "o": ["Memastikan makanan sampai ke meja pelanggan dengan cepat.", "Mengharuskan rumah makan mengganti seluruh staf manusia dengan mesin otomatis secara total.", "Pelayan rumah makan harus membawa banyak piring nasi Padang sekaligus setiap hari.", "Mencegah agar hidangan tidak tumpah atau jatuh saat diantarkan."], "x": "Robot dirancang untuk membantu pelayan yang membawa banyak piring, mengantar makanan dengan cepat, dan menjaga hidangan tidak tumpah. Tujuannya membantu, bukan mengganti seluruh staf manusia."}, "en": {"q": "Based on the background story of the Padang Mission, what reasons drove the need to design a Nasi Padang delivery robot at a West Sumatra restaurant?", "o": ["Making sure the food reaches the customer's table quickly.", "Forcing the restaurant to replace all human staff with automatic machines completely.", "Restaurant waiters have to carry many plates of Nasi Padang at once every day.", "Preventing the dishes from spilling or falling during delivery."], "x": "The robot is designed to help waiters who carry many plates, deliver food quickly, and keep the dishes from spilling. The goal is to help, not to replace all the human staff."}, "ans": [0, 2, 3]},
+{"t": "o", "id": {"q": "Jelaskan hubungan antara prinsip kerja kipas angin genggam yang dipegang Saka dengan komponen motor pada robot pengantar makanan!", "m": "Kipas angin genggam dan robot pengantar makanan sama-sama memakai motor listrik. Pada kipas, motor memutar baling-baling sehingga menghasilkan angin. Pada robot, motor memutar roda sehingga robot bergerak. Prinsipnya sama: motor mengubah energi listrik dari baterai menjadi gerakan putar, dan sakelar dipakai untuk menyalakan atau mematikannya."}, "en": {"q": "Explain the relationship between how the handheld fan Saka holds works and the motor component in the food delivery robot!", "m": "The handheld fan and the food delivery robot both use an electric motor. In the fan, the motor spins the blades to produce wind. In the robot, the motor spins the wheels so the robot moves. The principle is the same: the motor turns electrical energy from the battery into rotational motion, and a switch is used to turn it on or off."}, "ans": []},
+{"t": "s", "id": {"q": "Pada tahap akhir perakitan proyek Misi Padang, dibuat piring penampung nasi Padang dari bahan kardus. Bahan perekat apa yang digunakan untuk menyatukan susunan kardus tersebut?", "o": ["Lem tembak panas (hot glue)", "Paku keling plastik", "Kawat besi spiral", "Paper tape (selotip kertas)"], "x": "Susunan kardus piring penampung disatukan dengan paper tape (selotip kertas), yang aman dan mudah dipakai anak-anak."}, "en": {"q": "In the final assembly stage of the Padang Mission project, a cardboard plate to hold the Nasi Padang is made. What adhesive is used to join the cardboard pieces?", "o": ["Hot glue", "Plastic rivets", "Spiral iron wire", "Paper tape"], "x": "The cardboard plate pieces are joined with paper tape, which is safe and easy for children to use."}, "ans": [3]},
+{"t": "m", "id": {"q": "Manakah dari komponen-komponen berikut yang digunakan dalam konstruksi dan perakitan robot pengantar nasi Padang PLEGO?", "o": ["Roda gigi/roda bergerigi berwarna merah (red gears/wheels).", "Balok kerangka berlubang berwarna kuning dan sian (yellow & cyan beams).", "Sepasang hiasan mata mainan (googly eyes).", "Layar monitor LCD digital."], "x": "Robot dirakit dari roda gigi merah, balok kerangka berlubang kuning dan sian, serta hiasan mata mainan. Layar LCD tidak dipakai."}, "en": {"q": "Which of the following components are used to build and assemble the PLEGO Nasi Padang delivery robot?", "o": ["Red gears/wheels.", "Yellow and cyan perforated frame beams.", "A pair of toy googly eyes.", "A digital LCD monitor screen."], "x": "The robot is built from red gears/wheels, yellow and cyan perforated frame beams, and toy googly eyes. An LCD screen is not used."}, "ans": [0, 1, 2]},
+{"t": "o", "id": {"q": "Mengapa perakit harus memperhatikan perbedaan bentuk dan jenis lubang pada balok maupun roda gigi saat merakit robot PLEGO?", "m": "Karena setiap komponen punya bentuk dan jenis lubang yang berbeda, sehingga hanya cocok dipasang dengan pasangan yang tepat. Jika salah memasang, sambungan bisa longgar atau tidak terpasang, roda gigi tidak berputar mulus, dan robot tidak bergerak dengan benar. Memperhatikan lubang membuat rangka kokoh dan putaran motor tersalur dengan baik."}, "en": {"q": "Why must the builder pay attention to the differences in shape and type of holes on the beams and gears when assembling a PLEGO robot?", "m": "Because each component has a different shape and type of hole, so it only fits with the right matching part. If it is fitted wrongly, the joint can be loose or not attach, the gears will not turn smoothly, and the robot will not move properly. Paying attention to the holes keeps the frame sturdy and lets the motor's rotation pass through well."}, "ans": []},
+{"t": "s", "id": {"q": "Selain panduan merakit robot, terdapat materi edukasi 'Membangun Indonesia #1' berupa kartu bergambar. Apa tujuan utama dari penyediaan koleksi flashcard tersebut?", "o": ["Menyajikan resep lengkap masakan khas dari berbagai daerah di Indonesia.", "Memberikan petunjuk teknis mengenai cara perbaikan mesin-mesin industri berat.", "Mengajarkan tata cara penggunaan peralatan rumah tangga listrik.", "Melengkapi pengetahuan anak-anak mengenai inovasi kreatif dari berbagai profesi di masa depan."], "x": "Flashcard 'Membangun Indonesia #1' melengkapi pengetahuan anak tentang inovasi kreatif dari berbagai profesi di masa depan."}, "en": {"q": "Besides the robot assembly guide, there is educational material called 'Building Indonesia #1' in the form of picture cards. What is the main purpose of providing this flashcard collection?", "o": ["To present complete recipes of regional dishes from across Indonesia.", "To give technical instructions on repairing heavy industrial machines.", "To teach how to use electrical household appliances.", "To complete children's knowledge about creative innovation from various professions in the future."], "x": "The 'Building Indonesia #1' flashcards complete children's knowledge about creative innovation from various future professions."}, "ans": [3]},
+{"t": "m", "id": {"q": "Berdasarkan prinsip kerja mekanis dan kelistrikan, kondisi apa saja yang harus terpenuhi agar robot pengantar makanan dapat bergerak mengantarkan pesanan?", "o": ["Baterai terpasang dengan benar pada kompartemen di blok motor.", "Sakelar (switch) berada pada posisi menyala (ON).", "Kipas angin genggam harus terus dihembuskan ke arah robot dari belakang.", "Roda penggerak terhubung secara mekanis dengan poros motor."], "x": "Robot bergerak jika baterai terpasang benar, sakelar ON, dan roda terhubung mekanis ke poros motor. Kipas angin genggam tidak diperlukan."}, "en": {"q": "Based on the mechanical and electrical working principles, what conditions must be met for the food delivery robot to move and deliver an order?", "o": ["The battery is correctly installed in the compartment on the motor block.", "The switch is in the ON position.", "The handheld fan must keep blowing toward the robot from behind.", "The drive wheels are mechanically connected to the motor shaft."], "x": "The robot moves if the battery is installed correctly, the switch is ON, and the wheels are mechanically connected to the motor shaft. The handheld fan is not needed."}, "ans": [0, 1, 3]},
+{"t": "o", "id": {"q": "Bagaimana piring kardus buatan anak-anak berfungsi mendukung peran robot pengantar nasi Padang?", "m": "Piring kardus menjadi wadah atau tempat nasi Padang yang diletakkan di atas robot. Robot membawa piring itu ke meja pelanggan, sehingga makanan bisa diantarkan dengan rapi dan tidak tumpah. Piring ini juga menjadi bagian kreasi anak yang membuat proyek terasa nyata dan sesuai konteks rumah makan."}, "en": {"q": "How does the cardboard plate made by the children help support the role of the Nasi Padang delivery robot?", "m": "The cardboard plate serves as the holder for the Nasi Padang placed on top of the robot. The robot carries the plate to the customer's table, so the food is delivered neatly and without spilling. The plate is also part of the children's own creation, which makes the project feel real and fits the restaurant setting."}, "ans": []}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
