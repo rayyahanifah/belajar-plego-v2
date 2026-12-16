@@ -25,6 +25,7 @@ const MISI = [
   { slug: "Misi-SulawesiTengah", judul: "Disaster Response Simulation: Alert Signal", misi: "Mission Sulawesi Tengah", komponen: ["LED", "Buzzer", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Maumere",   judul: "Balanced Flight", misi: "Mission Maumere", komponen: ["Tilt Sensor", "LED"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Banjarmasin", judul: "Klotok Boat", misi: "Mission Banjarmasin", komponen: ["Lock Switch", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-NTB", judul: "Salt Pond System", misi: "Mission NTB", komponen: ["Light Sensor", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
