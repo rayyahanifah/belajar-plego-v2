@@ -25,12 +25,6 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
 .page{display:flex;flex-direction:column;min-height:100vh}
 .bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
-.topnav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 15px);right:20px;display:flex;gap:10px;z-index:5}
-.tn{font:inherit;font-size:15px;font-weight:600;height:46px;padding:0 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:0;transition:transform .12s ease,box-shadow .12s ease}
-.tn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.18)}
-.tn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.tn-back{background:#FFFFFF;color:#18223F;border:1.5px solid var(--btn-line)}
-.tn-copy{background:var(--gold);color:#18223F}
 main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
 .head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
@@ -100,18 +94,13 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .logo{display:flex;align-items:center;gap:10px}
 .logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
 .logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
-@media (prefers-reduced-motion:reduce){.track i,.btn,.tn{transition:none}}
-@media (max-width:900px){.topnav{position:static;justify-content:flex-end;padding:14px 20px 0}}
-@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}.tn{height:40px;padding:0 16px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="bar-top"><i></i><i></i></div>
-  <nav class="topnav" aria-label="Navigasi">
-    <a class="tn tn-back" id="back" href="../">← Daftar misi</a>
-    <button class="tn tn-copy" id="copy" type="button">Salin link</button>
-  </nav>
   <main>
     <div class="head">
       <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
@@ -324,18 +313,6 @@ function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}re
 $("l-id").addEventListener("click",function(){setLang("id")});
 $("l-en").addEventListener("click",function(){setLang("en")});
 
-var copyTimer;
-$("copy").addEventListener("click",function(){
-  var btn=this,url=location.href;
-  function flash(){btn.textContent="Tersalin!";clearTimeout(copyTimer);copyTimer=setTimeout(function(){btn.textContent="Salin link"},1600)}
-  function fallback(){
-    var ta=document.createElement("textarea");ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
-    document.body.appendChild(ta);ta.select();
-    try{document.execCommand("copy");flash()}catch(e){}
-    document.body.removeChild(ta);
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(flash,fallback)}else{fallback()}
-});
 
 reset();render();
 </script>
