@@ -7,7 +7,7 @@ const MISI = [
   { slug: "Misi-Ambon",     judul: "Spice Conveyor",        misi: "Mission Ambon",      komponen: ["Touch Sensor", "Motor DC"],           usia: "5-7 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Banda",     judul: "Submarine Exhaust Fan", misi: "Mission Banda",      komponen: ["IR Sensor", "Motor DC"],              usia: "5-7 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Merauke",   judul: "Patrol Helicopter",     misi: "Mission Merauke",    komponen: ["Push Button", "Motor DC"],            usia: "5-7 tahun", flashcard: true, quiz: true },
-  { slug: "Misi-Morotai",   judul: "Dodola Tide Alarm",     misi: "Mission Morotai",    komponen: ["Conductivity Sensor", "Buzzer"],      usia: "5-7 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Moratai",   judul: "Dodola Tide Alarm",     misi: "Mission Moratai",    komponen: ["Conductivity Sensor", "Buzzer"],      usia: "5-7 tahun", flashcard: true, quiz: true },
   { slug: "Misi-RajaAmpat", judul: "Treasure Hunter Robot", misi: "Mission Raja Ampat", komponen: ["Conductivity Sensor", "Motor DC"],    usia: "5-7 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Larantuka", judul: "Smart Thread Spinning Machine", misi: "Mission Larantuka", komponen: ["Touch Sensor", "Logic NOT", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Dompu",     judul: "Night Rescue Drone", misi: "Mission Dompu", komponen: ["Light Sensor", "Push Button", "Logic OR" , "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
@@ -26,10 +26,11 @@ const MISI = [
   { slug: "Misi-Maumere",   judul: "Balanced Flight", misi: "Mission Maumere", komponen: ["Tilt Sensor", "LED"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Banjarmasin", judul: "Klotok Boat", misi: "Mission Banjarmasin", komponen: ["Lock Switch", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Kintamani", judul: "Selivery bot", misi: "Mission Kintamani", komponen: ["Robot Basic"], usia: "5-8 tahun", flashcard: true, quiz: true },
-  { slug: "Misi-Biak", judul: "Inventor's Challenge", misi: "Mission Biak", komponen: ["Light Sensor", "Motor DC", "Push Button","LED", "Lock", "Touch Sensor", "Buzzer"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Biak", judul: "Inventor's Challenge", misi: "Mission Biak", komponen: ["Light Sensor", "Motor DC", "Push Button","LED", "Lock", "Touch Sensor", "Buzzer"], usia: "5-8 tahun", flashcard: false, quiz: true },
   { slug: "Misi-Jayapura", judul: "Youtefa Red Bridge Light", misi: "Mission Jayapura", komponen: ["Light Sensor", "LED", "Logic NOT"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Ternate", judul: "The Fire Tower's Secret Button", misi: "Mission Ternate", komponen: ["Push Button", "LED"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Wamena", judul: "Baliem Valley Inventor's Challenge", misi: "Mission Wamena", komponen: ["Light Sensor", "Motor DC", "Push Button","LED", "Lock", "Touch Sensor", "Buzzer"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-NTB", judul: "Salt Pond System", misi: "Mission NTB", komponen: ["Light Sensor", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
