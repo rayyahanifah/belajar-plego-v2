@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tombol Rahasia Menara Api · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p + p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"The Fire Tower's Secret Button",sub:"Ternate Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Tombol Rahasia Menara Api",sub:"Misi Ternate · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t":"s","ans":[0],
+ "id":{"q":"Mengapa kapal-kapal dari tempat yang jauh datang berlayar menuju Ternate dalam cerita \"Misi Ternate\"?","o":["Untuk mengumpulkan komoditas cengkih.","Untuk memperbaiki sirkuit listrik yang rusak di laut.","Untuk merakit menara suar berbahan balok susun.","Untuk menguji komponen modul elektronik P1 MAIN I/O."],"x":"Komoditas cengkih yang melimpah di Ternate menjadi daya tarik utama bagi kapal-kapal dagang dari berbagai penjuru untuk datang ke pelabuhannya."},
+ "en":{"q":"Why do ships from faraway places sail to Ternate in the story of \"Ternate Mission\"?","o":["To collect the clove commodity.","To repair a broken electric circuit at sea.","To assemble a lighthouse tower from stacking blocks.","To test the P1 MAIN I/O electronic module component."],"x":"The abundant cloves of Ternate are the main attraction that draws trading ships from all directions to its harbor."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Kendala utama apa yang dihadapi oleh kapal-kapal saat mendekati pelabuhan Ternate di waktu sore hingga malam hari?","o":["Pasokan baterai kapal habis sebelum mencapai daratan.","Terjadi badai besar yang merusak kemudi kapal.","Laut menjadi gelap sehingga kapal kesulitan menemukan jalur menuju pelabuhan.","Kedalaman air pelabuhan menjadi terlalu dangkal saat malam hari."],"x":"Berkurangnya cahaya di malam hari menyulitkan navigasi kapal, sehingga diperlukan menara suar bernyala terang sebagai panduan."},
+ "en":{"q":"What is the main obstacle ships face when approaching Ternate harbor from late afternoon into the night?","o":["The ship's battery supply runs out before reaching land.","A big storm occurs and damages the ship's rudder.","The sea becomes dark, so ships have difficulty finding the path to the harbor.","The harbor's water depth becomes too shallow at night."],"x":"The loss of light at night makes ship navigation difficult, so a brightly lit lighthouse is needed as a guide."}},
+{"t":"m","ans":[0,2],
+ "id":{"q":"Dalam eksperimen membuat rangkaian sirkuit menara suar PLEGO, manakah dari komponen berikut yang dikategorikan sebagai komponen Output?","o":["Motor (O4 MOTOR)","Modul Utama (P1 MAIN I/O)","LED (O1 LED)","Tombol Tekan / Push Button (i4 LOCK)"],"x":"LED (O1 LED) menghasilkan cahaya dan Motor (O4 MOTOR) menghasilkan gerakan sebagai komponen output, sedangkan Modul Utama (P1 MAIN I/O) berfungsi sebagai pusat penghubung/pemroses sinyal dan Tombol Tekan / Push Button (i4 LOCK) berfungsi sebagai input."},
+ "en":{"q":"In the experiment of building the PLEGO lighthouse circuit, which of the following components are categorized as Output components?","o":["Motor (O4 MOTOR)","Main Module (P1 MAIN I/O)","LED (O1 LED)","Push Button (i4 LOCK)"],"x":"The LED (O1 LED) produces light and the Motor (O4 MOTOR) produces movement as output components, while the Main Module (P1 MAIN I/O) works as the connecting hub/signal processor and the Push Button (i4 LOCK) works as an input."}},
+{"t":"s","ans":[3],
+ "id":{"q":"Bagaimana interaksi yang terjadi pada lampu menara suar ketika tombol tekan (Push Button) ditekan dan dilepaskan?","o":["LED tetap mati saat tombol ditekan dan baru menyala saat tombol dilepaskan.","LED akan berkedip terus-menerus tanpa henti meskipun tombol dilepaskan.","Motor akan berputar cepat saat tombol dilepaskan dan LED akan redup.","LED akan menyala saat tombol tekan ditekan dan mati saat tombol dilepaskan."],"x":"Menekan tombol akan menyambungkan arus listrik pada sirkuit sehingga LED menyala, dan melepasnya akan memutuskan aliran listrik."},
+ "en":{"q":"What interaction happens with the lighthouse lamp when the push button is pressed and released?","o":["The LED stays off when the button is pressed and only turns on when the button is released.","The LED blinks continuously without stopping even after the button is released.","The motor spins fast when the button is released and the LED dims.","The LED turns on when the push button is pressed and turns off when the button is released."],"x":"Pressing the button connects the electric current in the circuit so the LED lights up, and releasing it cuts the electric flow."}},
+{"t":"m","ans":[0,3],
+ "id":{"q":"Pada kegiatan simulasi berpasangan \"Build a Lighthouse Using LEGO\", dua peran apa yang dimainkan oleh para siswa?","o":["Penjaga Menara Suar (Lighthouse Keeper)","Pedagang Cengkih (Clove Merchant)","Nakhoda Pelabuhan (Harbor Master)","Kapal (Ship)"],"x":"Dalam simulasi berpasangan \"Build a Lighthouse Using LEGO\", siswa memerankan Penjaga Menara Suar (Lighthouse Keeper) dan Kapal (Ship)."},
+ "en":{"q":"In the paired simulation activity \"Build a Lighthouse Using LEGO\", which two roles do the students play?","o":["Lighthouse Keeper","Clove Merchant","Harbor Master","Ship"],"x":"In the paired simulation \"Build a Lighthouse Using LEGO\", students play the Lighthouse Keeper and the Ship."}},
+{"t":"o",
+ "id":{"q":"Sebutkan tiga instruksi navigasi yang dapat diberikan oleh Penjaga Menara Suar untuk memandu Kapal menuju pelabuhan dalam aktivitas simulasi berpasangan!","m":"Contoh tiga instruksi navigasi: (1) menyalakan/mengedipkan lampu menara suar sebagai tanda arah/peringatan agar kapal mendekat ke jalur aman, (2) mengarahkan kapan kapal harus belok kiri atau belok kanan menuju pelabuhan, dan (3) memberi sinyal kapan kapal harus melaju lurus atau berhenti/berlabuh di pelabuhan.","x":"Penjaga menara suar memandu kapal melalui sinyal arah, belokan, dan kecepatan/posisi berlabuh agar kapal sampai ke pelabuhan dengan aman."},
+ "en":{"q":"Name three navigation instructions the Lighthouse Keeper can give to guide the Ship to the harbor in the paired simulation activity!","m":"Example of three navigation instructions: (1) turning on/blinking the lighthouse lamp as a direction/warning sign so the ship approaches the safe path, (2) directing when the ship should turn left or turn right toward the harbor, and (3) signaling when the ship should go straight ahead or stop/dock at the harbor.","x":"The lighthouse keeper guides the ship through signals for direction, turns, and speed/docking position so the ship reaches the harbor safely."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Apa fungsi utama dari papan modul P1 MAIN I/O dalam rangkaian lampu menara suar?","o":["Menghasilkan daya listrik mandiri tanpa memerlukan baterai.","Memancarkan sinar kilat langsung saat hari mulai sore.","Menghubungkan dan mengintegrasikan komponen masukan (input) dengan komponen keluaran (output).","Mengatur warna kabel sirkuit secara otomatis."],"x":"Modul P1 MAIN I/O berfungsi sebagai pusat jalur sirkuit yang meneruskan sinyal dari input (seperti tombol) menuju output (seperti LED)."},
+ "en":{"q":"What is the main function of the P1 MAIN I/O module board in the lighthouse lamp circuit?","o":["To generate its own electrical power without needing a battery.","To emit a flash of light directly when the afternoon begins.","To connect and integrate the input components with the output components.","To automatically set the color of the circuit cables."],"x":"The P1 MAIN I/O module works as the hub of the circuit paths that passes the signal from the input (such as the button) to the output (such as the LED)."}},
+{"t":"m","ans":[0,1,3],
+ "id":{"q":"Keterampilan masa depan (Future Skills) apa saja yang dikembangkan melalui pengerjaan modul proyek \"Misi Ternate: Lighthouse\"?","o":["Literasi Teknologi Dasar (Basic Technology Literacy)","Berpikir Sistematik Dasar (Basic Systematic Thinking)","Pemrograman Algoritma Tingkat Lanjut (Advanced Algorithm Programming)","Pemecahan Masalah Dasar (Basic Problem Solving)"],"x":"Proyek \"Misi Ternate: Lighthouse\" melatih literasi teknologi dasar, berpikir sistematik dasar, dan pemecahan masalah dasar—bukan pemrograman algoritma tingkat lanjut."},
+ "en":{"q":"Which future skills are developed through the project module \"Ternate Mission: Lighthouse\"?","o":["Basic Technology Literacy","Basic Systematic Thinking","Advanced Algorithm Programming","Basic Problem Solving"],"x":"The \"Ternate Mission: Lighthouse\" project trains basic technology literacy, basic systematic thinking, and basic problem solving, not advanced algorithm programming."}},
+{"t":"o",
+ "id":{"q":"Mengapa siswa disarankan untuk bertukar peran (switch roles) setelah menyelesaikan satu putaran permainan simulasi menara suar?","m":"Agar setiap siswa dapat merasakan kedua sudut pandang—baik sebagai pemberi sinyal/panduan navigasi maupun sebagai pihak yang menerima sinyal dan menjalankan navigasi—sehingga memahami alur kerja komunikasi dan kerja sama secara lebih menyeluruh.","x":"Bertukar peran membantu siswa memahami kedua sisi proses navigasi dan komunikasi dalam simulasi secara seimbang."},
+ "en":{"q":"Why are students advised to switch roles after finishing one round of the lighthouse simulation game?","m":"So every student can experience both points of view, both as the one who gives the signals/navigation guidance and as the one who receives the signals and carries out the navigation, so they understand the flow of communication and teamwork more thoroughly.","x":"Switching roles helps students understand both sides of the navigation and communication process in the simulation in a balanced way."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Berdasarkan aturan Hak Kekayaan Intelektual (HKI) yang tertera pada dokumen PLEGO, tindakan mana yang dilarang keras tanpa izin tertulis?","o":["Merakit balok LEGO untuk membuat bentuk menara suar di kelas.","Menanyakan fungsi tombol tekan kepada instruktur kelas.","Melakukan penggandaan, pendistribusian, atau penggunaan materi untuk kepentingan komersial.","Mendiskusikan pertanyaan proyek bersama orang tua di rumah."],"x":"Materi modul dilindungi oleh Undang-Undang Hak Cipta Republik Indonesia sehingga pemanfaatan komersial tanpa izin melanggar hukum."},
+ "en":{"q":"Based on the Intellectual Property Rights (IPR) rules stated in the PLEGO document, which action is strictly prohibited without written permission?","o":["Assembling LEGO blocks to make a lighthouse shape in class.","Asking the class instructor about the function of the push button.","Copying, distributing, or using the material for commercial purposes.","Discussing the project questions with parents at home."],"x":"The module material is protected by the Copyright Law of the Republic of Indonesia, so commercial use without permission violates the law."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));if(d.x){fb.appendChild(h("p",null,L("why")+" "+d.x))}fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
