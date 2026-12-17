@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Wamena: Tantangan Inventor Lembah Baliem · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Baliem Valley Inventor's Challenge",sub:"Wamena · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Tantangan Inventor Lembah Baliem",sub:"Wamena · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+/* Misi Wamena: Baliem Valley Inventor's Challenge: pasangan input-output (PLEGO + micro:bit), alur desain penemuan */
+var DECK=[
+{"en": {"q": "What is the primary role of an input component in an electronic prototyping system like PLEGO?", "a": "It detects environmental signals or user actions (such as touch, light, motion, or tilt) and sends that information into the system."}, "id": {"q": "Apa peran utama komponen input dalam sistem prototipe elektronik seperti PLEGO?", "a": "Mendeteksi sinyal lingkungan atau aksi pengguna (seperti sentuhan, cahaya, gerakan, atau kemiringan) lalu mengirim informasinya ke sistem."}},
+{"en": {"q": "What is the primary role of an output component in a micro:bit or PLEGO invention?", "a": "It performs a physical action or displays a result (such as lighting an LED, sounding a buzzer, or spinning a motor) in response to input signals."}, "id": {"q": "Apa peran utama komponen output pada penemuan micro:bit atau PLEGO?", "a": "Melakukan aksi fisik atau menampilkan hasil (seperti menyalakan LED, membunyikan buzzer, atau memutar motor) sebagai respons terhadap sinyal input."}},
+{"en": {"q": "Is the PLEGO module labeled i2 TOUCH an input or an output component?", "a": "It is an input component (i2 TOUCH sensor), which senses physical contact or touch."}, "id": {"q": "Apakah modul PLEGO berlabel i2 TOUCH termasuk komponen input atau output?", "a": "Komponen input (sensor i2 TOUCH), yang merasakan sentuhan atau kontak fisik."}},
+{"en": {"q": "Is the PLEGO module labeled o1 LED an input or an output component?", "a": "It is an output component (o1 LED), which emits light when powered by an electronic signal."}, "id": {"q": "Apakah modul PLEGO berlabel o1 LED termasuk komponen input atau output?", "a": "Komponen output (o1 LED), yang memancarkan cahaya saat diberi sinyal elektronik."}},
+{"en": {"q": "Which of these PLEGO modules are classified as inputs: LED, Touch Sensor, Motor, Light Sensor, Buzzer, Motion Sensor?", "a": "Touch Sensor, Light Sensor, and Motion Sensor."}, "id": {"q": "Modul PLEGO mana yang termasuk input: LED, Touch Sensor, Motor, Light Sensor, Buzzer, Motion Sensor?", "a": "Touch Sensor, Light Sensor, dan Motion Sensor."}},
+{"en": {"q": "Which of these PLEGO modules are classified as outputs: Tilt Sensor, LED, Motor, Buzzer, Push Button?", "a": "LED, Motor, and Buzzer."}, "id": {"q": "Modul PLEGO mana yang termasuk output: Tilt Sensor, LED, Motor, Buzzer, Push Button?", "a": "LED, Motor, dan Buzzer."}},
+{"en": {"q": "In the initial detective phase of an engineering project, what two key questions frame the problem statement?", "a": "1. Who is feeling or experiencing the problem?\n2. Who should do something to solve it?"}, "id": {"q": "Pada fase awal \"detektif\" proyek rekayasa, dua pertanyaan kunci apa yang membingkai pernyataan masalah?", "a": "1. Siapa yang merasakan atau mengalami masalah itu?\n2. Siapa yang harus berbuat sesuatu untuk menyelesaikannya?"}},
+{"en": {"q": "Why is component exploration and testing essential before finalizing an invention layout?", "a": "Testing different input-output pairs allows inventors to observe system behavior and verify which combination best satisfies the project requirements."}, "id": {"q": "Mengapa menjelajahi dan menguji komponen penting sebelum menentukan tata letak penemuan?", "a": "Menguji berbagai pasangan input-output membantu inventor mengamati perilaku sistem dan memastikan kombinasi mana yang paling memenuhi kebutuhan proyek."}},
+{"en": {"q": "What is the minimum module combination required to create an interactive physical computing circuit?", "a": "Combining at least one Input component with one Output component."}, "id": {"q": "Kombinasi modul minimum apa yang dibutuhkan untuk membuat rangkaian komputasi fisik yang interaktif?", "a": "Menggabungkan setidaknya satu komponen Input dengan satu komponen Output."}},
+{"en": {"q": "What is the purpose of building an enclosure or structure using construction blocks in an invention project?", "a": "It creates a protective physical housing (\"home\") that supports, holds, and shapes the functional prototype."}, "id": {"q": "Apa tujuan membuat rumah atau struktur dari balok konstruksi pada proyek penemuan?", "a": "Membuat wadah fisik pelindung (\"rumah\") yang menopang, menahan, dan membentuk prototipe yang berfungsi."}},
+{"en": {"q": "How does the Innovator Builder challenge expand upon a standard single-input invention?", "a": "It adds a second Input component to the device, enabling it to detect an additional environmental stimulus."}, "id": {"q": "Bagaimana tantangan Innovator Builder mengembangkan penemuan dengan satu input biasa?", "a": "Menambahkan komponen Input kedua pada perangkat, sehingga bisa mendeteksi rangsangan lingkungan tambahan."}},
+{"en": {"q": "What task is required to achieve the Innovator Master challenge level?", "a": "Programming the micro:bit to count every time the invention operates and displaying the total count on its screen."}, "id": {"q": "Tugas apa yang dibutuhkan untuk mencapai tingkat tantangan Innovator Master?", "a": "Memprogram micro:bit untuk menghitung setiap kali penemuan bekerja dan menampilkan jumlah totalnya di layar."}},
+{"en": {"q": "During post-project reflection, why should students justify their choice of hardware tools?", "a": "Explaining why a specific combination was chosen reinforces intentional design thinking and connects selected hardware directly to the user's needs."}, "id": {"q": "Saat refleksi setelah proyek, mengapa siswa perlu menjelaskan alasan memilih perangkat keras?", "a": "Menjelaskan alasan memilih kombinasi tertentu memperkuat pola pikir desain yang disengaja dan menghubungkan perangkat keras dengan kebutuhan pengguna."}},
+{"en": {"q": "To build an automated alarm that activates a warning light when motion is detected, which input and output pair is required?", "a": "A motion sensor (input) paired with an LED (output)."}, "id": {"q": "Untuk membuat alarm otomatis yang menyalakan lampu peringatan saat gerakan terdeteksi, pasangan input dan output apa yang dibutuhkan?", "a": "Sensor gerak (input) dipasangkan dengan LED (output)."}},
+{"en": {"q": "To create a motorized fan that turns on when a button is pressed, which input and output pair is required?", "a": "A push button (input) paired with a motor (output)."}, "id": {"q": "Untuk membuat kipas bermotor yang menyala saat tombol ditekan, pasangan input dan output apa yang dibutuhkan?", "a": "Push button (input) dipasangkan dengan motor (output)."}},
+{"en": {"q": "To design an alert device that sounds an audible tone whenever an object tips over, which input and output pair should be selected?", "a": "A tilt sensor (input) paired with a buzzer (output)."}, "id": {"q": "Untuk merancang alat peringatan yang berbunyi saat benda terguling, pasangan input dan output apa yang harus dipilih?", "a": "Sensor kemiringan (input) dipasangkan dengan buzzer (output)."}}
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("plego-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
