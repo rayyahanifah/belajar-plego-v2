@@ -30,7 +30,13 @@ const MISI = [
   { slug: "Misi-Jayapura", judul: "Youtefa Red Bridge Light", misi: "Mission Jayapura", komponen: ["Light Sensor", "LED", "Logic NOT"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Ternate", judul: "The Fire Tower's Secret Button", misi: "Mission Ternate", komponen: ["Push Button", "LED"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Wamena", judul: "Baliem Valley Inventor's Challenge", misi: "Mission Wamena", komponen: ["Light Sensor", "Motor DC", "Push Button","LED", "Lock", "Touch Sensor", "Buzzer"], usia: "5-8 tahun", flashcard: true, quiz: true },
-  { slug: "Misi-NTB", judul: "Salt Pond System", misi: "Mission NTB", komponen: ["Light Sensor", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Toba", judul: "Sumatra Inventor's Challenge", misi: "Mission Toba", komponen: ["Light Sensor", "Motor DC", "Push Button", "Touch Sensor", "Buzzer", "Splitter"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Yogyakarta", judul: "Automatic fan for the blind", misi: "Mission Yogyakarta", komponen: ["IR Sensor", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-WaeRebo", judul: "Traditional House Alarm", misi: "Mission WaeRebo", komponen: ["Scratch"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Palu", judul: "Earthquake Alarm Detective", misi: "Mission Palu", komponen: ["Push Button", "Buzzer"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Kintamani-Yellow", judul: "Delivery Bot-Lego", misi: "Mission Kintamani-Yellow", komponen: ["Lock", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Jayapura-Yellow", judul: "Bridge Lights", misi: "Mission Jayapura-Yellow", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Bunaken", judul: "Coral Reef Alarm", misi: "Mission Bunaken", komponen: ["Scratch"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
