@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menjaga Jalur Rusa · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p + p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Protecting the Deer Path",sub:"Rinjani Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Menjaga Jalur Rusa",sub:"Misi Rinjani · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+  {"t":"s","ans":[1],
+   "id":{"q":"Mengapa sensor inframerah (IR) dipilih secara khusus untuk mendeteksi rusa di jalan penyangga hutan Rinjani pada malam hari dibandingkan sensor cahaya tampak berintensitas tinggi?","o":["Karena sepenuhnya mengandalkan pantulan cahaya siang hari untuk menghemat daya baterai internal pada malam hari.","Karena memancarkan cahaya tak kasatmata yang mendeteksi pergerakan hewan tanpa menyilaukan atau mengejutkan rusa liar.","Karena menghasilkan perisai panas di sekitar jalan yang mencegah rusa menyeberang.","Karena mengubah pergerakan hewan secara langsung menjadi energi mekanis untuk menyalakan lampu jalan."],"x":"Cahaya inframerah berada di luar spektrum tampak bagi manusia dan banyak hewan, sehingga sistem deteksi dapat memantau pergerakan dalam gelap gulita tanpa mengganggu perilaku hewan."},
+   "en":{"q":"Why is an infrared (IR) sensor specifically chosen for detecting deer on the Rinjani forest buffer road at night rather than standard high-intensity visible light sensors?","o":["It relies entirely on daylight ambient reflection, conserving internal battery power at night.","It emits invisible light that detects animal movement without blinding or startling the wild deer.","It generates a thermal heat shield around the road that deters deer from crossing.","It converts animal movements directly into mechanical energy to power roadside streetlights."],"x":"Infrared light is outside the visible spectrum for humans and many animals, allowing the detection system to monitor movement in pitch darkness without disturbing animal behavior."}},
+  {"t":"s","ans":[2],
+   "id":{"q":"Bagaimana modul sensor IR aktif menentukan bahwa seekor rusa telah memasuki zona deteksi?","o":["Sensor mengukur tekanan fisik dari kuku rusa pada permukaan aspal.","Sensor mendeteksi gelombang suara yang dihasilkan rusa dan aktif saat melewati ambang suara.","Cahaya IR yang dipancarkan memantul dari tubuh rusa kembali ke penerima sensor, sehingga mengaktifkan sinyal output.","Sinar tampak sensor terputus, menyebabkan tegangan output sistem turun menjadi nol dan memutus rangkaian."],"x":"Saat sebuah objek memasuki jalur sensor, cahaya inframerah yang dipancarkan memantul dari objek ke komponen penerima, memicu status output aktif."},
+   "en":{"q":"How does the active IR sensor module determine that a deer has walked into the detection zone?","o":["The sensor measures the physical pressure exerted by the deer's hooves on the asphalt surface.","The sensor detects acoustic sound waves generated by the deer and triggers when a sound threshold is crossed.","The emitted IR light bounces off the deer's body back to the sensor's receiver, activating the output signal.","The sensor's visible beam breaks, causing the system's output voltage to drop to zero and disconnect the circuit."],"x":"When an object enters the sensor's path, the emitted infrared light reflects off the object into the receiving component, triggering an active output state."}},
+  {"t":"m","ans":[0,1,2,3],
+   "id":{"q":"Manakah komponen berikut yang diperlukan untuk merakit rangkaian peringatan penyeberangan rusa otomatis dasar (tanpa mikrokontroler yang dapat diprogram)?","o":["Modul Sensor IR","Paket Baterai (Battery Pack)","Modul Lampu LED Merah","Mainboard (P1 MAIN I/O)","Papan micro:bit yang dapat diprogram"],"x":"Rangkaian dasar memerlukan sumber daya (Paket Baterai), pusat hubung (Mainboard P1 MAIN I/O), input (Modul Sensor IR), dan output (Modul Lampu LED Merah)—tanpa memerlukan papan micro:bit."},
+   "en":{"q":"Which of the following components are required to assemble the basic automated deer-crossing warning circuit (without a programmable microcontroller)?","o":["IR Sensor Module","Battery Pack","Red LED Light Module","Mainboard (P1 MAIN I/O)","micro:bit programmable board"],"x":"The basic circuit requires a power source (Battery Pack), hub (Mainboard P1 MAIN I/O), input (IR Sensor Module), and output (Red LED Light Module)—without needing a micro:bit programmable board."}},
+  {"t":"s","ans":[2],
+   "id":{"q":"Saat meningkatkan rangkaian perangkat keras sederhana menjadi sistem lanjutan, kemampuan utama apa yang ditambahkan dengan menghadirkan mikrokontroler micro:bit?","o":["Mengubah panjang gelombang sinar sensor IR agar terlihat oleh pengemudi dari jarak jauh.","Memancarkan energi nirkabel berdaya tinggi untuk menerangi jalan tanpa kabel fisik.","Memungkinkan logika pemrograman khusus untuk menjalankan rutinitas berwaktu dan perilaku multi-komponen.","Meningkatkan energi kimia yang tersimpan di dalam paket baterai agar masa pakainya lebih lama."],"x":"Mikrokontroler bertindak sebagai komputer yang dapat diprogram untuk mengevaluasi kondisi kode, mengelola pengatur waktu, dan mengendalikan output kompleks berdasarkan input sensor."},
+   "en":{"q":"When upgrading from a simple hardware circuit to an advanced system, what primary capability does introducing a micro:bit microcontroller add?","o":["It shifts the wavelength of the IR sensor beam to make it visible to drivers miles away.","It broadcasts high-power wireless energy to illuminate the road without physical wires.","It enables custom programming logic to execute timed routines and multi-component behaviors.","It increases the chemical energy stored inside the battery pack to extend operational life."],"x":"A microcontroller acts as a programmable computer that evaluates code conditions, manages timers, and controls complex outputs based on sensor inputs."}},
+  {"t":"m","ans":[1,2,3],
+   "id":{"q":"Pengemudi yang melintas di malam hari sepanjang jalan penyangga hutan Gunung Rinjani menghadapi risiko tabrakan serius dengan rusa liar. Faktor mana saja yang secara langsung menyebabkan bahaya ini?","o":["Rusa liar bersikap agresif terhadap kendaraan bergerak dan aktif mengejar lampu depan.","Jalan kekurangan penerangan lampu jalan buatan yang memadai sehingga area gelap di malam hari.","Pengemudi baru melihat rusa yang menyeberang saat jarak kendaraan sudah sangat dekat dan berbahaya.","Rusa liar turun dari hutan pada malam hari untuk mencari makan di dekat jalan."],"x":"Penerangan jalan yang minim, visibilitas rusa yang terlambat, dan rusa yang turun mencari makan di dekat jalan pada malam hari secara langsung menciptakan risiko tabrakan—bukan agresivitas terhadap lampu kendaraan."},
+   "en":{"q":"Drivers traveling at night along the Mount Rinjani forest buffer road face severe collision risks with wild deer. Which factors directly contribute to this danger?","o":["Wild deer are aggressive toward moving vehicles and actively chase headlights.","The road lacks adequate artificial street lighting, leaving the area dark at night.","Drivers only spot crossing deer when their vehicles are already at a dangerously close distance.","Wild deer descend from the forest during nighttime hours to forage for food near the road."],"x":"Poor street lighting, late visibility of crossing deer, and deer coming down to forage near the road at night directly create collision risks—not aggression toward headlights."}},
+  {"t":"o",
+   "id":{"q":"Di mana sensor IR dan lampu peringatan seharusnya ditempatkan relatif terhadap area penyeberangan rusa untuk memaksimalkan keselamatan kendaraan yang mendekat, dan mengapa?","m":"Sensor IR harus ditempatkan tepat di tepi zona penyeberangan/jalur hutan untuk mendeteksi rusa saat mendekat, sedangkan lampu peringatan ditempatkan lebih jauh di depan (hulu) sepanjang jalan agar pengemudi yang datang melihat peringatan lebih awal untuk memperlambat dan berhenti dengan aman sebelum mencapai penyeberangan.","x":"Deteksi dini di tepi jalur yang dipadukan dengan lampu peringatan di hulu memberi pengemudi waktu reaksi dan jarak pengereman yang cukup."},
+   "en":{"q":"Where should the IR sensor and the warning light be positioned relative to a known deer crossing area to maximize safety for oncoming vehicles, and why?","m":"The IR sensor should be placed right along the edge of the crossing zone/forest trail to detect deer as they approach, while the warning light should be placed further ahead (upstream) along the road so oncoming drivers see the alert early enough to slow down and stop safely before reaching the crossing.","x":"Early detection at the trail edge combined with an upstream warning light gives drivers sufficient reaction and braking distance."}},
+  {"t":"s","ans":[2],
+   "id":{"q":"Jika seorang siswa menghubungkan modul sensor IR aktif ke LED output melalui mainboard lalu melewatkan sebuah objek di depan sensor, reaksi apa yang seharusnya terjadi pada LED?","o":["LED tetap mati sampai objek meninggalkan jangkauan pandang sensor.","LED berkedip cepat untuk menandakan gangguan listrik pada sambungan mainboard.","LED menyala karena sinar inframerah yang dipantulkan memicu status output aktif sensor.","LED mati karena objek menghalangi cahaya sekitar yang dibutuhkan sensor."],"x":"Memantulkan kembali sinar IR yang dipancarkan ke penerima sensor melengkapi rangkaian deteksi optik, sehingga mengaktifkan modul output (menyalakan LED)."},
+   "en":{"q":"If a student connects an active IR sensor module to an output LED via a mainboard and passes an object in front of the sensor, what reaction should occur on the LED?","o":["The LED remains unlit until the object leaves the sensor's field of view.","The LED blinks rapidly to signal an electrical fault in the mainboard connections.","The LED turns ON because the reflected infrared beam triggers the sensor's active output state.","The LED turns OFF because the object blocks ambient light required by the sensor."],"x":"Reflecting emitted IR light back into the sensor's receiver completes the optical detection circuit, activating the output module (turning ON the LED)."}},
+  {"t":"m","ans":[0,2,3],
+   "id":{"q":"Untuk meningkatkan kewaspadaan pengemudi melampaui lampu LED visual sederhana, perangkat atau strategi integrasi tambahan mana saja yang dapat digunakan dalam sistem peringatan satwa liar otomatis?","o":["Kamera CCTV di pinggir jalan yang terhubung ke pos pemantau untuk mencatat log aktivitas dan melacak pola penyeberangan.","Laser berdaya tinggi yang diarahkan langsung ke mata pengemudi yang datang.","Motor DC yang menggerakkan lengan peringatan fisik atau rambu mekanis.","Buzzer atau alarm suara untuk memperingatkan pengemudi yang mungkin tidak melihat rambu pinggir jalan."],"x":"Kamera CCTV untuk pemantauan, motor DC untuk menggerakkan rambu peringatan, dan buzzer suara meningkatkan kewaspadaan dengan aman—berbeda dengan mengarahkan laser berdaya tinggi ke pengemudi."},
+   "en":{"q":"To enhance driver alertness beyond a simple visual LED light, which additional devices or integration strategies can be used in an automated wildlife warning system?","o":["Roadside CCTV cameras linked to a monitoring station to record activity logs and track crossing patterns.","High-power lasers aimed directly at oncoming drivers' eyes.","A DC motor driving a moving physical warning arm or mechanical sign.","An audible buzzer or acoustic alarm to warn drivers who may not be looking at roadside signs."],"x":"CCTV cameras for monitoring, DC motors for moving warning signs, and audible buzzers enhance alertness safely—unlike aiming high-power lasers at drivers."}},
+  {"t":"o",
+   "id":{"q":"Jelaskan bagaimana kamera CCTV jarak jauh di pos pemantau melengkapi sistem peringatan IR otomatis di pinggir jalan.","m":"Sementara sensor IR memicu peringatan langsung di pinggir jalan bagi pengemudi, kamera CCTV jarak jauh memungkinkan petugas atau operator memverifikasi secara visual penyeberangan satwa liar yang sebenarnya, mencatat log aktivitas, melacak pola penyeberangan, dan menyesuaikan langkah keselamatan atau pemeliharaan dari waktu ke waktu.","x":"Menggabungkan deteksi IR waktu nyata dengan pemantauan CCTV memberikan peringatan instan bagi pengemudi sekaligus data observasi jangka panjang untuk manajemen keselamatan."},
+   "en":{"q":"Explain how remote CCTV cameras at a monitoring station complement an automated roadside IR warning system.","m":"While the IR sensor triggers immediate roadside warnings for drivers, remote CCTV cameras allow rangers or operators to visually verify actual wildlife crossings, record activity logs, track crossing patterns, and adjust safety measures or maintenance over time.","x":"Combining real-time IR detection with CCTV monitoring provides both instant driver alerts and long-term observational data for safety management."}},
+  {"t":"s","ans":[3],
+   "id":{"q":"Dalam rangkaian kit elektronik modular, apa fungsi utama Mainboard (P1 MAIN I/O)?","o":["Menyimpan rekaman video digital yang ditangkap oleh kamera CCTV pinggir jalan.","Bertindak sebagai pengumpul tenaga surya yang menghasilkan listrik dari cahaya bulan.","Mengubah getaran fisik jalan menjadi gelombang radio berfrekuensi tinggi.","Bertindak sebagai pusat antarmuka yang mengalirkan daya listrik dan sinyal antara sensor input dan modul output."],"x":"Mainboard menyediakan port terstruktur yang menghubungkan daya dari paket baterai ke komponen input dan meneruskan sinyal aktifnya ke output."},
+   "en":{"q":"Within a modular electronic kit setup, what is the primary function of the Mainboard (P1 MAIN I/O)?","o":["It stores digital video recordings captured by roadside CCTV cameras.","It acts as a solar collector that generates electricity from ambient moonlight.","It converts physical road vibrations into high-frequency radio waves.","It acts as a central interface hub routing electrical power and signals between input sensors and output modules."],"x":"The mainboard provides structured ports that connect power from the battery pack to input components and pass their active signals to outputs."}},
+  {"t":"o",
+   "id":{"q":"Apa kepanjangan dari singkatan IR, dan sifat cahaya IR apa yang membuatnya tidak terlihat oleh mata manusia?","m":"IR adalah singkatan dari Infrared (Inframerah). Cahaya ini tidak terlihat oleh mata manusia karena panjang gelombangnya berada di luar (lebih panjang dari) spektrum cahaya tampak.","x":"Radiasi inframerah berada di luar cahaya merah pada spektrum elektromagnetik, sehingga fotoreseptor manusia tidak dapat mendeteksinya."},
+   "en":{"q":"What does the abbreviation IR stand for, and what property of IR light makes it invisible to human eyes?","m":"IR stands for Infrared. It is invisible to human eyes because its wavelength lies outside (longer than) the visible light spectrum.","x":"Infrared radiation sits beyond red light on the electromagnetic spectrum, so human photoreceptors cannot detect it."}},
+  {"t":"m","ans":[0,3],
+   "id":{"q":"Seorang siswa memprogram micro:bit yang terhubung ke sensor IR dan motor DC yang dipasang pada bendera peringatan pinggir jalan. Pernyataan logika bersyarat mana saja yang secara benar menggambarkan cara kerja program tersebut?","o":["JIKA sensor IR mendeteksi objek, MAKA aktifkan motor DC untuk menggerakkan bendera peringatan.","JIKA objek terdeteksi, MAKA matikan mainboard secara permanen sampai diganti secara manual.","JIKA tidak ada objek yang terdeteksi, MAKA jalankan motor DC dengan kecepatan maksimum terus-menerus sepanjang malam.","JIKA tidak ada objek yang terdeteksi oleh sensor IR, MAKA matikan motor DC."],"x":"Bendera peringatan seharusnya aktif hanya selama sensor IR mendeteksi objek dan mati saat tidak ada objek—bukan mematikan mainboard atau menyala terus-menerus sepanjang malam."},
+   "en":{"q":"A student codes a micro:bit connected to an IR sensor and a DC motor attached to a roadside warning flag. Which conditional logic statements correctly describe how the program should function?","o":["IF the IR sensor detects an object, THEN activate the DC motor to move the warning flag.","IF an object is detected, THEN permanently shut down the mainboard until manually replaced.","IF no object is detected, THEN run the DC motor at maximum speed continuously throughout the night.","IF no object is detected by the IR sensor, THEN turn OFF the DC motor."],"x":"The warning flag should activate only while the IR sensor detects an object and turn OFF when no object is detected—not shut down the mainboard or run continuously all night."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));if(d.x){fb.appendChild(h("p",null,L("why")+" "+d.x))}fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

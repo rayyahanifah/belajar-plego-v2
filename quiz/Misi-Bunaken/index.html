@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alarm Terumbu Karang · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p + p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Coral Reef Alarm",sub:"Bunaken Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Alarm Terumbu Karang",sub:"Misi Bunaken · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+  {"t":"s","ans":[1],
+   "id":{"q":"Dalam proyek Face Sensing Scratch Lab, bagaimana posisi hidung pemain dipetakan untuk mengontrol gerakan sprite kapal selam?","o":["Kedekatan hidung ke kamera mengatur skala kapal selam, sedangkan kemiringan kepala memutarnya.","Posisi horizontal hidung (x) menggerakkan sprite ke kiri dan kanan, sedangkan posisi vertikal (y) menggerakkannya ke atas dan bawah.","Posisi hidung hanya mengubah arah kapal selam, sedangkan membuka mulut mengatur kecepatan.","Posisi vertikal hidung (y) menggerakkan sprite ke kiri dan kanan, sedangkan posisi horizontal (x) menggerakkannya ke atas dan bawah."],"x":"Dalam ruang koordinat 2D, sumbu x mengatur posisi horizontal sedangkan sumbu y mengatur posisi vertikal, sehingga pelacakan kamera mencerminkan gerakan 2D penuh."},
+   "en":{"q":"In the Face Sensing Scratch Lab project, how is a player's physical nose position mapped to control the submarine sprite's movement?","o":["The proximity of the nose to the camera controls the submarine scale, while head tilting turns it.","The horizontal nose position (x) moves the sprite left and right, while vertical nose position (y) moves it up and down.","The nose position only changes the submarine's direction, while opening the mouth controls speed.","The vertical nose position (y) moves the sprite left and right, while horizontal nose position (x) moves it up and down."],"x":"In 2D coordinate space, the x-axis governs horizontal position while the y-axis governs vertical position, allowing the camera tracking to mirror full 2D movement."}},
+  {"t":"s","ans":[0],
+   "id":{"q":"Tantangan lingkungan utama apa di Taman Nasional Laut Bunaken yang mendorong perlunya proyek pengumpul pembersih laut otomatis?","o":["Sampah plastik yang hanyut dari sungai dan perahu merusak terumbu karang lebih cepat daripada yang bisa dibersihkan satu penyelam secara manual.","Lalu lintas kapal selam merusak struktur karang secara fisik sehingga perlu pembersihan puing.","Penangkapan ikan berlebihan menghabiskan spesies karang sehingga perlu kapal selam robotik untuk menanam terumbu buatan.","Suhu air laut yang meningkat memutihkan karang sehingga perlu pemasangan peneduh bawah laut."],"x":"Pembersihan manual oleh penyelam tunggal tidak dapat mengimbangi volume sampah plastik yang terus masuk ke ekosistem laut dari sumber luar."},
+   "en":{"q":"What primary environmental challenge in Bunaken Marine Park prompted the need for an automated ocean cleanup collector project?","o":["Plastic waste drifting from rivers and boats harms the reef faster than a single diver can manually clean it up.","Submarine traffic has physically damaged the reef structure, requiring debris removal.","Overfishing has depleted coral species, requiring robotic submarines to plant artificial reefs.","Rising ocean water temperatures have bleached the corals, requiring underwater shade deployments."],"x":"Manual cleanup by individual divers cannot keep pace with the continuous volume of plastic waste entering the marine ecosystem from outside sources."}},
+  {"t":"m","ans":[0,2],
+   "id":{"q":"Berdasarkan penjelasan logika bersyarat pada proyek ini, pernyataan mana saja yang secara akurat menggambarkan cara kerja blok `if-then`?","o":["Mengevaluasi pertanyaan ya-atau-tidak (kondisi) sebelum melakukan tindakan.","Secara otomatis menghentikan seluruh proyek Scratch setiap kali sampah disentuh.","Menjalankan tindakan di dalamnya hanya ketika kondisi bernilai 'ya'.","Jika kondisi bernilai 'tidak', program melewati tindakan di dalam dan terus menunggu."],"x":"Blok `if-then` memeriksa kondisi ya/tidak dan menjalankan tindakan di dalamnya hanya saat benar—bukan menghentikan seluruh proyek saat menyentuh sampah atau menjeda secara bawaan."},
+   "en":{"q":"According to the explanation of conditional logic in the project, which statements accurately describe how an `if-then` block functions?","o":["It evaluates a yes-or-no question (condition) before taking action.","It automatically stops the entire Scratch project whenever trash is touched.","It executes the enclosed action only when the condition evaluates to 'yes'.","If the condition evaluates to 'no', the program skips the inner action and keeps waiting."],"x":"An `if-then` block checks a yes/no condition and runs the enclosed action only when true—it does not stop the entire project on trash contact or explicitly pause/wait as a built-in rule."}},
+  {"t":"s","ans":[3],
+   "id":{"q":"Seorang siswa ingin membuat sampah yang jatuh bergerak lebih cepat ke bawah layar untuk meningkatkan kesulitan permainan. Modifikasi kode mana yang mencapai tujuan ini?","o":["Mengubah blok dari `change y by -5` menjadi `change y by 5`.","Mengubah blok dari `change x by -10` menjadi `change x by -1`.","Mengubah blok dari `set y to -10` menjadi `set y to -1`.","Mengubah blok dari `change y by -1` menjadi `change y by -10`."],"x":"Mengurangkan nilai yang lebih besar dari koordinat y pada setiap frame membuat sprite bergerak ke bawah melintasi panggung dengan kecepatan lebih tinggi."},
+   "en":{"q":"A student wants to make the falling trash move faster down the screen to increase game difficulty. Which code modification accomplishes this goal?","o":["Changing the block from `change y by -5` to `change y by 5`.","Changing the block from `change x by -10` to `change x by -1`.","Changing the block from `set y to -10` to `set y to -1`.","Changing the block from `change y by -1` to `change y by -10`."],"x":"Subtracting a larger value from the y-coordinate on each frame makes the sprite move downward across the stage at a greater speed."}},
+  {"t":"m","ans":[0,1,2],
+   "id":{"q":"Fitur mana saja yang disarankan sebagai peningkatan atau perluasan untuk permainan 'Ocean Guardian'?","o":["Menerapkan level dinamis di mana sampah jatuh lebih cepat seiring bertambahnya skor.","Menambahkan penghitung mundur 30 detik untuk mengakhiri permainan.","Memicu spanduk 'Bunaken Ocean is Clean!' saat mencapai target skor.","Menonaktifkan umpan kamera setiap kali pemain melewatkan sepotong plastik."],"x":"Level kecepatan dinamis, penghitung mundur, dan spanduk kemenangan adalah peningkatan gameplay yang valid—menonaktifkan kamera saat meleset bukan salah satunya."},
+   "en":{"q":"Which of the following features are suggested as enhancements or extensions for the 'Ocean Guardian' game?","o":["Implementing dynamic levels where trash falls faster as score increases.","Adding a 30-second countdown timer to end the game.","Triggering a 'Bunaken Ocean is Clean!' banner when reaching a target score.","Disabling the camera feed whenever a player misses a piece of plastic."],"x":"Dynamic speed levels, a countdown timer, and a victory banner are valid gameplay enhancements—disabling the camera feed on a miss is not."}},
+  {"t":"o",
+   "id":{"q":"Jelaskan bagaimana logika bersyarat `if-then` yang digunakan dalam permainan pembersihan laut dapat diterapkan untuk menyelesaikan masalah lingkungan otomatis di dunia nyata.","m":"Dalam sistem dunia nyata, logika `if-then` memungkinkan sensor memicu respons otomatis saat ambang batas tercapai—misalnya, JIKA sensor air/sampah mendeteksi puing atau polusi di atas batas, MAKA aktifkan penghalang, alarm, atau mekanisme pengumpul untuk melindungi terumbu karang sebelum kerusakan meluas.","x":"Pemicu bersyarat menjembatani logika perangkat lunak dan aktuator fisik untuk intervensi lingkungan sejak dini."},
+   "en":{"q":"Explain how the `if-then` conditional logic used in the ocean cleanup game can be applied to solve real-life automated environmental problems.","m":"In real-life systems, `if-then` logic lets sensors trigger automated responses when a threshold is met—for example, IF a water/trash sensor detects debris or pollution above a limit, THEN activate a barrier, alarm, or collector mechanism to protect the reef before damage spreads.","x":"Conditional triggers bridge software logic and physical actuators for early environmental intervention."}},
+  {"t":"s","ans":[3],
+   "id":{"q":"Dalam kerangka refleksi proyek, pada hal apa akronim 'RoaR' berfokus?","o":["Meneliti populasi hewan laut di dunia nyata di Taman Nasional Laut Bunaken.","Merekam reaksi audio laut untuk animasi sprite kehidupan laut.","Menyusun ulang blok kode komputer sesuai urutan abjad.","Meninjau hasil, mengidentifikasi bug permainan, dan mengevaluasi penyesuaian yang dilakukan setelah pengujian."],"x":"RoaR adalah singkatan dari 'Review our Results', yang berfokus pada penilaian mandiri terhadap kinerja proyek, debugging, dan iterasi."},
+   "en":{"q":"In the project's reflection framework, what does the 'RoaR' acronym focus on?","o":["Researching real-world marine animal populations in Bunaken Marine Park.","Recording ocean audio reactions for sea life sprite animations.","Reorganizing computer code blocks into alphabetical order.","Reviewing results, identifying game bugs, and evaluating adjustments made after testing."],"x":"RoaR stands for 'Review our Results', focusing on self-assessment of project performance, debugging, and iteration."}},
+  {"t":"s","ans":[1],
+   "id":{"q":"Kondisi apa yang harus dievaluasi oleh skrip sprite kapal selam untuk memicu pengumpulan sampah?","o":["Memeriksa apakah sprite sampah menyentuh bagian atas panggung.","Memeriksa apakah sprite kapal selam menyentuh sprite sampah.","Memeriksa apakah pemain mematikan umpan kameranya.","Memeriksa apakah variabel skor sama dengan nol."],"x":"Kondisi deteksi tabrakan menentukan kontak antara sprite pengumpul dan objek sampah target."},
+   "en":{"q":"What condition must be evaluated by the submarine sprite script to trigger trash collection?","o":["Checking if the trash sprite touches the top of the stage.","Checking if the submarine sprite is touching a trash sprite.","Checking if the player turns off their camera feed.","Checking if the score variable equals zero."],"x":"The collision detection condition determines contact between the collector sprite and the target trash item."}},
+  {"t":"m","ans":[1,2,3],
+   "id":{"q":"Saat mempresentasikan proyek yang telah selesai, elemen narasi mana saja yang disarankan untuk disampaikan siswa dalam ceritanya?","o":["Menyebutkan setiap pasal undang-undang hak cipta yang dirujuk dalam penafian hukum.","Menjelaskan bagaimana sprite kapal selam bergerak menggunakan koordinat pelacakan kamera.","Menggambarkan logika `if-then` utama yang digunakan untuk mengumpulkan sampah.","Membagikan tantangan yang ditambahkan untuk meningkatkan kesulitan dan bagian proyek yang paling dibanggakan."],"x":"Presentasi sebaiknya menyoroti kontrol pelacakan kamera, mekanika inti `if-then`, perluasan kesulitan, dan sorotan pribadi—bukan membacakan penafian hukum."},
+   "en":{"q":"When presenting their completed project, which narrative elements are recommended for students to cover in their story?","o":["Listing every copyright law parameter referenced in the legal disclaimer.","Explaining how the submarine sprite moves using camera tracking coordinates.","Describing the main `if-then` logic used for trash collection.","Sharing the challenges added to increase difficulty and the part of the project they are most proud of."],"x":"Presentations should highlight camera tracking controls, core `if-then` mechanics, difficulty extensions, and personal highlights rather than reciting legal disclaimers."}},
+  {"t":"o",
+   "id":{"q":"Uraikan bagaimana perubahan nilai `y` negatif memengaruhi gerakan sprite di Scratch, dan jelaskan bagaimana mengubah parameter ini mengubah kesulitan permainan.","m":"Perubahan `y` negatif menggerakkan sprite ke bawah pada panggung Scratch; memperbesar langkah negatif (misalnya dari `-1` menjadi `-10`) meningkatkan kecepatan jatuh, memberi pemain waktu reaksi lebih sedikit dan menaikkan kesulitan permainan.","x":"Kecepatan vertikal pada permainan objek jatuh berskala langsung dengan besar delta `y` negatif per frame."},
+   "en":{"q":"Describe how negative `y` value changes affect sprite movement in Scratch, and explain how altering this parameter changes game difficulty.","m":"Negative `y` changes move a sprite downward on the Scratch stage; making the negative step larger (for example, from `-1` to `-10`) increases falling speed, giving players less reaction time and raising game difficulty.","x":"Vertical speed in a falling-object game scales directly with the magnitude of negative `y` deltas per frame."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));if(d.x){fb.appendChild(h("p",null,L("why")+" "+d.x))}fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
