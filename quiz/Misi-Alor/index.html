@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar Dryer Dome Rumput Laut · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Seaweed Solar Dryer Dome",sub:"Alor Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Solar Dryer Dome Rumput Laut",sub:"Misi Alor · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t": "s", "id": {"q": "Mengapa pergerakan udara yang dipicu oleh kipas (exhaust fan) sangat penting di dalam struktur dome dryer rumput laut?", "o": ["Menyemprotkan uap air laut secara berkala agar rumput laut tidak mengkerut.", "Mengalirkan dan menyirkulasikan udara di dalam dome agar proses pengeringan rumput laut berjalan lebih optimal.", "Mendinginkan suhu di dalam dome agar rumput laut tidak mengalami pemanasan matahari.", "Menggantikan peran sinar matahari secara penuh pada malam hari tanpa menggunakan daya listrik."], "x": "Kipas mengalirkan dan menyirkulasikan udara sehingga uap air yang keluar dari rumput laut terbawa keluar dan pengeringan berjalan lebih optimal. Kipas tidak menyemprotkan uap air, tidak bertujuan mendinginkan dome, dan tidak menggantikan matahari."}, "en": {"q": "Why is the air movement driven by the exhaust fan so important inside a seaweed dome dryer structure?", "o": ["Periodically spraying seawater vapor so the seaweed does not shrivel.", "Moving and circulating the air inside the dome so the seaweed drying process runs more optimally.", "Cooling the temperature inside the dome so the seaweed is not heated by the sun.", "Fully replacing the role of sunlight at night without using any electric power."], "x": "The fan moves and circulates the air so the moisture leaving the seaweed is carried out and drying runs more optimally. It does not spray vapor, is not meant to cool the dome, and does not replace the sun."}, "ans": [1]},
+{"t": "s", "id": {"q": "Pada sistem otomatisasi dome dryer, mengapa kipas diatur untuk berhenti beroperasi saat malam hari?", "o": ["Karena sensor cahaya mengalami kerusakan otomatis setiap kali kondisi lingkungan menjadi gelap.", "Agar kelembapan udara malam dapat masuk untuk membasahi kembali rumput laut.", "Untuk menghemat energi karena proses pengeringan utama yang memanfaatkan panas matahari tidak terjadi di malam hari.", "Untuk mencegah rumput laut terbawa angin malam yang bertiup dari pantai."], "x": "Pengeringan utama memanfaatkan panas matahari, jadi di malam hari kipas tidak lagi berguna. Mematikannya menghemat energi."}, "en": {"q": "In the dome dryer's automation system, why is the fan set to stop running at night?", "o": ["Because the light sensor automatically breaks every time the environment gets dark.", "So that the humid night air can enter and re-wet the seaweed.", "To save energy, because the main drying process that uses the sun's heat does not happen at night.", "To prevent the seaweed from being blown away by the night wind from the beach."], "x": "The main drying relies on the sun's heat, so at night the fan is no longer useful. Turning it off saves energy."}, "ans": [2]},
+{"t": "m", "id": {"q": "Dalam simulasi rangkaian pengontrol otomatis dome dryer berbasis micro:bit, manakah pernyataan yang benar mengenai peran komponen Input dan Output?", "o": ["Baterai bertindak sebagai komponen Output utama yang menyerap energi panas dari dalam dome.", "Motor listrik bertindak sebagai komponen Output yang memutar kipas berdasarkan sinyal kontrol.", "Sensor cahaya (LDR) bertindak sebagai komponen Input yang mendeteksi tingkat kecerahan lingkungan.", "Papan utama micro:bit memproses data masukan dari sensor untuk menentukan status keluaran pada motor."], "x": "LDR adalah Input yang mendeteksi cahaya, micro:bit memproses data tersebut, dan motor adalah Output yang memutar kipas. Baterai hanya menyuplai daya, bukan komponen Output yang menyerap panas."}, "en": {"q": "In the micro:bit-based automatic controller circuit simulation for the dome dryer, which statements are true about the roles of Input and Output components?", "o": ["The battery acts as the main Output component that absorbs heat energy from inside the dome.", "The electric motor acts as an Output component that spins the fan based on a control signal.", "The light sensor (LDR) acts as an Input component that detects the brightness of the environment.", "The main micro:bit board processes input data from the sensor to determine the output state of the motor."], "x": "The LDR is the Input that detects light, the micro:bit processes that data, and the motor is the Output that spins the fan. The battery only supplies power; it is not an Output that absorbs heat."}, "ans": [1, 2, 3]},
+{"t": "o", "id": {"q": "Jelaskan permasalahan utama yang dihadapi oleh para petani rumput laut di Alor sebelum digunakannya inovasi Solar Dryer Dome!", "m": "Sebelum ada Solar Dryer Dome, petani rumput laut di Alor menjemur hasil panen secara terbuka. Cara ini membuat rumput laut kering lama dan tidak merata karena bergantung pada cuaca (hujan atau mendung), mudah terkena debu, pasir, dan kotoran, dan bisa rusak. Akibatnya kualitas dan harga jual rumput laut menjadi turun. Solar Dryer Dome melindungi rumput laut sekaligus mempercepat dan menjaga kualitas pengeringan."}, "en": {"q": "Explain the main problem faced by seaweed farmers in Alor before the Solar Dryer Dome innovation was used!", "m": "Before the Solar Dryer Dome, seaweed farmers in Alor dried their harvest in the open. This made drying slow and uneven because it depended on the weather (rain or clouds), exposed the seaweed to dust, sand and dirt, and it could be damaged. As a result, the quality and selling price of the seaweed dropped. The Solar Dryer Dome protects the seaweed while speeding up drying and keeping its quality."}},
+{"t": "s", "id": {"q": "Selain memasang kipas angin, mengapa struktur bangunan dome dryer juga perlu dilengkapi dengan lubang ventilasi?", "o": ["Sebagai saluran pengeluaran otomatis bagi rumput laut yang sudah siap dipasarkan.", "Untuk membiarkan air hujan masuk secara merata ke seluruh rak rumput laut.", "Untuk menyediakan jalur keluar masuk udara sehingga udara lembap di dalam dome dapat berganti dengan udara luar.", "Untuk menyamakan suhu di dalam dome agar tidak lebih hangat daripada lingkungan pantai di luarnya."], "x": "Ventilasi menyediakan jalur keluar masuk udara sehingga udara lembap di dalam dome bisa berganti dengan udara luar yang lebih kering."}, "en": {"q": "Besides installing a fan, why does the dome dryer structure also need ventilation openings?", "o": ["As an automatic exit for seaweed that is ready for sale.", "To let rain enter evenly across all the seaweed racks.", "To provide an air inlet and outlet so the humid air inside the dome can be replaced with outside air.", "To equalize the temperature inside the dome so it is not warmer than the beach environment outside."], "x": "Ventilation provides an inlet and outlet for air, so the humid air inside the dome can be replaced with drier outside air."}, "ans": [2]},
+{"t": "m", "id": {"q": "Berdasarkan materi proyek, manakah keuntungan yang didapat petani rumput laut dengan menggunakan Solar Dryer Dome?", "o": ["Rumput laut dapat tumbuh secara otomatis di dalam rak pengering tanpa perlu ditanam di laut.", "Proses pengeringan rumput laut menjadi lebih cepat.", "Kebersihan hasil panen rumput laut lebih terjaga.", "Kualitas dan nilai jual rumput laut lebih baik maintained/terjaga."], "x": "Solar Dryer Dome membuat pengeringan lebih cepat, hasil panen lebih bersih, serta kualitas dan nilai jual lebih terjaga. Rumput laut tidak tumbuh di rak pengering, karena tetap harus dibudidayakan di laut."}, "en": {"q": "Based on the project material, what benefits do seaweed farmers get from using the Solar Dryer Dome?", "o": ["Seaweed can grow automatically inside the drying racks without needing to be planted in the sea.", "The seaweed drying process becomes faster.", "The cleanliness of the seaweed harvest is better maintained.", "The quality and selling value of the seaweed are better maintained."], "x": "The Solar Dryer Dome makes drying faster, keeps the harvest cleaner, and keeps quality and selling value better. Seaweed does not grow on the drying racks; it still has to be cultivated in the sea."}, "ans": [1, 2, 3]},
+{"t": "o", "id": {"q": "Jelaskan hubungan antara tingkat kecerahan cahaya yang dideteksi oleh sensor cahaya (LDR) dengan kecepatan putaran kipas pada sistem pengering dome dryer!", "m": "Semakin terang cahaya yang dideteksi LDR (matahari terik), semakin tinggi nilai masukan ke micro:bit, sehingga micro:bit memberi sinyal agar motor memutar kipas lebih cepat untuk membuang uap air. Saat cahaya meredup (mendung), kipas berputar lebih lambat. Saat gelap (malam), kipas berhenti untuk menghemat energi. Jadi kecepatan kipas mengikuti tingkat kecerahan."}, "en": {"q": "Explain the relationship between the brightness level detected by the light sensor (LDR) and the fan's rotation speed in the dome dryer system!", "m": "The brighter the light detected by the LDR (strong sun), the higher the input value to the micro:bit, so the micro:bit signals the motor to spin the fan faster to remove moisture. When the light dims (cloudy), the fan spins slower. When it is dark (night), the fan stops to save energy. So the fan speed follows the brightness level."}},
+{"t": "s", "id": {"q": "Dalam tahap perancangan visual proyek pengering rumput laut ini, perangkat lunak berbasis blok apa yang digunakan untuk mendesain bentuk tampilan 3D dari bangunan dome dryer?", "o": ["Google Docs", "Microsoft Excel", "Codeblocks (Tinkercad Codeblocks)", "Adobe Illustrator"], "x": "Tinkercad Codeblocks adalah perangkat lunak berbasis blok untuk merancang model 3D, sehingga cocok dipakai mendesain bentuk dome dryer."}, "en": {"q": "In the visual design stage of this seaweed dryer project, what block-based software is used to design the 3D look of the dome dryer building?", "o": ["Google Docs", "Microsoft Excel", "Codeblocks (Tinkercad Codeblocks)", "Adobe Illustrator"], "x": "Tinkercad Codeblocks is block-based software for designing 3D models, so it is used to design the dome dryer's shape."}, "ans": [2]},
+{"t": "m", "id": {"q": "Manakah di antara berikut yang merupakan Future Skills (keterampilan masa depan) yang dilatih melalui kegiatan perancangan Solar Dryer Dome?", "o": ["Technology Literacy (Literasi Teknologi)", "Basic Problem Solving (Pemecahan Masalah Dasar)", "Manual Navigation (Navigasi Pelayaran Manual)", "Systematic Thinking (Berpikir Sistematis)"], "x": "Merancang Solar Dryer Dome melatih literasi teknologi, pemecahan masalah dasar, dan berpikir sistematis. Navigasi pelayaran manual tidak termasuk di dalamnya."}, "en": {"q": "Which of the following are Future Skills trained through the Solar Dryer Dome design activity?", "o": ["Technology Literacy", "Basic Problem Solving", "Manual Navigation (Manual Sailing Navigation)", "Systematic Thinking"], "x": "Designing the Solar Dryer Dome trains technology literacy, basic problem solving and systematic thinking. Manual sailing navigation is not part of it."}, "ans": [0, 1, 3]},
+{"t": "s", "id": {"q": "Mengapa dalam proses pembuatan inovasi teknologi seperti Solar Dryer Dome, tahap desain dan simulasi perlu dilakukan terlebih dahulu sebelum perakitan produk fisik?", "o": ["Hanya sebagai formalitas dokumen tanpa memengaruhi keberhasilan pembuatan alat.", "Agar simulasi secara otomatis menghasilkan barang jadi tanpa perlu bantuan bahan bangunan.", "Karena pembuatan produk fisik secara nyata dilarang dalam prosedur pengembangan inovasi.", "Untuk menguji prinsip kerja rangkaian dan tampilan bentuk alat secara efisien serta meminimalkan kesalahan perakitan."], "x": "Desain dan simulasi memungkinkan kita menguji prinsip kerja rangkaian dan bentuk alat lebih dulu, sehingga lebih efisien dan kesalahan saat perakitan fisik bisa diminimalkan."}, "en": {"q": "Why, when making a technology innovation like the Solar Dryer Dome, must the design and simulation stage be done before assembling the physical product?", "o": ["Only as a paperwork formality that does not affect the success of building the device.", "So that the simulation automatically produces the finished product without needing building materials.", "Because building the real physical product is forbidden in the innovation development procedure.", "To efficiently test the circuit's working principle and the device's shape, and to minimize assembly errors."], "x": "Design and simulation let us test the circuit's working principle and the device's shape first, which is more efficient and minimizes mistakes during physical assembly."}, "ans": [3]}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

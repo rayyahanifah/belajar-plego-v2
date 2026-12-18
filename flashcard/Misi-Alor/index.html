@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seaweed Solar Dryer Dome · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Seaweed Solar Dryer Dome",sub:"Alor · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Seaweed Solar Dryer Dome",sub:"Alor · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[{"en":{"q":"What main agricultural problem in Alor, East Nusa Tenggara led to the creation of the Seaweed Solar Dryer Dome?","a":"Seaweed farmers suffered damp, low-quality harvests during cloudy weather when using traditional sun-dependent drying methods."},"id":{"q":"Masalah pertanian utama apa di Alor, Nusa Tenggara Timur yang melatarbelakangi pembuatan Seaweed Solar Dryer Dome?","a":"Petani rumput laut mengalami hasil panen yang lembap dan berkualitas rendah saat cuaca mendung karena memakai metode pengeringan tradisional yang bergantung pada matahari."}},{"en":{"q":"Why is continuous air movement inside a solar dome dryer essential during seaweed drying?","a":"Air movement circulates warm air and evacuates trapped moisture, allowing the seaweed to dry significantly faster and more evenly."},"id":{"q":"Mengapa pergerakan udara yang terus-menerus di dalam solar dome dryer sangat penting saat mengeringkan rumput laut?","a":"Pergerakan udara mengedarkan udara hangat dan membuang uap air yang terperangkap, sehingga rumput laut kering jauh lebih cepat dan merata."}},{"en":{"q":"What active component is installed in the solar dome dryer to maintain continuous air circulation?","a":"An exhaust fan driven by an electric motor."},"id":{"q":"Komponen aktif apa yang dipasang di solar dome dryer untuk menjaga sirkulasi udara terus-menerus?","a":"Sebuah exhaust fan yang digerakkan oleh motor listrik."}},{"en":{"q":"Why is the dome dryer's exhaust fan programmed to run during the day and shut off at night?","a":"It actively assists evaporation during daylight hours when heat is available, and stops at night to save electrical energy."},"id":{"q":"Mengapa exhaust fan pada dome dryer diprogram menyala pada siang hari dan mati pada malam hari?","a":"Kipas membantu penguapan saat siang hari ketika ada panas, dan berhenti pada malam hari untuk menghemat energi listrik."}},{"en":{"q":"Which input component is used to measure environmental brightness for controlling the dome dryer fan?","a":"A light sensor (such as an LDR or the micro:bit built-in light sensing matrix)."},"id":{"q":"Komponen input apa yang digunakan untuk mengukur kecerahan lingkungan guna mengendalikan kipas dome dryer?","a":"Sensor cahaya (seperti LDR atau matriks penginderaan cahaya bawaan micro:bit)."}},{"en":{"q":"How does the automated dome dryer control system adjust fan operation during cloudy weather?","a":"When light levels drop, the system adjusts fan operation to keep air moving heavily, helping maintain drying speed despite reduced direct sunlight."},"id":{"q":"Bagaimana sistem kendali otomatis dome dryer mengatur kerja kipas saat cuaca mendung?","a":"Saat tingkat cahaya turun, sistem menyesuaikan kerja kipas agar udara tetap banyak bergerak, sehingga kecepatan pengeringan tetap terjaga walau sinar matahari langsung berkurang."}},{"en":{"q":"In an automated sensor system, what is the specific role of an input component?","a":"It detects physical environmental conditions (such as light brightness) and sends corresponding signals to the controller."},"id":{"q":"Pada sistem sensor otomatis, apa peran khusus komponen input?","a":"Mendeteksi kondisi lingkungan fisik (seperti kecerahan cahaya) dan mengirim sinyal yang sesuai ke pengontrol."}},{"en":{"q":"In the PLEGO component network, what role does the motor module perform?","a":"It serves as an output component that converts electrical signals into mechanical rotation to spin the fan propeller."},"id":{"q":"Pada jaringan komponen PLEGO, apa peran modul motor?","a":"Berperan sebagai komponen output yang mengubah sinyal listrik menjadi putaran mekanis untuk memutar baling-baling kipas."}},{"en":{"q":"What is the primary function of the Main I/O module in the PLEGO modular electronics system?","a":"It acts as a central hub connecting input sensors, power supplies, and output actuators to route signals correctly."},"id":{"q":"Apa fungsi utama modul Main I/O pada sistem elektronik modular PLEGO?","a":"Berperan sebagai pusat penghubung yang menyambungkan sensor input, sumber daya, dan aktuator output agar sinyal diarahkan dengan benar."}},{"en":{"q":"Which programmable microcontroller board is used to simulate the solar dome dryer control system?","a":"The BBC micro:bit."},"id":{"q":"Papan mikrokontroler terprogram apa yang digunakan untuk mensimulasikan sistem kendali solar dome dryer?","a":"BBC micro:bit."}},{"en":{"q":"In Tinkercad circuit simulation, how is a basic DC motor connected to the micro:bit to enable digital ON/OFF control?","a":"One motor wire connects to a digital output pin (e.g., Pin 0) and the other connects to the Ground (GND) pin."},"id":{"q":"Pada simulasi rangkaian Tinkercad, bagaimana motor DC dasar dihubungkan ke micro:bit agar dapat dikendalikan ON/OFF secara digital?","a":"Satu kabel motor dihubungkan ke pin output digital (misalnya Pin 0) dan kabel lainnya ke pin Ground (GND)."}},{"en":{"q":"What software tool is used to design the 3D structural model of the dome dryer before physical construction?","a":"Tinkercad Codeblocks."},"id":{"q":"Perangkat lunak apa yang digunakan untuk merancang model struktur 3D dome dryer sebelum dibangun secara fisik?","a":"Tinkercad Codeblocks."}},{"en":{"q":"Why must a ventilation hole be placed opposite or alongside the exhaust fan in a solar dome dryer?","a":"It allows fresh outdoor air to enter and moist air to exit properly, preventing humidity buildup inside the structure."},"id":{"q":"Mengapa lubang ventilasi harus dipasang berseberangan atau di samping exhaust fan pada solar dome dryer?","a":"Agar udara segar dari luar bisa masuk dan udara lembap keluar dengan baik, sehingga kelembapan tidak menumpuk di dalam struktur."}},{"en":{"q":"How does drying seaweed inside a solar dome dryer preserve harvest quality better than open ground drying?","a":"The enclosed structure shields seaweed from dirt, dust, and rain while speeding up drying, ensuring cleaner and higher-value product."},"id":{"q":"Bagaimana pengeringan rumput laut di dalam solar dome dryer menjaga kualitas hasil panen lebih baik daripada pengeringan di tanah terbuka?","a":"Struktur tertutup melindungi rumput laut dari kotoran, debu, dan hujan sambil mempercepat pengeringan, sehingga produk lebih bersih dan bernilai lebih tinggi."}},{"en":{"q":"How does an exhaust fan maintain air movement in a dome dryer structure, as shown in the diagram?","a":"The fan draws air out from inside the dome, pulling fresh air through vents to establish continuous cross-ventilation."},"id":{"q":"Bagaimana exhaust fan menjaga pergerakan udara pada struktur dome dryer, seperti terlihat pada diagram?","a":"Kipas menarik udara keluar dari dalam dome sambil menarik udara segar melalui ventilasi, sehingga terbentuk ventilasi silang yang terus-menerus."}},{"en":{"q":"Observe the dome dryer's daytime operation mode shown in the picture. What does the system do?","a":"High ambient light levels trigger the automated system to run the exhaust fan, maximizing moisture removal during peak heat."},"id":{"q":"Perhatikan mode operasi dome dryer pada siang hari yang ditunjukkan pada gambar. Apa yang dilakukan sistem?","a":"Tingkat cahaya sekitar yang tinggi memicu sistem otomatis menjalankan exhaust fan, sehingga pembuangan uap air maksimal saat panas puncak."}},{"en":{"q":"What happens to the dome dryer fan during the nighttime state shown in the picture?","a":"When ambient light falls to zero, the light sensor prompts the system to deactivate the fan, conserving energy until sunrise."},"id":{"q":"Apa yang terjadi pada kipas dome dryer pada kondisi malam hari seperti pada gambar?","a":"Saat cahaya sekitar turun hingga nol, sensor cahaya memicu sistem menonaktifkan kipas, menghemat energi hingga matahari terbit."}},{"en":{"q":"Which built-in micro:bit feature acts as a light sensor in simple projects, as seen in the front view diagram?","a":"The 5x5 LED matrix on the front of the micro:bit can measure ambient light levels by reverse-biasing its LEDs."},"id":{"q":"Fitur bawaan micro:bit mana yang berfungsi sebagai sensor cahaya pada proyek sederhana, seperti terlihat pada diagram tampak depan?","a":"Matriks LED 5x5 di bagian depan micro:bit dapat mengukur tingkat cahaya sekitar dengan memberi bias terbalik pada LED-nya."}},{"en":{"q":"Identify the basic control setup shown in this Tinkercad circuit diagram.","a":"A microcontroller output circuit where micro:bit Pin 0 sends a control signal to drive a DC motor with GND completing the circuit."},"id":{"q":"Identifikasi rangkaian kendali dasar yang ditunjukkan pada diagram rangkaian Tinkercad ini.","a":"Rangkaian output mikrokontroler di mana Pin 0 micro:bit mengirim sinyal kendali untuk menggerakkan motor DC, dengan GND melengkapi rangkaian."}},{"en":{"q":"What three core competencies are targeted in the PLEGO Seaweed Dome Dryer innovator challenge?","a":"Systematic Thinking, Basic Problem Solving, and Technology Literacy."},"id":{"q":"Tiga kompetensi inti apa yang menjadi sasaran tantangan inovator PLEGO Seaweed Dome Dryer?","a":"Berpikir Sistematis, Pemecahan Masalah Dasar, dan Literasi Teknologi."}},{"en":{"q":"Why is prototyping a digital simulation in Tinkercad important prior to physical construction?","a":"It lets innovators verify component wiring, test control logic, and refine structural designs without risking hardware damage or wasting materials."},"id":{"q":"Mengapa membuat prototipe simulasi digital di Tinkercad penting sebelum pembangunan fisik?","a":"Inovator dapat memeriksa pengkabelan komponen, menguji logika kendali, dan menyempurnakan desain struktur tanpa risiko merusak perangkat keras atau menyia-nyiakan bahan."}},{"en":{"q":"What is the function of the battery pack module in the dome dryer kit?","a":"It provides portable Direct Current (DC) electrical power to energize the Main I/O board, micro:bit controller, and motor."},"id":{"q":"Apa fungsi modul battery pack pada kit dome dryer?","a":"Menyediakan daya listrik arus searah (DC) yang portabel untuk menghidupkan papan Main I/O, pengontrol micro:bit, dan motor."}}];
+
+var PICS={"14": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><path d=\"M50 142A110 96 0 0 1 270 142Z\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M50 142H270\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"110\" cy=\"128\" r=\"5\" fill=\"#fff\"/><circle cx=\"135\" cy=\"134\" r=\"5\" fill=\"#fff\"/><circle cx=\"160\" cy=\"126\" r=\"5\" fill=\"#fff\"/><circle cx=\"185\" cy=\"133\" r=\"5\" fill=\"#fff\"/><circle cx=\"210\" cy=\"128\" r=\"5\" fill=\"#fff\"/><rect x=\"238\" y=\"70\" width=\"14\" height=\"28\" rx=\"3\" fill=\"#7B849C\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"238\" y=\"70\" width=\"14\" height=\"28\" rx=\"3\" fill=\"#7B849C\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M245 70v28\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M258 74h34M284 68l8 6l-8 6\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 120h22M44 114l8 6l-8 6\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 100h22M44 94l8 6l-8 6\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">EXHAUST FAN</text></svg>", "side": "q", "id": "Diagram kipas exhaust di kubah kaca yang meniupkan arus udara keluar", "en": "A diagram of an exhaust fan on a glass dome blowing air currents out"}, "15": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><circle cx=\"40\" cy=\"36\" r=\"18\" fill=\"#F6C94A\"/><path d=\"M66 36L74 36\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M58 54L64 60\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 62L40 70\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 54L16 60\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 36L6 36\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 18L16 12\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 10L40 2\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M58 18L64 12\" fill=\"none\" stroke=\"#E8B730\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"0\" y=\"146\" width=\"320\" height=\"34\" fill=\"#CFE3F3\"/><path d=\"M0 150Q40 144 80 150T160 150T240 150T320 150\" fill=\"none\" stroke=\"#9AC2E3\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 142A110 96 0 0 1 270 142Z\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M50 142H270\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"110\" cy=\"128\" r=\"5\" fill=\"#fff\"/><circle cx=\"135\" cy=\"134\" r=\"5\" fill=\"#fff\"/><circle cx=\"160\" cy=\"126\" r=\"5\" fill=\"#fff\"/><circle cx=\"185\" cy=\"133\" r=\"5\" fill=\"#fff\"/><circle cx=\"210\" cy=\"128\" r=\"5\" fill=\"#fff\"/><rect x=\"238\" y=\"70\" width=\"14\" height=\"28\" rx=\"3\" fill=\"#7B849C\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"238\" y=\"70\" width=\"14\" height=\"28\" rx=\"3\" fill=\"#7B849C\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M258 74h34M284 68l8 6l-8 6\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "side": "q", "id": "Rumah kaca dome dryer di dekat pantai pada siang hari yang cerah", "en": "A glass dome dryer near the beach in bright daylight"}, "16": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#18223F\"/><circle cx=\"262\" cy=\"38\" r=\"20\" fill=\"#F6E7A8\"/><circle cx=\"255\" cy=\"32\" r=\"4\" fill=\"#E3D28E\"/><circle cx=\"40\" cy=\"30\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"90\" cy=\"48\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"150\" cy=\"24\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"205\" cy=\"50\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"60\" cy=\"70\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"120\" cy=\"70\" r=\"2.5\" fill=\"#fff\"/><rect x=\"0\" y=\"146\" width=\"320\" height=\"34\" fill=\"#2A3A66\"/><path d=\"M50 142A110 96 0 0 1 270 142Z\" fill=\"#DCEBF5\" stroke=\"#18223F\" stroke-width=\"3\"/><path d=\"M50 142H270\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"110\" cy=\"128\" r=\"5\" fill=\"#fff\"/><circle cx=\"135\" cy=\"134\" r=\"5\" fill=\"#fff\"/><circle cx=\"160\" cy=\"126\" r=\"5\" fill=\"#fff\"/><circle cx=\"185\" cy=\"133\" r=\"5\" fill=\"#fff\"/><circle cx=\"210\" cy=\"128\" r=\"5\" fill=\"#fff\"/><rect x=\"238\" y=\"70\" width=\"14\" height=\"28\" rx=\"3\" fill=\"#7B849C\" stroke=\"#18223F\" stroke-width=\"3\"/><rect x=\"238\" y=\"70\" width=\"14\" height=\"28\" rx=\"3\" fill=\"#7B849C\" stroke=\"#fff\" stroke-width=\"3\"/></svg>", "side": "q", "id": "Rumah kaca dome dryer di dekat pantai pada malam berbintang dengan bulan purnama", "en": "A glass dome dryer near the beach under a starry night sky with a full moon"}, "17": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"30\" y=\"20\" width=\"260\" height=\"124\" rx=\"16\" fill=\"#2A3A66\" stroke=\"#18223F\" stroke-width=\"3\"/><circle cx=\"112\" cy=\"52\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"129\" cy=\"52\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"146\" cy=\"52\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"163\" cy=\"52\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"180\" cy=\"52\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"112\" cy=\"69\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"129\" cy=\"69\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"146\" cy=\"69\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"163\" cy=\"69\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"180\" cy=\"69\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"112\" cy=\"86\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"129\" cy=\"86\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"146\" cy=\"86\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"163\" cy=\"86\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"180\" cy=\"86\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"112\" cy=\"103\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"129\" cy=\"103\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"146\" cy=\"103\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"163\" cy=\"103\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"180\" cy=\"103\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"112\" cy=\"120\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"129\" cy=\"120\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"146\" cy=\"120\" r=\"5\" fill=\"#D9483B\"/><circle cx=\"163\" cy=\"120\" r=\"5\" fill=\"#F2B3AD\"/><circle cx=\"180\" cy=\"120\" r=\"5\" fill=\"#D9483B\"/><rect x=\"54\" y=\"72\" width=\"26\" height=\"26\" rx=\"13\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"67\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">A</text><rect x=\"240\" y=\"72\" width=\"26\" height=\"26\" rx=\"13\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"253\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#18223F\">B</text><rect x=\"40\" y=\"138\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"55\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#18223F\">0</text><rect x=\"84\" y=\"138\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"99\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#18223F\">1</text><rect x=\"128\" y=\"138\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"143\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#18223F\">2</text><rect x=\"172\" y=\"138\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"187\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#18223F\">3V</text><rect x=\"216\" y=\"138\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"231\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#18223F\">GND</text><text x=\"160\" y=\"14\" text-anchor=\"middle\" font-size=\"1\" fill=\"#18223F\"></text></svg>", "side": "q", "id": "Diagram tampak depan micro:bit dengan tombol A dan B, pin 0, 1, 2, 3V, GND, dan array LED 5x5", "en": "A front view diagram of a micro:bit with buttons A and B, pins 0, 1, 2, 3V, GND and a 5x5 LED array"}, "18": {"svg": "<svg viewBox=\"0 0 320 180\" aria-hidden=\"true\" font-family=\"Inter,sans-serif\" font-weight=\"800\"><rect width=\"320\" height=\"180\" rx=\"14\" fill=\"#F2F6FB\"/><rect x=\"20\" y=\"40\" width=\"120\" height=\"100\" rx=\"12\" fill=\"#2A3A66\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"80\" y=\"66\" text-anchor=\"middle\" font-size=\"14\" fill=\"#fff\">micro:bit</text><rect x=\"120\" y=\"78\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"135\" y=\"91\" text-anchor=\"middle\" font-size=\"11\" fill=\"#18223F\">0</text><rect x=\"120\" y=\"106\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#E8B730\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"135\" y=\"119\" text-anchor=\"middle\" font-size=\"9\" fill=\"#18223F\">GND</text><path d=\"M150 87H210Q232 87 232 100\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150 115H210Q246 115 246 100\" fill=\"none\" stroke=\"#18223F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"240\" cy=\"100\" r=\"30\" fill=\"#fff\" stroke=\"#18223F\" stroke-width=\"3\"/><text x=\"240\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" fill=\"#18223F\">M</text><text x=\"290\" y=\"170\" text-anchor=\"middle\" font-size=\"1\" fill=\"#18223F\"></text></svg>", "side": "q", "id": "Diagram rangkaian Tinkercad: Pin 0 dan GND micro:bit ke motor DC", "en": "A Tinkercad circuit diagram connecting micro:bit Pin 0 and GND to a DC motor"}};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("tas-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){var el=$("p"+s),on=!!p&&p.side===s;el.hidden=!on;el.innerHTML=on?p.svg:"";if(on)el.setAttribute("aria-label",p[lang]);el.parentNode.classList.toggle("has-pic",on)});
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("tas-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
