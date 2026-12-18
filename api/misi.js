@@ -37,6 +37,7 @@ const MISI = [
   { slug: "Misi-Kintamani-Yellow", judul: "Delivery Bot-Lego", misi: "Mission Kintamani-Yellow", komponen: ["Lock", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Jayapura-Yellow", judul: "Bridge Lights", misi: "Mission Jayapura-Yellow", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bunaken", judul: "Coral Reef Alarm", misi: "Mission Bunaken", komponen: ["Scratch"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Rinjani", judul: "Keeping The Deer Trail", misi: "Mission Rinjani", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
