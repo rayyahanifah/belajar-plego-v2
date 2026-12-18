@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delivery Bot · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Delivery Bot",sub:"Kintamani · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Delivery Bot",sub:"Kintamani · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+  {
+    "en": {
+      "q": "What is the primary logistical challenge faced by citrus farmers in Kintamani, Bali?",
+      "a": "Carrying heavy baskets full of harvested oranges on foot down long, winding roads every day."
+    },
+    "id": {
+      "q": "Apa tantangan logistik utama yang dihadapi petani jeruk di Kintamani, Bali?",
+      "a": "Membawa keranjang berat penuh hasil panen jeruk dengan berjalan kaki menuruni jalan yang panjang dan berliku setiap hari."
+    }
+  },
+  {
+    "en": {
+      "q": "How does manually carrying heavy harvests across long distances impact a farmer's health?",
+      "a": "It causes physical exhaustion, muscle strain, and severe fatigue from heavy daily manual labor."
+    },
+    "id": {
+      "q": "Bagaimana membawa hasil panen yang berat dalam jarak jauh secara manual berdampak pada kesehatan petani?",
+      "a": "Menyebabkan kelelahan fisik, ketegangan otot, dan rasa letih berat akibat kerja manual harian yang berat."
+    }
+  },
+  {
+    "en": {
+      "q": "What risk does manual transport of heavy orange baskets pose to the harvested crops?",
+      "a": "Fruit crushing, bruising, and spoilage caused by weight pressure and accidental drops during transit."
+    },
+    "id": {
+      "q": "Apa risiko yang ditimbulkan pengangkutan manual keranjang jeruk berat terhadap hasil panen?",
+      "a": "Buah tertekan/hancur, memar, dan cepat rusak akibat tekanan beban serta jatuh tidak sengaja saat diangkut."
+    }
+  },
+  {
+    "en": {
+      "q": "What technological solution is designed to assist citrus farmers with harvest delivery?",
+      "a": "A motorized Delivery Bot (Orange Transport Car)."
+    },
+    "id": {
+      "q": "Solusi teknologi apa yang dirancang untuk membantu petani jeruk mengangkut hasil panen?",
+      "a": "Delivery Bot bermotor (Mobil Pengangkut Jeruk / Orange Transport Car)."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the main objective of the Delivery Bot in orchard operations?",
+      "a": "To transport garden produce automatically from the farm to its destination, reducing human physical burden."
+    },
+    "id": {
+      "q": "Apa tujuan utama Delivery Bot dalam kegiatan di kebun?",
+      "a": "Mengangkut hasil kebun secara otomatis dari lahan ke tujuan sehingga mengurangi beban fisik manusia."
+    }
+  },
+  {
+    "en": {
+      "q": "Which component provides the electrical power needed to operate the Delivery Bot system?",
+      "a": "The battery pack module."
+    },
+    "id": {
+      "q": "Komponen mana yang menyediakan daya listrik untuk menjalankan sistem Delivery Bot?",
+      "a": "Modul kotak baterai (battery pack)."
+    }
+  },
+  {
+    "en": {
+      "q": "Which component serves as the input control mechanism in the Delivery Bot system?",
+      "a": "A push button switch."
+    },
+    "id": {
+      "q": "Komponen mana yang berfungsi sebagai mekanisme kontrol input pada sistem Delivery Bot?",
+      "a": "Saklar tombol tekan (push button switch)."
+    }
+  },
+  {
+    "en": {
+      "q": "Which component converts electrical energy into mechanical movement to propel the robot's wheels?",
+      "a": "The DC Motor module."
+    },
+    "id": {
+      "q": "Komponen mana yang mengubah energi listrik menjadi gerak mekanis untuk menggerakkan roda robot?",
+      "a": "Modul Motor DC."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the primary role of the P1 Main I/O module in the Delivery Bot circuit?",
+      "a": "It acts as a central distribution hub that routes electrical power and control signals between inputs and outputs."
+    },
+    "id": {
+      "q": "Apa peran utama modul P1 Main I/O pada rangkaian Delivery Bot?",
+      "a": "Berfungsi sebagai pusat distribusi utama yang menyalurkan daya listrik dan sinyal kendali antara input dan output."
+    }
+  },
+  {
+    "en": {
+      "q": "Is a push button classified as an input component or an output component?",
+      "a": "Input component (it receives human interaction and sends an electrical signal to the hub)."
+    },
+    "id": {
+      "q": "Apakah tombol tekan termasuk komponen input atau komponen output?",
+      "a": "Komponen input (menerima interaksi pengguna dan mengirim sinyal listrik ke hub)."
+    }
+  },
+  {
+    "en": {
+      "q": "Is a DC motor classified as an input component or an output component?",
+      "a": "Output component (it receives signals/power and produces mechanical motion)."
+    },
+    "id": {
+      "q": "Apakah motor DC termasuk komponen input atau komponen output?",
+      "a": "Komponen output (menerima sinyal/daya dan menghasilkan gerak mekanis)."
+    }
+  },
+  {
+    "en": {
+      "q": "What sequence of events occurs when the push button is pressed?",
+      "a": "The circuit closes -> signal flows to Main I/O hub -> power is sent to the DC motor -> wheels rotate."
+    },
+    "id": {
+      "q": "Bagaimana urutan kejadian saat tombol tekan ditekan?",
+      "a": "Rangkaian tertutup -> sinyal mengalir ke hub Main I/O -> daya dikirim ke motor DC -> roda berputar."
+    }
+  },
+  {
+    "en": {
+      "q": "What type of energy conversion takes place inside the DC Motor module?",
+      "a": "Electrical energy from the battery is converted into mechanical rotational energy."
+    },
+    "id": {
+      "q": "Jenis perubahan energi apa yang terjadi di dalam modul Motor DC?",
+      "a": "Energi listrik dari baterai diubah menjadi energi gerak putar mekanis."
+    }
+  },
+  {
+    "en": {
+      "q": "How does using a motorized Delivery Bot improve agricultural transport efficiency?",
+      "a": "It speeds up delivery times, increases payload capacity per trip, and eliminates physical manual fatigue."
+    },
+    "id": {
+      "q": "Bagaimana penggunaan Delivery Bot bermotor meningkatkan efisiensi pengangkutan pertanian?",
+      "a": "Mempercepat waktu pengiriman, menambah kapasitas muatan tiap perjalanan, dan menghilangkan kelelahan fisik angkut manual."
+    }
+  },
+  {
+    "en": {
+      "q": "What future skill helps innovators break down real-world agricultural problems into step-by-step technical solutions?",
+      "a": "Systematic Thinking."
+    },
+    "id": {
+      "q": "Keterampilan masa depan apa yang membantu inovator memecah masalah pertanian nyata menjadi solusi teknis langkah demi langkah?",
+      "a": "Berpikir Sistematis (Systematic Thinking)."
+    }
+  },
+  {
+    "en": {
+      "q": "What future skill is developed by learning how sensors, hubs, motors, and power sources function together?",
+      "a": "Technology Literacy."
+    },
+    "id": {
+      "q": "Keterampilan masa depan apa yang berkembang saat mempelajari cara kerja sensor, hub, motor, dan sumber daya bersama-sama?",
+      "a": "Literasi Teknologi (Technology Literacy)."
+    }
+  },
+  {
+    "en": {
+      "q": "What future skill involves applying engineering concepts to address social and practical challenges?",
+      "a": "Basic Problem Solving."
+    },
+    "id": {
+      "q": "Keterampilan masa depan apa yang melibatkan penerapan konsep rekayasa untuk mengatasi tantangan sosial dan praktis?",
+      "a": "Pemecahan Masalah Dasar (Basic Problem Solving)."
+    }
+  },
+  {
+    "en": {
+      "q": "What structural design element prevents oranges from rolling off during bot movement?",
+      "a": "An enclosed cargo bay framed with building block walls."
+    },
+    "id": {
+      "q": "Elemen desain struktur apa yang mencegah jeruk menggelinding keluar saat bot bergerak?",
+      "a": "Ruang kargo tertutup yang dibatasi dinding balok penyusun."
+    }
+  },
+  {
+    "en": {
+      "q": "How does automated produce delivery help maintain harvest quality for market sales?",
+      "a": "By securely holding fruit in a stable container to prevent bruising, cracking, and damage during transportation."
+    },
+    "id": {
+      "q": "Bagaimana pengiriman hasil panen otomatis membantu menjaga kualitas panen untuk dijual ke pasar?",
+      "a": "Dengan menahan buah secara aman di wadah yang stabil agar tidak memar, retak, atau rusak saat diangkut."
+    }
+  },
+  {
+    "en": {
+      "q": "In the Delivery Bot circuit, what is the path of current flow from the energy source to the motion actuator?",
+      "a": "Battery -> Main I/O module -> DC Motor module."
+    },
+    "id": {
+      "q": "Pada rangkaian Delivery Bot, bagaimana jalur aliran arus dari sumber energi ke aktuator gerak?",
+      "a": "Baterai -> modul Main I/O -> modul Motor DC."
+    }
+  },
+  {
+    "en": {
+      "q": "What happens to the Delivery Bot system when the push button is released?",
+      "a": "The circuit opens, stopping current to the DC Motor and bringing the drive wheels to a halt."
+    },
+    "id": {
+      "q": "Apa yang terjadi pada sistem Delivery Bot saat tombol tekan dilepas?",
+      "a": "Rangkaian terbuka, menghentikan arus ke Motor DC dan membuat roda penggerak berhenti."
+    }
+  },
+  {
+    "en": {
+      "q": "Why are drive wheels attached directly to the DC motor axle outputs?",
+      "a": "To convert motor axle rotation directly into ground propulsion for vehicular motion."
+    },
+    "id": {
+      "q": "Mengapa roda penggerak dipasang langsung pada poros keluaran motor DC?",
+      "a": "Agar putaran poros motor langsung diubah menjadi dorongan di permukaan jalan untuk menggerakkan kendaraan."
+    }
+  },
+  {
+    "en": {
+      "q": "Which central unit connects the push button input and DC motor output together?",
+      "a": "The P1 Main I/O module."
+    },
+    "id": {
+      "q": "Unit pusat mana yang menghubungkan input tombol tekan dan output motor DC?",
+      "a": "Modul P1 Main I/O."
+    }
+  },
+  {
+    "en": {
+      "q": "Identify the main electronic interface hub component shown below: P1 MAIN I/O electronic control hub module",
+      "a": "P1 MAIN I/O module."
+    },
+    "id": {
+      "q": "Kenali komponen hub antarmuka elektronik utama berikut: modul hub kendali elektronik P1 MAIN I/O",
+      "a": "Modul P1 MAIN I/O."
+    }
+  },
+  {
+    "en": {
+      "q": "Identify the motor output component shown below: 04 MOTOR module with rotational drive axle",
+      "a": "04 MOTOR module (DC Motor actuator)."
+    },
+    "id": {
+      "q": "Kenali komponen output motor berikut: modul 04 MOTOR dengan poros penggerak putar",
+      "a": "Modul 04 MOTOR (aktuator Motor DC)."
+    }
+  },
+  {
+    "en": {
+      "q": "Identify the power supply component shown below: Black battery pack enclosure with connecting lead wires",
+      "a": "Battery Box power supply."
+    },
+    "id": {
+      "q": "Kenali komponen penyedia daya berikut: kotak baterai hitam dengan kabel penghubung",
+      "a": "Catu daya Battery Box."
+    }
+  },
+  {
+    "en": {
+      "q": "Examine the connection diagram below: Wiring diagram showing Push Button, Battery, Main I/O Hub, and Motor Which component routes signals from the Push Button input to the Motor output?",
+      "a": "The P1 Main I/O module."
+    },
+    "id": {
+      "q": "Perhatikan diagram koneksi berikut: diagram kabel yang menunjukkan Push Button, Battery, Main I/O Hub, dan Motor. Komponen mana yang menyalurkan sinyal dari input Push Button ke output Motor?",
+      "a": "Modul P1 Main I/O."
+    }
+  },
+  {
+    "en": {
+      "q": "Identify the robotic vehicle build loaded with citrus fruit: Building block delivery robot carrying small oranges on drive wheels",
+      "a": "Lego Orange Delivery Bot prototype."
+    },
+    "id": {
+      "q": "Kenali kendaraan robot yang dimuati buah jeruk berikut: robot pengangkut berbahan balok penyusun yang membawa jeruk kecil di atas roda penggerak",
+      "a": "Prototipe Lego Orange Delivery Bot."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is a direct current (DC) motor suitable for portable agricultural delivery bots?",
+      "a": "It runs efficiently on portable direct current provided by compact battery packs."
+    },
+    "id": {
+      "q": "Mengapa motor arus searah (DC) cocok untuk bot pengangkut pertanian portabel?",
+      "a": "Dapat bekerja efisien menggunakan arus searah portabel dari kotak baterai yang ringkas."
+    }
+  },
+  {
+    "en": {
+      "q": "What basic circuit state is created when the push button is depressed?",
+      "a": "A closed circuit state, enabling electric current to flow through the control module to the motor."
+    },
+    "id": {
+      "q": "Kondisi dasar rangkaian apa yang terbentuk saat tombol tekan ditekan?",
+      "a": "Kondisi rangkaian tertutup sehingga arus listrik dapat mengalir melalui modul kendali menuju motor."
+    }
+  },
+  {
+    "en": {
+      "q": "What essential function does the robot chassis perform during crop delivery?",
+      "a": "It provides a rigid structural frame to hold electrical components, wheels, and heavy harvest payloads."
+    },
+    "id": {
+      "q": "Fungsi penting apa yang dilakukan sasis robot saat mengangkut hasil panen?",
+      "a": "Memberikan rangka struktur yang kokoh untuk menahan komponen listrik, roda, dan muatan panen yang berat."
+    }
+  },
+  {
+    "en": {
+      "q": "How does using robotics in farming contribute to long-term occupational safety?",
+      "a": "By preventing chronic joint, muscle, and spinal injuries associated with carrying excessive weights over rough terrain."
+    },
+    "id": {
+      "q": "Bagaimana penggunaan robotika di bidang pertanian berkontribusi pada keselamatan kerja jangka panjang?",
+      "a": "Dengan mencegah cedera kronis pada sendi, otot, dan tulang belakang akibat membawa beban berlebih di medan berat."
+    }
+  },
+  {
+    "en": {
+      "q": "What signal progression takes place in an automated control loop?",
+      "a": "Input trigger -> Control/Processing unit -> Output actuator."
+    },
+    "id": {
+      "q": "Bagaimana alur sinyal yang terjadi pada loop kendali otomatis?",
+      "a": "Pemicu input -> unit kendali/pemrosesan -> aktuator output."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is testing modular prototypes like the Orange Transport Car valuable before building large machinery?",
+      "a": "It allows innovators to observe circuit logic, power demands, and mechanical balance safely on a small scale."
+    },
+    "id": {
+      "q": "Mengapa menguji prototipe modular seperti Orange Transport Car bermanfaat sebelum membuat mesin berukuran besar?",
+      "a": "Memungkinkan inovator mengamati logika rangkaian, kebutuhan daya, dan keseimbangan mekanis secara aman dalam skala kecil."
+    }
+  },
+  {
+    "en": {
+      "q": "What mechanical advantage do dual side-mounted drive wheels offer a delivery bot?",
+      "a": "Balanced traction and linear propulsion to drive the vehicle forward smoothly across paths."
+    },
+    "id": {
+      "q": "Keunggulan mekanis apa yang diberikan dua roda penggerak di sisi kiri dan kanan pada delivery bot?",
+      "a": "Traksi yang seimbang dan dorongan lurus agar kendaraan melaju mulus di jalur."
+    }
+  },
+  {
+    "en": {
+      "q": "What component acts as the main mechanical actuator in the Delivery Bot system?",
+      "a": "The DC Motor module."
+    },
+    "id": {
+      "q": "Komponen mana yang berperan sebagai aktuator mekanis utama pada sistem Delivery Bot?",
+      "a": "Modul Motor DC."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the primary function of connecting wires in a modular robotics kit?",
+      "a": "To transmit electrical power and control signals between modules."
+    },
+    "id": {
+      "q": "Apa fungsi utama kabel penghubung pada kit robotika modular?",
+      "a": "Menyalurkan daya listrik dan sinyal kendali antarmodul."
+    }
+  },
+  {
+    "en": {
+      "q": "How does reducing harvest transport time benefit citrus fruit quality?",
+      "a": "Faster transport reduces fruit exposure to heat and environmental stress, preserving freshness."
+    },
+    "id": {
+      "q": "Bagaimana mempercepat waktu angkut panen menguntungkan kualitas buah jeruk?",
+      "a": "Pengangkutan lebih cepat mengurangi paparan panas dan stres lingkungan pada buah sehingga kesegarannya tetap terjaga."
+    }
+  },
+  {
+    "en": {
+      "q": "What role does a momentary push button play in user-controlled robotic movement?",
+      "a": "It allows operator control over when current flows to drive the motors."
+    },
+    "id": {
+      "q": "Apa peran tombol tekan sesaat (momentary push button) dalam pergerakan robot yang dikendalikan pengguna?",
+      "a": "Memberi kendali kepada operator kapan arus mengalir untuk menggerakkan motor."
+    }
+  },
+  {
+    "en": {
+      "q": "What payload feature of the Lego Delivery Bot prototype makes it suitable for citrus transportation?",
+      "a": "A high-walled cargo area that securely cradles spherical fruits like oranges."
+    },
+    "id": {
+      "q": "Fitur muatan apa pada prototipe Lego Delivery Bot yang membuatnya cocok untuk mengangkut jeruk?",
+      "a": "Area kargo berdinding tinggi yang menopang buah bulat seperti jeruk dengan aman."
+    }
+  },
+  {
+    "en": {
+      "q": "What happens if the battery pack is switched off or depleted during operation?",
+      "a": "The system loses electrical voltage, causing the DC motor to stop regardless of button presses."
+    },
+    "id": {
+      "q": "Apa yang terjadi jika kotak baterai dimatikan atau dayanya habis saat beroperasi?",
+      "a": "Sistem kehilangan tegangan listrik sehingga Motor DC berhenti meskipun tombol ditekan."
+    }
+  },
+  {
+    "en": {
+      "q": "How does combining STEM building blocks with electrical modules aid youth innovation?",
+      "a": "It allows hands-on experimentation with robotics concepts to solve real-world community problems."
+    },
+    "id": {
+      "q": "Bagaimana menggabungkan balok penyusun STEM dengan modul listrik membantu inovasi anak muda?",
+      "a": "Memungkinkan eksperimen langsung dengan konsep robotika untuk memecahkan masalah nyata di masyarakat."
+    }
+  },
+  {
+    "en": {
+      "q": "What system component converts digital or analog user presses into electrical input signals?",
+      "a": "The Push Button module."
+    },
+    "id": {
+      "q": "Komponen sistem apa yang mengubah tekanan pengguna digital atau analog menjadi sinyal input listrik?",
+      "a": "Modul Push Button."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is modular component design beneficial when building custom agricultural robots?",
+      "a": "Modules can be reconfigured easily to adapt to different payloads, terrains, and control requirements."
+    },
+    "id": {
+      "q": "Mengapa desain komponen modular bermanfaat saat merakit robot pertanian khusus?",
+      "a": "Modul dapat dikonfigurasi ulang dengan mudah untuk menyesuaikan muatan, medan, dan kebutuhan kendali yang berbeda."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the key takeaway from the Kintamani Delivery Bot mission?",
+      "a": "Simple robotics innovations can effectively solve daily agricultural labor challenges and improve efficiency."
+    },
+    "id": {
+      "q": "Apa kesimpulan utama dari misi Kintamani Delivery Bot?",
+      "a": "Inovasi robotika sederhana dapat menyelesaikan tantangan kerja pertanian sehari-hari secara efektif dan meningkatkan efisiensi."
+    }
+  }
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("plego-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

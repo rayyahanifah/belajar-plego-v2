@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tantangan Penemu Sumatra · Kartu Belajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --back-bg:#18223F;--back-ink:#F4F5F9;--back-tag:#E8B730;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--back-bg:#0A1124;--back-ink:#F4F5F9;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--back-bg:#0A1124;--back-ink:#F4F5F9;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.fcard{display:flex;flex-direction:column;justify-content:space-between;gap:18px;width:100%;min-height:340px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;cursor:pointer}
+.fcard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fcard.back{background:var(--back-bg);color:var(--back-ink);border-color:var(--back-bg)}
+.fcard.pop{animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:scale(1);opacity:1}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.fcard.back .tag{color:var(--back-tag)}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.fcard.back .kind{color:#B4BCD0}
+.body{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.clue{font-size:15px;font-style:italic;color:var(--muted);background:var(--chip);border-radius:14px;padding:10px 14px}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.atext{margin:0;font-size:clamp(19px,3.8vw,25px);line-height:1.4;font-weight:600;white-space:pre-line}
+.hint{font-size:14px;font-weight:600;color:var(--soft);text-align:center}
+.fcard.back .hint{color:#B4BCD0}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.b-shuf{border:1.5px solid var(--btn-line);background:transparent;color:var(--ink);height:44px;font-size:15px;min-width:0;padding:0 20px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}.fcard.pop{animation:none}}
+@media (max-width:560px){.fcard{padding:22px 18px;min-height:300px}.big{min-width:0;flex:1 1 28%;padding:0 10px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="cardlbl"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+    <div class="wrap actions"><button class="btn b-shuf" id="shuf" type="button"></button></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Sumatra Inventor's Challenge",sub:"Toba Mission · Flip each card to check your answer",cardlbl:"Card",q:"Question",a:"Answer",clue:"Visual clue",
+  tapq:"Tap the card to see the answer",tapa:"Tap the card to go back to the question",flip:"Flip card",prev:"← Previous",next:"Next →",shuffle:"Shuffle cards",order:"Original order"},
+ id:{title:"Tantangan Penemu Sumatra",sub:"Misi Toba · Balik tiap kartu untuk memeriksa jawabanmu",cardlbl:"Kartu",q:"Pertanyaan",a:"Jawaban",clue:"Petunjuk gambar",
+  tapq:"Ketuk kartu untuk melihat jawaban",tapa:"Ketuk kartu untuk kembali ke pertanyaan",flip:"Balik kartu",prev:"← Sebelumnya",next:"Berikutnya →",shuffle:"Acak kartu",order:"Urutan awal"}
+};
+var C=[
+{"en":{"q":"What is the primary objective of the Sumatra Inventor's Challenge?","a":"To empower young learners to independently identify real community problems, select custom input and output tools, and build functional prototype devices."},
+ "id":{"q":"Apa tujuan utama Sumatra Inventor's Challenge?","a":"Membekali pelajar muda untuk mengidentifikasi masalah nyata di masyarakat secara mandiri, memilih alat input dan output sendiri, dan membangun prototipe perangkat yang berfungsi."}},
+{"en":{"q":"In an electronic prototype, what is the core function of an Input component?","a":"To sense environmental conditions or receive physical triggers, such as touch, light changes, or button presses."},
+ "id":{"q":"Pada prototipe elektronik, apa fungsi inti komponen Input?","a":"Mendeteksi kondisi lingkungan atau menerima pemicu fisik, seperti sentuhan, perubahan cahaya, atau tekanan tombol."}},
+{"en":{"q":"In an electronic prototype, what is the core function of an Output component?","a":"To perform a physical action or emit a sensory signal, such as generating motor motion or sounding a buzzer."},
+ "id":{"q":"Pada prototipe elektronik, apa fungsi inti komponen Output?","a":"Melakukan aksi fisik atau memancarkan sinyal yang dapat dirasakan, seperti menghasilkan gerakan motor atau membunyikan buzzer."}},
+{"en":{"clue":"Electronic components including i5 Touch, Splitter, Motor Vibrator, and Buzzer","q":"Which component in this set acts as an Input module?","a":"The i5 TOUCH module, which senses physical touch."},
+ "id":{"clue":"Komponen elektronik termasuk i5 Touch, Splitter, Motor Vibrator, dan Buzzer","q":"Komponen mana dalam set ini yang berperan sebagai modul Input?","a":"Modul i5 TOUCH, yang mendeteksi sentuhan fisik."}},
+{"en":{"clue":"Electronic components featuring the SPLITTER module","q":"What function does the SPLITTER module serve in a circuit?","a":"It divides or routes signals to allow multiple output components to operate simultaneously from an input source."},
+ "id":{"clue":"Komponen elektronik dengan modul SPLITTER","q":"Apa fungsi modul SPLITTER dalam sebuah rangkaian?","a":"Modul ini membagi atau mengarahkan sinyal sehingga beberapa komponen output dapat bekerja bersamaan dari satu sumber input."}},
+{"en":{"q":"Name three examples of Input components used in the Inventor's Challenge.","a":"1. Touch sensor (i5 TOUCH)\n2. Push button\n3. Light sensor"},
+ "id":{"q":"Sebutkan tiga contoh komponen Input yang digunakan dalam Inventor's Challenge.","a":"1. Sensor sentuh (i5 TOUCH)\n2. Tombol tekan (Push button)\n3. Sensor cahaya (Light sensor)"}},
+{"en":{"q":"Name two examples of Output components used in the Inventor's Challenge.","a":"1. Motor Vibrator (O4 MOTOR VIBRATOR)\n2. Buzzer"},
+ "id":{"q":"Sebutkan dua contoh komponen Output yang digunakan dalam Inventor's Challenge.","a":"1. Motor Vibrator (O4 MOTOR VIBRATOR)\n2. Buzzer"}},
+{"en":{"q":"What is the initial step when beginning a mystery story card challenge?","a":"Identifying whose day needs saving and defining the specific problem that requires solving."},
+ "id":{"q":"Apa langkah pertama saat memulai tantangan kartu cerita misteri?","a":"Mengidentifikasi hari siapa yang perlu diselamatkan dan menentukan masalah spesifik yang perlu dipecahkan."}},
+{"en":{"q":"During the detective/empathy phase of problem solving, what two questions must innovators answer?","a":"1. Who should feel the problem?\n2. Who should do something about it?"},
+ "id":{"q":"Pada fase detektif/empati dalam pemecahan masalah, dua pertanyaan apa yang harus dijawab para penemu?","a":"1. Siapa yang seharusnya merasakan masalahnya?\n2. Siapa yang seharusnya melakukan sesuatu untuk mengatasinya?"}},
+{"en":{"q":"Why do inventors test different Input and Output pairs before building physical structures?","a":"To experimentally determine which combination of sensing and action best fits the target problem."},
+ "id":{"q":"Mengapa para penemu menguji berbagai pasangan Input dan Output sebelum membangun struktur fisik?","a":"Untuk menemukan lewat percobaan kombinasi pendeteksian dan aksi mana yang paling cocok untuk masalah yang dituju."}},
+{"en":{"q":"What is the purpose of constructing a physical housing using building blocks for an invention?","a":"To provide a structural frame tailored to the story scenario that securely holds and protects the electronic components."},
+ "id":{"q":"Apa tujuan membangun rumah fisik dari balok susun untuk sebuah penemuan?","a":"Untuk menyediakan rangka struktur yang disesuaikan dengan skenario cerita, yang menahan dan melindungi komponen elektronik dengan aman."}},
+{"en":{"q":"What modification defines the 'Innovator Builder' level challenge?","a":"Adding an additional Input component so the invention can sense multiple environmental variables."},
+ "id":{"q":"Perubahan apa yang menjadi ciri tantangan level 'Innovator Builder'?","a":"Menambahkan satu komponen Input lagi sehingga penemuan dapat mendeteksi beberapa variabel lingkungan."}},
+{"en":{"q":"What task defines the 'Innovator Master' (Boss level) challenge?","a":"Programming a micro:bit to count every instance the invention activates and display that number on its screen."},
+ "id":{"q":"Tugas apa yang menjadi ciri tantangan 'Innovator Master' (level Boss)?","a":"Memprogram micro:bit untuk menghitung setiap kali penemuan aktif dan menampilkan angkanya di layarnya."}},
+{"en":{"q":"Which programmable device is used in the Boss level challenge to keep track of activation counts?","a":"The micro:bit microcontroller."},
+ "id":{"q":"Perangkat terprogram apa yang digunakan pada tantangan level Boss untuk mencatat jumlah pengaktifan?","a":"Mikrokontroler micro:bit."}},
+{"en":{"clue":"Rowing boat equipped with oars, dual motors, and a central push button","q":"What input and output mechanism powers this motorized boat prototype?","a":"A central push button (Input) triggers dual electric motors (Outputs) to drive the oars."},
+ "id":{"clue":"Perahu dayung dengan dayung, dua motor, dan satu tombol tekan di tengah","q":"Mekanisme input dan output apa yang menggerakkan prototipe perahu bermotor ini?","a":"Satu tombol tekan di tengah (Input) memicu dua motor listrik (Output) untuk menggerakkan dayung."}},
+{"en":{"clue":"Red lift bridge model inspired by Ampera Bridge","q":"What real-world engineering landmark is represented by this red lift bridge model?","a":"The Ampera Bridge in Sumatra, modeled as a movable drawbridge system."},
+ "id":{"clue":"Model jembatan angkat berwarna merah yang terinspirasi dari Jembatan Ampera","q":"Landmark rekayasa nyata apa yang diwakili model jembatan angkat merah ini?","a":"Jembatan Ampera di Sumatra, dimodelkan sebagai sistem jembatan angkat yang dapat bergerak."}},
+{"en":{"q":"How does a manual push button differ from an automated light sensor as an Input?","a":"A push button requires deliberate human contact, whereas a light sensor triggers automatically based on changes in ambient light levels."},
+ "id":{"q":"Apa perbedaan tombol tekan manual dengan sensor cahaya otomatis sebagai Input?","a":"Tombol tekan memerlukan sentuhan sengaja dari manusia, sedangkan sensor cahaya terpicu otomatis berdasarkan perubahan tingkat cahaya sekitar."}},
+{"en":{"q":"How does a motor output differ in function from a buzzer output?","a":"A motor produces kinetic energy and physical motion, while a buzzer produces acoustic energy and audible sound waves."},
+ "id":{"q":"Apa perbedaan fungsi output motor dengan output buzzer?","a":"Motor menghasilkan energi kinetik dan gerakan fisik, sedangkan buzzer menghasilkan energi akustik dan gelombang suara yang dapat didengar."}},
+{"en":{"q":"Why is step-by-step instructional guidance intentionally omitted during open innovation challenges?","a":"To build self-reliance, encourage trial-and-error exploration, and promote creative problem solving."},
+ "id":{"q":"Mengapa panduan langkah demi langkah sengaja ditiadakan dalam tantangan inovasi terbuka?","a":"Untuk menumbuhkan kemandirian, mendorong eksplorasi coba-coba, dan memicu pemecahan masalah secara kreatif."}},
+{"en":{"q":"What five future-ready competencies are targeted by the PLEGO Innovation Class curriculum?","a":"1. Independence\n2. Creativity\n3. Communication\n4. Problem Solving\n5. Design Thinking"},
+ "id":{"q":"Lima kompetensi siap-masa-depan apa yang disasar kurikulum PLEGO Innovation Class?","a":"1. Kemandirian\n2. Kreativitas\n3. Komunikasi\n4. Pemecahan Masalah\n5. Berpikir Desain"}},
+{"en":{"q":"The structured framework of identifying user needs, defining problems, pairing tools, and prototyping is known as _____ thinking.","a":"Design"},
+ "id":{"q":"Kerangka terstruktur untuk mengidentifikasi kebutuhan pengguna, merumuskan masalah, memasangkan alat, dan membuat prototipe dikenal sebagai berpikir _____.","a":"Desain"}},
+{"en":{"q":"How does programming a counter variable on a micro:bit add value to an invention?","a":"It quantifies device effectiveness by recording and displaying how many times the solution was triggered."},
+ "id":{"q":"Bagaimana memprogram variabel penghitung pada micro:bit menambah nilai sebuah penemuan?","a":"Ini mengukur efektivitas perangkat dengan mencatat dan menampilkan berapa kali solusi tersebut terpicu."}}
+];
+var N=C.length;
+var lang="id",pos=0,flipped=false,shuffled=false,perm=C.map(function(_,i){return i});
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var L=function(k){return UI[lang][k]};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · "+(lang==="id"?"Kartu Belajar":"Flashcards");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+  $("shuf").textContent=shuffled?L("order"):L("shuffle");
+}
+function render(animate){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var d=C[perm[pos]][lang];
+  var card=h("button","fcard"+(flipped?" back":"")+(animate?" pop":""));
+  card.type="button";
+  card.setAttribute("aria-label",L("flip")+" — "+(flipped?L("a"):L("q")));
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("cardlbl")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",flipped?L("a"):L("q")));
+  card.appendChild(r);
+  var b=h("div","body");
+  if(flipped){
+    b.appendChild(h("p","atext",d.a));
+  }else{
+    if(d.clue)b.appendChild(h("div","clue",L("clue")+": "+d.clue));
+    b.appendChild(h("p","qtext",d.q));
+  }
+  card.appendChild(b);
+  card.appendChild(h("div","hint",flipped?L("tapa"):L("tapq")));
+  card.addEventListener("click",function(){flipped=!flipped;render(true);var again=document.querySelector(".fcard");if(again)again.focus()});
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.type="button";prev.disabled=pos===0;
+  prev.addEventListener("click",function(){go(-1)});acts.appendChild(prev);
+  var fl=h("button","btn big b-flip",L("flip"));fl.type="button";
+  fl.addEventListener("click",function(){flipped=!flipped;render(true)});acts.appendChild(fl);
+  var nx=h("button","btn big b-next",L("next"));nx.type="button";nx.disabled=pos===N-1;
+  nx.addEventListener("click",function(){go(1)});acts.appendChild(nx);
+}
+function go(step){
+  var n=pos+step;if(n<0||n>=N)return;
+  pos=n;flipped=false;render(true);window.scrollTo(0,0);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render(false)}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuf").addEventListener("click",function(){
+  shuffled=!shuffled;
+  if(shuffled){
+    perm=C.map(function(_,i){return i});
+    for(var i=perm.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=perm[i];perm[i]=perm[j];perm[j]=t}
+  }else{perm=C.map(function(_,i){return i})}
+  pos=0;flipped=false;render(true);
+});
+document.addEventListener("keydown",function(e){
+  if(e.target&&(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT"))return;
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+});
+render(false);
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

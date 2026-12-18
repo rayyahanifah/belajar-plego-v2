@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Bunaken: Alarm Terumbu Karang · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Coral Reef Alarm",sub:"Bunaken · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Alarm Terumbu Karang",sub:"Bunaken · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+/* Misi Bunaken: Alarm Terumbu Karang (Ocean Guardian: Catch the Trash): Scratch Lab Face Sensing, kloning, if-then */
+var DECK=[
+{"en": {"q": "What is the main threat to Bunaken Marine Park's rich coral reef system?", "a": "Plastic trash drifting in from rivers and boats faster than manual divers can clean it up."}, "id": {"q": "Apa ancaman utama bagi terumbu karang yang kaya di Taman Laut Bunaken?", "a": "Sampah plastik yang hanyut dari sungai dan perahu lebih cepat daripada yang bisa dibersihkan penyelam secara manual."}},
+{"en": {"q": "How can manual marine cleanup in Bunaken be improved to protect over 300 species of coral?", "a": "Build an automated smart trash collector submarine that follows the diver and collects trash on contact."}, "id": {"q": "Bagaimana pembersihan laut manual di Bunaken bisa ditingkatkan untuk melindungi lebih dari 300 jenis karang?", "a": "Membuat kapal selam pengumpul sampah pintar otomatis yang mengikuti penyelam dan mengumpulkan sampah saat bersentuhan."}},
+{"en": {"q": "How do you let players control an underwater submarine sprite without a keyboard or mouse?", "a": "Use the Face Sensing extension in Scratch Lab to track the player's face through live video."}, "id": {"q": "Bagaimana cara membiarkan pemain mengendalikan sprite kapal selam tanpa keyboard atau mouse?", "a": "Pakai ekstensi Face Sensing di Scratch Lab untuk melacak wajah pemain lewat video langsung."}},
+{"en": {"q": "In Scratch Lab Face Sensing, which parameters track horizontal and vertical movement?", "a": "Horizontal: 'Nose Position (x)'. Vertical: 'Nose Position (y)'."}, "id": {"q": "Pada Face Sensing di Scratch Lab, parameter apa yang melacak gerakan horizontal dan vertikal?", "a": "Horizontal: 'Nose Position (x)'. Vertikal: 'Nose Position (y)'."}},
+{"en": {"q": "How do you make the Submarine sprite keep following the player's nose during gameplay?", "a": "Put a motion block inside a 'forever' loop that updates the sprite's x and y to the Nose Position values."}, "id": {"q": "Bagaimana membuat sprite Kapal Selam terus mengikuti hidung pemain selama permainan?", "a": "Letakkan blok gerak di dalam loop 'forever' yang memperbarui x dan y sprite sesuai nilai Nose Position."}},
+{"en": {"q": "How do you spawn continuous falling trash without creating dozens of separate static sprites?", "a": "Use sprite cloning ('create clone of [Trash]') from a master Trash sprite, driven by a timer or loop."}, "id": {"q": "Bagaimana memunculkan sampah yang jatuh terus-menerus tanpa membuat puluhan sprite statis?", "a": "Pakai kloning sprite ('create clone of [Trash]') dari sprite Trash induk, dengan timer atau loop."}},
+{"en": {"q": "How do you make trash clones drop from random horizontal spots at the top of the ocean?", "a": "Under 'when I start as a clone', set y to the top boundary and x to a random number between the screen edges."}, "id": {"q": "Bagaimana membuat klon sampah jatuh dari titik horizontal acak di bagian atas laut?", "a": "Di bawah 'when I start as a clone', atur y ke batas atas dan x ke angka acak di antara tepi layar."}},
+{"en": {"q": "How do you make plastic trash fall downward in Scratch?", "a": "In a repeat or forever loop under 'when I start as a clone', use 'change y by' with a negative value."}, "id": {"q": "Bagaimana membuat sampah plastik jatuh ke bawah di Scratch?", "a": "Dalam loop repeat atau forever di bawah 'when I start as a clone', pakai 'change y by' dengan nilai negatif."}},
+{"en": {"q": "How does the game detect when the submarine touches a falling trash clone?", "a": "Put an 'if <touching [Submarine]?> then' block inside the clone's movement loop."}, "id": {"q": "Bagaimana permainan mendeteksi saat kapal selam menyentuh klon sampah yang jatuh?", "a": "Letakkan blok 'if <touching [Submarine]?> then' di dalam loop gerak klon."}},
+{"en": {"q": "What must happen right away when the submarine collects a trash clone?", "a": "Increase the score variable by 1 and run 'delete this clone' to clear the item from the stage."}, "id": {"q": "Apa yang harus langsung terjadi saat kapal selam mengumpulkan klon sampah?", "a": "Tambah variabel score sebanyak 1 dan jalankan 'delete this clone' untuk menghapus benda itu dari panggung."}},
+{"en": {"q": "Why is it important to delete a trash clone after it is collected or reaches the seabed?", "a": "To avoid clutter, free up stage space, and stay under Scratch's maximum clone limit."}, "id": {"q": "Mengapa penting menghapus klon sampah setelah terkumpul atau mencapai dasar laut?", "a": "Agar panggung tidak berantakan, ruang tersedia, dan tidak melewati batas maksimum klon di Scratch."}},
+{"en": {"q": "How do you detect a trash clone that slips past the submarine and reaches the seabed?", "a": "Use an if-then that checks whether the clone's y-position is below the bottom threshold (for example, y < -170)."}, "id": {"q": "Bagaimana mendeteksi klon sampah yang lolos dari kapal selam dan mencapai dasar laut?", "a": "Pakai if-then yang memeriksa apakah posisi y klon di bawah batas bawah (misalnya y < -170)."}},
+{"en": {"q": "How do you create an endless stream of trash items while the game runs?", "a": "Put 'create clone of [myself]' inside a 'forever' loop together with a 'wait [1] seconds' block."}, "id": {"q": "Bagaimana membuat aliran sampah tanpa henti selama permainan berjalan?", "a": "Letakkan 'create clone of [myself]' di dalam loop 'forever' bersama blok 'wait [1] seconds'."}},
+{"en": {"q": "How do you change the difficulty of the Catch the Trash game?", "a": "Change the falling speed of the trash clones: the faster they fall, the less reaction time and the harder the game."}, "id": {"q": "Bagaimana mengubah tingkat kesulitan permainan Catch the Trash?", "a": "Ubah kecepatan jatuh klon sampah: makin cepat jatuh, makin singkat waktu bereaksi dan makin sulit permainannya."}},
+{"en": {"q": "What is the 5-step framework for presenting a finished Scratch project?", "a": "1. Overview\n2. Movement mechanism\n3. Conditional logic\n4. Challenge tuning\n5. Key feature pride"}, "id": {"q": "Apa kerangka 5 langkah untuk mempresentasikan proyek Scratch yang sudah selesai?", "a": "1. Gambaran umum\n2. Cara bergerak\n3. Logika bersyarat\n4. Pengaturan tantangan\n5. Bagian yang paling dibanggakan"}},
+{"en": {"q": "In the Ocean Guardian story, who are Kak Pingkan and Nova?", "a": "Kak Pingkan is the marine protector who guards the Bunaken reef every day. Nova is the young innovator who builds the Scratch game to help clean it."}, "id": {"q": "Dalam cerita Ocean Guardian, siapa Kak Pingkan dan Nova?", "a": "Kak Pingkan adalah pelindung laut yang menjaga terumbu Bunaken setiap hari. Nova adalah inovator muda yang membuat game Scratch untuk membantu membersihkannya."}}
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("plego-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

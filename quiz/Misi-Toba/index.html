@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tantangan Penemu Sumatra · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p + p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Sumatra Inventor's Challenge",sub:"Toba Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Tantangan Penemu Sumatra",sub:"Misi Toba · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",c:"Benar",w:"Salah",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+var Q=[
+{"t":"s","ans":[0],
+ "id":{"q":"Dalam sistem prototipe elektronik seperti PLEGO, modul perangkat keras dikategorikan menjadi input dan output. Manakah komponen berikut yang berfungsi khusus sebagai modul input dengan mendeteksi interaksi fisik?","o":["Sensor sentuh (Touch sensor)","Splitter","Buzzer","Motor vibrator"],"x":"Modul input menangkap tindakan pengguna atau interaksi fisik dari lingkungan, yang merupakan fungsi langsung sensor sentuh."},
+ "en":{"q":"In an electronic prototyping system like PLEGO, hardware modules are categorized into inputs and outputs. Which of the following components functions specifically as an input module by detecting physical interaction?","o":["Touch sensor","Splitter","Buzzer","Motor vibrator"],"x":"Input modules capture user actions or physical interaction from the environment, which is the direct function of a touch sensor."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Saat merancang penemuan yang berfungsi untuk menyelesaikan tantangan di masyarakat, apa peran utama modul output seperti motor atau buzzer?","o":["Membagi daya secara merata ke beberapa mikrokontroler.","Merespons sinyal dengan menghasilkan gerakan fisik atau suara.","Menyimpan kode pengguna untuk menghitung berapa kali masalah terselesaikan.","Mengumpulkan data cahaya atau sentuhan dari lingkungan sekitar."],"x":"Modul output menjalankan aksi seperti mengeluarkan bunyi atau menggerakkan bagian tertentu sebagai respons terhadap pemicu dari komponen input."},
+ "en":{"q":"When designing a functional invention to solve a community challenge, what primary role does an output module like a motor or buzzer play?","o":["It splits power evenly across multiple microcontrollers.","It responds to a signal by producing a physical movement or sound.","It stores user code to count how many times a problem is solved.","It gathers light or contact data from the surrounding environment."],"x":"Output modules execute actions such as making noise or moving parts in response to triggers from input components."}},
+{"t":"m","ans":[0,1,2],
+ "id":{"q":"Pada fase detektif awal dalam Inventor's Challenge, pertanyaan mana saja yang memandu siswa memahami masalah sebelum membuat prototipe?","o":["Siapa yang seharusnya merasakan masalah dan siapa yang seharusnya bertindak?","Apa masalah spesifiknya?","Hari siapa yang perlu diselamatkan?","Halaman berapa pada buku panduan langkah demi langkah yang memuat jawabannya?"],"x":"Fase detektif memandu siswa mengidentifikasi masalah spesifik, siapa yang mengalaminya dan hari siapa yang perlu diselamatkan, serta siapa yang seharusnya bertindak—bukan mencari jawaban di buku panduan langkah demi langkah."},
+ "en":{"q":"During the initial detective phase of the Inventor's Challenge, which questions guide students to understand the problem before building a prototype?","o":["Who should feel the problem and who should act on it?","What is the specific problem?","Whose day needs saving?","Which page of the step-by-step instruction manual contains the answer?"],"x":"The detective phase guides students to identify the specific problem, who experiences it and whose day needs saving, and who should act on it—rather than looking up a step-by-step instruction manual."}},
+{"t":"s","ans":[0],
+ "id":{"q":"Perhatikan komponen perangkat keras berikut. Modul berlabel mana yang berfungsi sebagai perangkat input untuk memicu sebuah rangkaian?","o":["i5 TOUCH","BUZZER","O4 MOTOR VIBRATOR","C SPLITTER"],"x":"Modul sensor sentuh mendeteksi tekanan fisik atau sentuhan jari untuk mengirim sinyal input ke rangkaian."},
+ "en":{"q":"Look at the hardware components listed below. Which labeled module works as an input device to trigger a circuit?","o":["i5 TOUCH","BUZZER","O4 MOTOR VIBRATOR","C SPLITTER"],"x":"The touch sensor module detects physical pressure or finger contact to send an input signal to the circuit."}},
+{"t":"o",
+ "id":{"q":"Mengapa penting bagi para penemu untuk menguji dan menukar berbagai pasangan modul input dan output sebelum membangun wadah fisik penemuannya?","m":"Karena menguji dan menukar berbagai kombinasi input dan output memungkinkan penemu melihat bagaimana komponen saling berinteraksi, menemukan pasangan paling efektif untuk masalahnya, dan memastikan rangkaian berfungsi dengan baik sebelum membangun wadah fisik.","x":"Menguji dan menukar pasangan modul membantu penemu memahami interaksi antar-komponen dan memilih solusi terbaik sebelum membangun wadah fisik."},
+ "en":{"q":"Why is it important for inventors to test and swap different pairs of input and output modules before building the physical housing for their invention?","m":"Because testing and swapping different input and output combinations lets inventors see how components interact, find the most effective pairing for the problem, and verify that the circuit works properly before committing to building the physical housing.","x":"Testing and swapping module pairs helps inventors understand component interactions and choose the best solution before constructing the physical housing."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Apa tujuan utama menghubungkan modul splitter di antara komponen rangkaian dalam sebuah penemuan?","o":["Mengatur tegangan agar motor tidak bergetar.","Memungkinkan satu sinyal input memicu beberapa modul output sekaligus.","Mendeteksi perubahan tingkat cahaya sekitar.","Menampilkan angka digital pada matriks LED."],"x":"Splitter membagi jalur sambungan sehingga satu pemicu input dapat mengaktifkan lebih dari satu komponen output secara bersamaan."},
+ "en":{"q":"What is the key purpose of connecting a splitter module between circuit components in an invention?","o":["It regulates the voltage to prevent motors from vibrating.","It allows a single input signal to trigger multiple output modules at the same time.","It senses changes in ambient light levels.","It displays digital numbers on an LED matrix."],"x":"A splitter divides connection paths so one input trigger can activate more than one output component simultaneously."}},
+{"t":"m","ans":[2,3],
+ "id":{"q":"Menurut alur tahapan Inventor's Challenge, dengan cara apa siswa dapat 'naik level' pada prototipe awal mereka?","o":["Dengan menghapus semua modul output agar sistem bekerja senyap tanpa bergerak.","Dengan hanya mengandalkan panduan langkah demi langkah yang sudah jadi, bukan membangun sendiri.","Dengan menambahkan satu modul input lagi agar penemuan dapat mendeteksi kondisi lain.","Dengan memprogram micro:bit untuk menghitung setiap kali penemuan bekerja dan menampilkan totalnya di layarnya."],"x":"Siswa dapat menaikkan level prototipe dengan menambahkan modul input ekstra untuk mendeteksi kondisi lain dan memprogram micro:bit untuk menghitung pengoperasian serta menampilkan totalnya di layar."},
+ "en":{"q":"According to the Inventor's Challenge progression, in what ways can students 'level up' their initial prototype?","o":["By removing all output modules so the system operates silently without moving.","By relying solely on pre-made step-by-step guides instead of custom building.","By adding an additional input module so the invention can sense another condition.","By programming a micro:bit to count every time the invention operates and displaying the total on its screen."],"x":"Students can level up their prototype by adding an extra input module to sense another condition and by programming a micro:bit to count operations and display the total on its screen."}},
+{"t":"o",
+ "id":{"q":"Mengapa mendiskusikan di rumah alasan dipilihnya kombinasi alat input dan output tertentu bermanfaat bagi penemu muda?","m":"Hal ini membantu penemu muda berlatih berkomunikasi dan merefleksikan atau mengevaluasi pilihan desain mereka dengan menjelaskan mengapa modul input dan output tersebut dipilih dan bagaimana keduanya menyelesaikan masalah.","x":"Mendiskusikan pilihan di rumah memperkuat keterampilan komunikasi dan mendorong refleksi atas keputusan desain."},
+ "en":{"q":"Why is discussing at home why a specific combination of input and output tools was chosen beneficial for young inventors?","m":"It helps young inventors practice communication and reflect on or evaluate their design choices by explaining why those specific input and output modules were selected and how they solve the problem.","x":"Discussing choices at home reinforces communication skills and encourages reflection on design decisions."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Dalam Sumatra Inventor's Challenge, siswa diminta menyelesaikan masalah masyarakat tanpa diberi buku panduan perakitan langkah demi langkah. Tujuan pendidikan utama apa yang dilayani pendekatan ini?","o":["Menghilangkan keperluan menguji prototipe sebelum presentasi.","Menumbuhkan pemecahan masalah mandiri dan berpikir desain kreatif.","Mendorong hafalan ketat diagram rangkaian yang sudah digambar.","Memastikan setiap siswa membuat model yang persis sama."],"x":"Bekerja tanpa panduan langkah demi langkah menuntut pelajar menganalisis kebutuhan, bereksperimen dengan ide, dan membangun solusi orisinal secara mandiri."},
+ "en":{"q":"In the Sumatra Inventor's Challenge, students were asked to solve community problems without being provided step-by-step assembly manuals. What primary educational goal does this approach serve?","o":["Eliminating the need to test prototypes prior to presentation.","Fostering independent problem solving and creative design thinking.","Encouraging strict memorization of pre-drawn circuit diagrams.","Ensuring every student builds the exact same model."],"x":"Working without step-by-step guides requires learners to analyze requirements, experiment with ideas, and build original solutions independently."}},
+{"t":"s","ans":[3],
+ "id":{"q":"Pada tahap tantangan 'Innovator Master', tugas spesifik apa yang diberikan untuk meningkatkan perangkat menggunakan micro:bit?","o":["Menggunakan micro:bit sebagai balok bangunan fisik untuk memperkuat dasar prototipe.","Menghubungkan micro:bit langsung ke panel surya untuk menyalakan motor vibrator.","Mengganti sensor sentuh dengan speaker suara micro:bit.","Memprogram micro:bit untuk menghitung setiap kali penemuan menyelamatkan hari dan menampilkan angkanya di layar."],"x":"Level Master secara khusus menantang siswa menulis kode variabel penghitung pada micro:bit untuk menampilkan angka pelacakan digital pada matriks LED-nya."},
+ "en":{"q":"In the 'Innovator Master' challenge stage, what specific task is given to upgrade the device using a micro:bit?","o":["Use the micro:bit as a physical building block to reinforce the prototype's base.","Connect the micro:bit directly to solar panels to power the motor vibrator.","Replace the touch sensor with a micro:bit sound speaker.","Program the micro:bit to count each time the invention saves the day and show the number on screen."],"x":"The Master level explicitly challenges students to code a counter variable into the micro:bit to display digital tracking metrics on its LED matrix."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=L("title")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));if(d.x){fb.appendChild(h("p",null,L("why")+" "+d.x))}fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alarm Rumah Adat · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Traditional House Alarm",sub:"Wae Rebo · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Alarm Rumah Adat",sub:"Wae Rebo · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+  {
+    "en": {
+      "q": "What is a sequence in computer programming?",
+      "a": "A sequence is the specific order in which individual instructions or code blocks are executed step-by-step."
+    },
+    "id": {
+      "q": "Apa yang dimaksud dengan urutan (sequence) dalam pemrograman komputer?",
+      "a": "Urutan (sequence) adalah susunan langkah atau blok kode tertentu yang dijalankan satu per satu secara berurutan."
+    }
+  },
+  {
+    "en": {
+      "q": "What happens to the final result of a program if you change the execution order of steps in a sequence?",
+      "a": "Changing the order changes the result, which can cause the sprite to move off-path or produce an unintended outcome."
+    },
+    "id": {
+      "q": "Apa yang terjadi pada hasil akhir program jika kamu mengubah urutan langkah dalam sebuah sequence?",
+      "a": "Mengubah urutan akan mengubah hasil, misalnya membuat sprite keluar jalur atau menghasilkan perilaku yang tidak sesuai."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: Step 1: Walk straight → Step 2: Turn right → Step 3: Climb up",
+      "a": "Astra follows the correct trail order and successfully arrives at Wae Rebo."
+    },
+    "id": {
+      "q": "Urutan instruksi: Langkah 1: Jalan lurus -> Langkah 2: Belok kanan -> Langkah 3: Naik ke atas",
+      "a": "Astra mengikuti urutan jalur yang benar dan berhasil sampai di Wae Rebo."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: Step 2: Turn right → Step 1: Walk straight → Step 3: Climb up",
+      "a": "Astra turns too early, strays off the path, and gets lost in the forest."
+    },
+    "id": {
+      "q": "Urutan instruksi: Langkah 2: Belok kanan -> Langkah 1: Jalan lurus -> Langkah 3: Naik ke atas",
+      "a": "Astra berbelok terlalu awal, keluar dari jalur, dan tersesat di hutan."
+    }
+  },
+  {
+    "en": {
+      "q": "How does path outcome differ between a correct sequence and an incorrect sequence when navigating a trail fork? Diagram showing a hiker at a fork in the trail choosing between Wae Rebo with a checkmark and a cliff forest with a red cross",
+      "a": "Executing steps in the correct order leads directly to Wae Rebo, whereas reversing or altering the order causes the hiker to take a wrong turn into the forest."
+    },
+    "id": {
+      "q": "Bagaimana perbedaan hasil jalur antara urutan yang benar dan urutan yang salah saat melewati percabangan jalur? (Diagram pendaki di persimpangan menuju Wae Rebo dengan centang dan hutan tebing dengan tanda silang)",
+      "a": "Menjalankan langkah dengan urutan yang benar mengarah langsung ke Wae Rebo, sedangkan membalik atau mengubah urutan membuat pendaki salah belok ke hutan."
+    }
+  },
+  {
+    "en": {
+      "q": "Where is the traditional village of Wae Rebo located?",
+      "a": "In the mountains of Flores, East Nusa Tenggara (NTT), Indonesia."
+    },
+    "id": {
+      "q": "Di mana letak desa adat Wae Rebo?",
+      "a": "Di pegunungan Flores, Nusa Tenggara Timur (NTT), Indonesia."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the only way for hikers to reach Wae Rebo?",
+      "a": "By walking along a foot trail through the mountain forest for approximately 3 hours."
+    },
+    "id": {
+      "q": "Apa satu-satunya cara pendaki untuk mencapai Wae Rebo?",
+      "a": "Dengan berjalan kaki melewati jalur setapak di hutan pegunungan selama sekitar 3 jam."
+    }
+  },
+  {
+    "en": {
+      "q": "What are the traditional cone-shaped houses of Wae Rebo called?",
+      "a": "Mbaru Niang (recognized globally by UNESCO)."
+    },
+    "id": {
+      "q": "Apa sebutan rumah adat berbentuk kerucut di Wae Rebo?",
+      "a": "Mbaru Niang (diakui secara global oleh UNESCO)."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is sequence accuracy especially vital when trekking to Wae Rebo?",
+      "a": "There are no motor roads, so taking a wrong turn at any trail fork leads hikers away from their destination."
+    },
+    "id": {
+      "q": "Mengapa ketepatan urutan sangat penting saat trekking menuju Wae Rebo?",
+      "a": "Karena tidak ada jalan bermotor, sehingga salah belok di percabangan jalur membuat pendaki menjauh dari tujuan."
+    }
+  },
+  {
+    "en": {
+      "q": "Who are the two main character sprites participating in the Flores mission?",
+      "a": "Nova and Astra."
+    },
+    "id": {
+      "q": "Siapa dua tokoh sprite utama yang mengikuti misi di Flores?",
+      "a": "Nova dan Astra."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the function of this setup block sequence at the start of a Scratch game? Scratch setup script showing when green flag clicked, go to x -175 y -129, and set rotation style left-right",
+      "a": "It places the character sprite at starting coordinates $x = -175, y = -129$ and sets rotation style to left-right so the sprite stays standing upright."
+    },
+    "id": {
+      "q": "Apa fungsi urutan blok pengaturan di awal permainan Scratch? (Skrip pengaturan saat bendera hijau diklik, pergi ke x -175 y -129, dan atur gaya rotasi kiri-kanan)",
+      "a": "Menempatkan sprite karakter di koordinat awal x = -175, y = -129 dan mengatur gaya rotasi kiri-kanan agar sprite tetap berdiri tegak."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction: `go to x: (-175) y: (-129)`",
+      "a": "Resets the sprite's position back to its designated starting location at coordinates $x = -175$ and $y = -129$."
+    },
+    "id": {
+      "q": "Instruksi: `go to x: (-175) y: (-129)`",
+      "a": "Mengembalikan posisi sprite ke titik awal yang ditentukan di koordinat x = -175 dan y = -129."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction: `set rotation style [left-right]`",
+      "a": "Prevents the sprite from turning upside down when changing direction, keeping Nova and Astra standing upright."
+    },
+    "id": {
+      "q": "Instruksi: `set rotation style [left-right]`",
+      "a": "Mencegah sprite terbalik ke atas-bawah saat berganti arah, sehingga Nova dan Astra tetap berdiri tegak."
+    }
+  },
+  {
+    "en": {
+      "q": "Why must setup blocks execute before any movement commands in a program sequence?",
+      "a": "To ensure the character begins from the correct starting position and orientation every time the game starts."
+    },
+    "id": {
+      "q": "Mengapa blok pengaturan harus dijalankan sebelum perintah gerak di dalam urutan program?",
+      "a": "Agar karakter selalu mulai dari posisi dan arah awal yang tepat setiap kali permainan dimulai."
+    }
+  },
+  {
+    "en": {
+      "q": "What block serves as the starting event trigger for game setup in Scratch?",
+      "a": "The `when green flag clicked` block."
+    },
+    "id": {
+      "q": "Blok apa yang menjadi pemicu awal pengaturan permainan di Scratch?",
+      "a": "Blok `when green flag clicked` (saat bendera hijau diklik)."
+    }
+  },
+  {
+    "en": {
+      "q": "What happens if a project lacks a `go to x: y:` setup block at the beginning?",
+      "a": "The character sprite will start from wherever it was left in the previous run instead of resetting to the trail entrance."
+    },
+    "id": {
+      "q": "Apa yang terjadi jika proyek tidak memiliki blok pengaturan `go to x: y:` di awal?",
+      "a": "Sprite karakter akan mulai dari posisi terakhir pada percobaan sebelumnya, bukan kembali ke awal jalur."
+    }
+  },
+  {
+    "en": {
+      "q": "What visual error occurs if `set rotation style [left-right]` is omitted when a sprite turns left?",
+      "a": "The sprite may flip upside down when rotating to face left."
+    },
+    "id": {
+      "q": "Kesalahan visual apa yang muncul jika `set rotation style [left-right]` terlewat saat sprite berbelok ke kiri?",
+      "a": "Sprite bisa terlihat terbalik ke atas-bawah saat menghadap ke kiri."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction: `move (50) steps`",
+      "a": "Advances the sprite forward by 50 units in the direction it is currently facing."
+    },
+    "id": {
+      "q": "Instruksi: `move (50) steps`",
+      "a": "Menggerakkan sprite maju sejauh 50 langkah sesuai arah yang sedang dihadapi."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction: `turn right (90) degrees`",
+      "a": "Rotates the sprite clockwise by $90^\\circ$ relative to its current facing direction."
+    },
+    "id": {
+      "q": "Instruksi: `turn right (90) degrees`",
+      "a": "Memutar sprite searah jarum jam sebesar 90 derajat dari arah hadapnya saat ini."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction: `point in direction (90)`",
+      "a": "Sets the sprite's orientation directly to face right ($90^\\circ$ absolute heading)."
+    },
+    "id": {
+      "q": "Instruksi: `point in direction (90)`",
+      "a": "Mengatur orientasi sprite langsung menghadap ke kanan (arah absolut 90 derajat)."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the movement execution order in this Scratch block sequence? Scratch block script with move 50 steps, turn right 90 degrees, and move 30 steps",
+      "a": "First, Astra moves forward 50 steps; second, turns right by $90^\\circ$; third, moves forward 30 steps along the new direction."
+    },
+    "id": {
+      "q": "Bagaimana urutan eksekusi gerak pada skrip blok Scratch ini? (Blok gerak 50 langkah, belok kanan 90 derajat, lalu gerak 30 langkah)",
+      "a": "Pertama, Astra maju 50 langkah; kedua, berbelok kanan 90 derajat; ketiga, maju 30 langkah ke arah baru."
+    }
+  },
+  {
+    "en": {
+      "q": "How does `point in direction (90)` differ from `turn right (90) degrees`?",
+      "a": "`point in direction (90)` sets an absolute direction (facing right), whereas `turn right (90) degrees` rotates the sprite relative to its existing heading."
+    },
+    "id": {
+      "q": "Apa perbedaan `point in direction (90)` dengan `turn right (90) degrees`?",
+      "a": "`point in direction (90)` mengatur arah absolut (menghadap kanan), sedangkan `turn right (90) degrees` memutar sprite relatif terhadap arah yang sedang dihadapi."
+    }
+  },
+  {
+    "en": {
+      "q": "If Astra faces right ($90^\\circ$) and executes `turn right (90) degrees`, which direction will Astra face?",
+      "a": "Downward ($180^\\circ$)."
+    },
+    "id": {
+      "q": "Jika Astra menghadap ke kanan (90 derajat) lalu menjalankan `turn right (90) degrees`, ke arah mana Astra menghadap?",
+      "a": "Ke bawah (180 derajat)."
+    }
+  },
+  {
+    "en": {
+      "q": "If Astra faces right ($90^\\circ$) and executes `turn left (90) degrees`, which direction will Astra face?",
+      "a": "Upward ($0^\\circ$)."
+    },
+    "id": {
+      "q": "Jika Astra menghadap ke kanan (90 derajat) lalu menjalankan `turn left (90) degrees`, ke arah mana Astra menghadap?",
+      "a": "Ke atas (0 derajat)."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: `turn right (90) degrees` → `move (50) steps` → `move (30) steps`",
+      "a": "Astra turns $90^\\circ$ before moving straight, causing Astra to walk off the path into the wrong part of the forest."
+    },
+    "id": {
+      "q": "Urutan instruksi: `turn right (90) degrees` -> `move (50) steps` -> `move (30) steps`",
+      "a": "Astra berbelok 90 derajat sebelum berjalan lurus, sehingga berjalan keluar jalur ke bagian hutan yang salah."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: `move (50) steps` → `move (30) steps` → `turn right (90) degrees`",
+      "a": "Astra walks 80 steps straight ahead past the turning point before making the turn, overshooting the trail corner."
+    },
+    "id": {
+      "q": "Urutan instruksi: `move (50) steps` -> `move (30) steps` -> `turn right (90) degrees`",
+      "a": "Astra berjalan lurus 80 langkah melewati titik belok sebelum berbelok, sehingga kelewatan sudut jalur."
+    }
+  },
+  {
+    "en": {
+      "q": "Why must a turn block be placed between two move blocks when navigating a curved path?",
+      "a": "Because the first move block brings the sprite to the corner, the turn block reorients it, and the second move block carries it along the new segment."
+    },
+    "id": {
+      "q": "Mengapa blok belok ditempatkan di antara dua blok gerak saat melewati jalur berbelok?",
+      "a": "Karena blok gerak pertama membawa sprite ke tikungan, blok belok mengubah arahnya, dan blok gerak kedua membawanya ke segmen jalur berikutnya."
+    }
+  },
+  {
+    "en": {
+      "q": "What happens if you swap any two blocks in Astra's trail navigation script?",
+      "a": "Astra goes off-path and misses the intended checkpoint."
+    },
+    "id": {
+      "q": "Apa yang terjadi jika kamu menukar posisi dua blok pada skrip navigasi jalur Astra?",
+      "a": "Astra akan keluar jalur dan melewatkan pos pemeriksaan (checkpoint) yang dituju."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: `point in direction (90)` → `move (100) steps`",
+      "a": "Astra faces directly right and then moves 100 steps straight along the horizontal path."
+    },
+    "id": {
+      "q": "Urutan instruksi: `point in direction (90)` -> `move (100) steps`",
+      "a": "Astra menghadap tepat ke kanan lalu bergerak lurus 100 langkah di jalur mendatar."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: `move (100) steps` → `point in direction (90)`",
+      "a": "Astra moves 100 steps in whatever direction it was facing initially, and only faces right after completing the movement."
+    },
+    "id": {
+      "q": "Urutan instruksi: `move (100) steps` -> `point in direction (90)`",
+      "a": "Astra bergerak 100 langkah sesuai arah awalnya terlebih dahulu, lalu baru menghadap ke kanan setelah gerakannya selesai."
+    }
+  },
+  {
+    "en": {
+      "q": "In what order are actions performed when the right arrow key is pressed in this sequence? Scratch script showing if key right arrow pressed then point in direction 90, switch costume to hadapkanan, move",
+      "a": "First, Astra points in direction $90^\\circ$ (right); second, switches costume to 'hadapkanan'; third, moves forward."
+    },
+    "id": {
+      "q": "Dalam urutan aksi apa perintah dijalankan saat tombol panah kanan ditekan pada skrip ini? (Jika tombol panah kanan ditekan maka arahkan ke 90, ganti kostum ke hadapkanan, bergerak)",
+      "a": "Pertama, Astra menghadap ke 90 derajat (kanan); kedua, mengganti kostum menjadi 'hadapkanan'; ketiga, bergerak maju."
+    }
+  },
+  {
+    "en": {
+      "q": "In a right-arrow movement sequence, why is `point in direction (90)` placed before `move () steps`?",
+      "a": "To guarantee that Astra faces right before stepping forward, ensuring movement occurs in the intended direction."
+    },
+    "id": {
+      "q": "Dalam urutan gerak panah kanan, mengapa `point in direction (90)` diletakkan sebelum `move () steps`?",
+      "a": "Untuk memastikan Astra sudah menghadap ke kanan sebelum melangkah maju, sehingga gerakannya sesuai arah yang diinginkan."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the purpose of `switch costume to [hadapkanan]` in Astra's movement sequence?",
+      "a": "It updates Astra's visual costume so the character appears facing right while moving."
+    },
+    "id": {
+      "q": "Apa tujuan `switch costume to [hadapkanan]` pada urutan gerak Astra?",
+      "a": "Memperbarui kostum visual Astra agar karakter terlihat menghadap ke kanan saat bergerak."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence: `move () steps` → `switch costume to [hadapkanan]` → `point in direction (90)`",
+      "a": "Astra moves forward using its previous orientation first, then changes costume and turns right afterward, causing awkward visual motion."
+    },
+    "id": {
+      "q": "Urutan instruksi: `move () steps` -> `switch costume to [hadapkanan]` -> `point in direction (90)`",
+      "a": "Astra bergerak maju dengan arah lama terlebih dahulu, lalu mengganti kostum dan berbelok kanan setelahnya sehingga gerakannya kurang pas."
+    }
+  },
+  {
+    "en": {
+      "q": "What block condition wraps Astra's user-driven movement instructions?",
+      "a": "The `if <key [...] pressed?> then` C-block."
+    },
+    "id": {
+      "q": "Blok kondisi apa yang membungkus instruksi gerak Astra yang dikendalikan pengguna?",
+      "a": "Blok kondisi C `if <key [...] pressed?> then`."
+    }
+  },
+  {
+    "en": {
+      "q": "In the Trail Challenge activity, what is the role of the Guide?",
+      "a": "The Guide predicts where the sprite will end up before the program is executed."
+    },
+    "id": {
+      "q": "Dalam aktivitas Trail Challenge, apa peran Guide (Pemandu)?",
+      "a": "Guide memprediksi ke mana sprite akan berakhir sebelum program dijalankan."
+    }
+  },
+  {
+    "en": {
+      "q": "In the Trail Challenge activity, what is the role of the Sprite?",
+      "a": "The Sprite demonstrates what the program actually does by executing the block sequence step-by-step."
+    },
+    "id": {
+      "q": "Dalam aktivitas Trail Challenge, apa peran Sprite?",
+      "a": "Sprite menunjukkan apa yang sebenarnya dilakukan program dengan menjalankan urutan blok langkah demi langkah."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is predicting code execution (the Guide role) valuable in learning programming?",
+      "a": "It builds mental code tracing and debugging skills by comparing expected logic with actual computer execution."
+    },
+    "id": {
+      "q": "Mengapa memprediksi eksekusi kode (peran Guide) bermanfaat saat belajar pemrograman?",
+      "a": "Melatih penelusuran kode secara mental dan keterampilan debugging dengan membandingkan logika yang diharapkan dengan eksekusi komputer sebenarnya."
+    }
+  },
+  {
+    "en": {
+      "q": "What causes a disagreement between the Guide's prediction and the Sprite's actual movement?",
+      "a": "The Guide predicts human intent, while the Sprite strictly executes the literal block sequence, exposing logic or sequence bugs."
+    },
+    "id": {
+      "q": "Apa yang menyebabkan perbedaan antara prediksi Guide dan gerakan asli Sprite?",
+      "a": "Guide memprediksi maksud manusia, sedangkan Sprite menjalankan urutan blok secara harfiah sehingga bug logika atau urutan terlihat."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the primary objective of Mission 1 in the Wae Rebo Trekking project?",
+      "a": "To guide Astra along the forest path using a sequence of straight moves and one sharp turn to reach Checkpoint 1 (the trail fork)."
+    },
+    "id": {
+      "q": "Apa tujuan utama Misi 1 pada proyek Wae Rebo Trekking?",
+      "a": "Membimbing Astra menyusuri jalur hutan menggunakan urutan gerak lurus dan satu belokan tajam hingga mencapai Checkpoint 1 (percabangan jalur)."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence for Mission 1: Straight moves → One sharp turn",
+      "a": "Successfully moves Astra through the initial forest path and stops at Checkpoint 1."
+    },
+    "id": {
+      "q": "Urutan instruksi Misi 1: Gerak lurus -> Satu belokan tajam",
+      "a": "Berhasil menggerakkan Astra melewati jalur hutan awal dan berhenti di Checkpoint 1."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the primary objective of Mission 2 in the Wae Rebo Trekking project?",
+      "a": "To extend the sequence uphill from Checkpoint 1 to bring Astra to Wae Rebo's entrance gate with Mbaru Niang in view."
+    },
+    "id": {
+      "q": "Apa tujuan utama Misi 2 pada proyek Wae Rebo Trekking?",
+      "a": "Melanjutkan urutan menanjak dari Checkpoint 1 untuk membawa Astra ke gerbang masuk Wae Rebo dengan Mbaru Niang terlihat."
+    }
+  },
+  {
+    "en": {
+      "q": "Instruction sequence for Mission 2: Continue movement sequence uphill from Checkpoint 1",
+      "a": "Navigates the final steep stretch and arrives at Wae Rebo's entrance gate."
+    },
+    "id": {
+      "q": "Urutan instruksi Misi 2: Lanjutkan urutan gerak menanjak dari Checkpoint 1",
+      "a": "Menyusuri bagian tanjakan terakhir dan tiba di gerbang masuk Wae Rebo."
+    }
+  },
+  {
+    "en": {
+      "q": "In the TIPP exploration strategy, what does 'T' stand for?",
+      "a": "**Title** — Asking 'What does the title tell you?' to understand project context."
+    },
+    "id": {
+      "q": "Dalam strategi eksplorasi TIPP, apa kepanjangan huruf 'T'?",
+      "a": "**Title** (Judul) — Menanyakan 'Apa informasi yang diberikan judul?' untuk memahami konteks proyek."
+    }
+  },
+  {
+    "en": {
+      "q": "In the TIPP exploration strategy, what does 'I' stand for?",
+      "a": "**Intent** — Asking 'What is this project supposed to do?'"
+    },
+    "id": {
+      "q": "Dalam strategi eksplorasi TIPP, apa kepanjangan huruf 'I'?",
+      "a": "**Intent** (Tujuan) — Menanyakan 'Proyek ini dirancang untuk melakukan apa?'"
+    }
+  },
+  {
+    "en": {
+      "q": "In the TIPP framework, what do the two 'P's stand for?",
+      "a": "**Predict** (predicting motion blocks) and **Run/Pass** (running the code to observe what happens)."
+    },
+    "id": {
+      "q": "Dalam kerangka TIPP, apa kepanjangan dua huruf 'P'?",
+      "a": "**Predict** (memprediksi blok gerak) dan **Run/Pass** (menjalankan kode untuk mengamati hasilnya)."
+    }
+  },
+  {
+    "en": {
+      "q": "In the SEE code inspection strategy, what does 'S' stand for?",
+      "a": "**Sprite** — Select and click on Astra's sprite."
+    },
+    "id": {
+      "q": "Dalam strategi pemeriksaan kode SEE, apa kepanjangan huruf 'S'?",
+      "a": "**Sprite** — Memilih dan mengklik sprite Astra."
+    }
+  },
+  {
+    "en": {
+      "q": "In the SEE code inspection strategy, what does the first 'E' stand for?",
+      "a": "**Examine** — Find and inspect the motion blocks attached to the sprite."
+    },
+    "id": {
+      "q": "Dalam strategi pemeriksaan kode SEE, apa kepanjangan huruf 'E' yang pertama?",
+      "a": "**Examine** — Mencari dan memeriksa blok gerak yang terpasang pada sprite."
+    }
+  },
+  {
+    "en": {
+      "q": "In the SEE code inspection strategy, what does the second 'E' stand for?",
+      "a": "**Execute** — Run the program and check whether Astra reaches the trail fork or gets lost."
+    },
+    "id": {
+      "q": "Dalam strategi pemeriksaan kode SEE, apa kepanjangan huruf 'E' yang kedua?",
+      "a": "**Execute** — Menjalankan program dan memeriksa apakah Astra sampai ke percabangan jalur atau tersesat."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is the TIPP & SEE method used before modifying Scratch code?",
+      "a": "It provides a systematic process to explore, read, and understand existing project code before editing it."
+    },
+    "id": {
+      "q": "Mengapa metode TIPP & SEE digunakan sebelum mengubah kode Scratch?",
+      "a": "Memberikan langkah sistematis untuk mengeksplorasi, membaca, dan memahami kode proyek yang ada sebelum mengeditnya."
+    }
+  },
+  {
+    "en": {
+      "q": "Storytelling Step 1: Sentence starter for describing project scope",
+      "a": "\"My project is about helping Astra reach Wae Rebo...\""
+    },
+    "id": {
+      "q": "Bercerita Langkah 1: Kalimat pembuka untuk menjelaskan cakupan proyek",
+      "a": "\"Proyek saya bercerita tentang membantu Astra sampai ke Wae Rebo...\""
+    }
+  },
+  {
+    "en": {
+      "q": "Storytelling Step 2: Sentence starter for explaining motion blocks used",
+      "a": "\"I used move, turn, and point in direction blocks to make Astra walk...\""
+    },
+    "id": {
+      "q": "Bercerita Langkah 2: Kalimat pembuka untuk menjelaskan blok gerak yang dipakai",
+      "a": "\"Saya memakai blok move, turn, dan point in direction agar Astra bisa berjalan...\""
+    }
+  },
+  {
+    "en": {
+      "q": "Storytelling Step 3: Sentence starter for explaining the instruction sequence",
+      "a": "\"First..., then..., next..., and finally...\""
+    },
+    "id": {
+      "q": "Bercerita Langkah 3: Kalimat pembuka untuk menjelaskan urutan instruksi",
+      "a": "\"Pertama..., lalu..., berikutnya..., dan akhirnya...\""
+    }
+  },
+  {
+    "en": {
+      "q": "Storytelling Step 4: Sentence starter for describing sequence challenges",
+      "a": "\"When I changed the order of two blocks, Astra...\""
+    },
+    "id": {
+      "q": "Bercerita Langkah 4: Kalimat pembuka untuk menjelaskan tantangan urutan",
+      "a": "\"Saat saya mengubah urutan dua blok, Astra...\""
+    }
+  },
+  {
+    "en": {
+      "q": "Storytelling Step 5: Sentence starter for project reflection",
+      "a": "\"The part I'm most proud of is...\""
+    },
+    "id": {
+      "q": "Bercerita Langkah 5: Kalimat pembuka untuk refleksi proyek",
+      "a": "\"Bagian yang paling saya banggakan adalah...\""
+    }
+  }
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("plego-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
