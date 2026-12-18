@@ -25,11 +25,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
 .page{display:flex;flex-direction:column;min-height:100vh}
 .bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
-.top-nav{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 24px 0}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--btn-line);background:var(--surface);color:var(--ink)}
-.nav-btn:hover{border-color:var(--ink)}
-.nav-btn.gold{border-color:var(--gold);background:var(--gold);color:#18223F}
-main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:16px 20px 44px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 20px 44px}
 .head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
 h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
@@ -99,16 +95,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
 .logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
 @media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
-@media (max-width:560px){.top-nav{padding:12px 16px 0}.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="bar-top"><i></i><i></i></div>
-  <div class="top-nav">
-    <a class="nav-btn" href="./" data-i="back"></a>
-    <button class="nav-btn gold" id="copy-link" type="button" data-i="copy"></button>
-  </div>
   <main>
     <div class="head">
       <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
@@ -134,16 +126,14 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 
 <script>
 var UI={
- en:{title:"Comparative Earthquake Alarm",sub:"Palu Mission · Choose your answers, then check them",
-  back:"← Mission list",copy:"Copy link",copied:"Copied!",qlabel:"Question",question:"Question",
+ en:{title:"Comparative Earthquake Alarm",sub:"Palu Mission · Choose your answers, then check them",qlabel:"Question",question:"Question",
   one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
   check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
   right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",saved:"Answer saved",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
   yours:"Your answer",none:"(no answer)",c:"Correct",w:"Wrong",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
   result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",
   m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
- id:{title:"Alarm Gempa Bandingan",sub:"Misi Palu · Pilih jawabanmu, lalu periksa",
-  back:"← Daftar misi",copy:"Salin link",copied:"Tersalin!",qlabel:"Soal",question:"Soal",
+ id:{title:"Alarm Gempa Bandingan",sub:"Misi Palu · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
   one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
   check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
   right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",saved:"Jawaban tersimpan",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
@@ -325,12 +315,6 @@ function renderResult(body,acts){
 function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
 $("l-id").addEventListener("click",function(){setLang("id")});
 $("l-en").addEventListener("click",function(){setLang("en")});
-$("copy-link").addEventListener("click",function(){
-  var btn=$("copy-link"),url=location.href;
-  var doneCopy=function(){btn.textContent=L("copied");setTimeout(function(){btn.textContent=L("copy")},1500)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(doneCopy).catch(function(){doneCopy()})}
-  else{doneCopy()}
-});
 
 reset();render();
 </script>
