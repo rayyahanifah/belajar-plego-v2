@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Crane · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6; --surface:#FFFFFF; --ink:#18223F; --muted:#4A5163; --soft:#6B7280;
+  --line:#E3E6EE; --chip:#EEF1F7; --track:#E3E6EE; --btn-line:#C3C8D4;
+  --gold:#E8B730; --gold-ink:#8A6A0F; --navy:#18223F; --on-navy:#FFFFFF; --navy-soft:#C9CFDF;
+  --shadow:0 14px 34px rgba(24,34,63,.10); --shadow-back:0 14px 34px rgba(24,34,63,.25); --back-line:transparent;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+    --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+    --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --surface:#1A2748; --ink:#F4F5F9; --muted:#B4BCD0; --soft:#9AA4BD;
+  --line:#2C3A60; --chip:#26345A; --track:#2C3A60; --btn-line:#3E4E7A;
+  --gold-ink:#E8B730; --navy:#0A1124; --shadow:0 14px 34px rgba(0,0,0,.35); --shadow-back:0 14px 34px rgba(0,0,0,.5); --back-line:#3E4E7A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}
+.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}
+.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.meta .lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.meta .cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.stage{perspective:1400px}
+.flipcard{display:block;position:relative;width:100%;height:400px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:28px}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:32px 36px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--navy);color:var(--on-navy);border:1px solid var(--back-line);box-shadow:var(--shadow-back);transform:rotateY(180deg)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.back .tag{color:var(--gold)}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chip)}
+.text{white-space:pre-line;font-size:clamp(20px,4.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.back .text{font-weight:600;color:#fff}
+.hint{font-size:16px;font-weight:600;color:var(--soft)}
+.back .hint{color:var(--navy-soft)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:140px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-flip{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.small{height:46px;padding:0 22px;border:1px solid var(--btn-line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.inner,.track i,.btn{transition:none}}
+@media (max-width:560px){
+  .flipcard{height:380px}.face{padding:24px 22px}
+  .big{min-width:0;flex:1 1 30%;padding:0 12px;font-size:16px}
+  footer{padding:18px 20px}
+}
+.pic{flex:1 1 0;min-height:110px}.pic[hidden]{display:none}.pic svg{display:block;width:100%;height:100%}
+.has-pic .text{font-size:clamp(17px,3.4vw,22px)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · FLASHCARDS</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+
+    <div class="wrap">
+      <div class="meta"><div class="lbl" data-i="card"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="wrap stage">
+      <button class="flipcard" id="card">
+        <div class="inner">
+          <div class="face front">
+            <div class="row">
+              <div class="tag"><span data-i="question"></span> <span id="num"></span></div>
+              <div class="ico"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#18223F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="7" width="7" height="20" rx="2" fill="#E8B730" stroke="none"/><rect x="6" y="5" width="17" height="22" rx="3" fill="#FFFFFF"/><path d="M10.5 12h8M10.5 17h5"/></svg></div>
+            </div>
+            <div class="pic" id="pq" role="img" hidden></div>
+            <div class="text" id="q"></div>
+            <div class="hint" data-i="tapFlip"></div>
+          </div>
+          <div class="face back">
+            <div class="tag" data-i="answer"></div>
+            <div class="pic" id="pa" role="img" hidden></div>
+            <div class="text" id="a"></div>
+            <div class="hint" data-i="tapBack"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="wrap actions">
+      <button class="btn big b-prev" id="prev" data-i="prev"></button>
+      <button class="btn big b-flip" id="flip" data-i="flip"></button>
+      <button class="btn big b-next" id="next" data-i="next"></button>
+    </div>
+    <div class="actions">
+      <button class="btn small" id="shuffle" data-i="shuffle"></button>
+      <button class="btn small" id="restart" data-i="restart"></button>
+    </div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+  en:{title:"Mini Crane",sub:"Bitung · Tap the card to see the answer",card:"Card",question:"Question",answer:"Answer",
+      tapFlip:"Tap to flip →",tapBack:"← Tap to flip back",prev:"← Previous",flip:"Flip",next:"Next →",shuffle:"Shuffle cards",restart:"Restart",aria:"Flip card"},
+  id:{title:"Mini Crane",sub:"Bitung · Ketuk kartu untuk melihat jawaban",card:"Kartu",question:"Pertanyaan",answer:"Jawaban",
+      tapFlip:"Ketuk untuk membalik →",tapBack:"← Ketuk untuk kembali",prev:"← Sebelumnya",flip:"Balik",next:"Berikutnya →",shuffle:"Acak kartu",restart:"Mulai ulang",aria:"Balik kartu"}
+};
+var DECK=[
+  {
+    "en": {
+      "q": "What real-world problem at Bitung Harbor prompted the Mini Crane project?",
+      "a": "Fishermen struggle to manually lift heavy fish baskets from boats to high docks, exposing fish to heat and causing them to lose freshness."
+    },
+    "id": {
+      "q": "Masalah dunia nyata apa di Pelabuhan Bitung yang melatarbelakangi proyek Mini Crane?",
+      "a": "Nelayan kesulitan mengangkat keranjang ikan yang berat secara manual dari perahu ke dermaga yang tinggi, sehingga ikan terpapar panas dan kehilangan kesegarannya."
+    }
+  },
+  {
+    "en": {
+      "q": "Where is Bitung Harbor located?",
+      "a": "North Sulawesi, Indonesia"
+    },
+    "id": {
+      "q": "Di mana lokasi Pelabuhan Bitung?",
+      "a": "Sulawesi Utara, Indonesia"
+    }
+  },
+  {
+    "en": {
+      "q": "Why is rapid unloading critical for fish brought to the dock by boat?",
+      "a": "Prolonged heat exposure on uncooled boats degrades fish quality and causes them to lose freshness."
+    },
+    "id": {
+      "q": "Mengapa pembongkaran muatan yang cepat sangat penting bagi ikan yang dibawa perahu ke dermaga?",
+      "a": "Paparan panas yang lama di perahu tanpa pendingin menurunkan kualitas ikan dan membuatnya kehilangan kesegaran."
+    }
+  },
+  {
+    "en": {
+      "q": "What motorized device was designed to assist fishermen at Bitung Harbor?",
+      "a": "A Mini Crane"
+    },
+    "id": {
+      "q": "Perangkat bermotor apa yang dirancang untuk membantu nelayan di Pelabuhan Bitung?",
+      "a": "Mini Crane"
+    }
+  },
+  {
+    "en": {
+      "q": "What are the two primary requirements for transferring fish baskets using the Mini Crane?",
+      "a": "Moving the baskets quickly and safely."
+    },
+    "id": {
+      "q": "Apa dua syarat utama untuk memindahkan keranjang ikan menggunakan Mini Crane?",
+      "a": "Memindahkan keranjang dengan cepat dan aman."
+    }
+  },
+  {
+    "en": {
+      "q": "Which electrical component serves as the input device for controlling the Mini Crane?",
+      "a": "Push Button switch"
+    },
+    "id": {
+      "q": "Komponen listrik mana yang berfungsi sebagai perangkat input untuk mengendalikan Mini Crane?",
+      "a": "Sakelar Push Button"
+    }
+  },
+  {
+    "en": {
+      "q": "Which component acts as the actuator to drive lifting motion in the Mini Crane?",
+      "a": "DC Motor"
+    },
+    "id": {
+      "q": "Komponen mana yang berperan sebagai aktuator untuk menggerakkan gerakan angkat pada Mini Crane?",
+      "a": "Motor DC (DC Motor)"
+    }
+  },
+  {
+    "en": {
+      "q": "What happens to the electrical circuit when a Push Button switch is pressed?",
+      "a": "The circuit closes, allowing electric current to flow through to the motor."
+    },
+    "id": {
+      "q": "Apa yang terjadi pada rangkaian listrik saat sakelar Push Button ditekan?",
+      "a": "Rangkaian tertutup, sehingga arus listrik dapat mengalir ke motor."
+    }
+  },
+  {
+    "en": {
+      "q": "What happens to the electrical circuit when a Push Button switch is released?",
+      "a": "The circuit opens, disconnecting electrical current and stopping motor operation."
+    },
+    "id": {
+      "q": "Apa yang terjadi pada rangkaian listrik saat sakelar Push Button dilepas?",
+      "a": "Rangkaian terbuka, memutus arus listrik dan menghentikan operasi motor."
+    }
+  },
+  {
+    "en": {
+      "q": "What energy transformation occurs inside a DC Motor?",
+      "a": "It converts electrical energy into mechanical motion."
+    },
+    "id": {
+      "q": "Perubahan energi apa yang terjadi di dalam Motor DC?",
+      "a": "Mengubah energi listrik menjadi gerak mekanis."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the primary physical function of the DC Motor in the Mini Crane?",
+      "a": "It provides rotational power to raise and lower the lifting line holding the fish basket."
+    },
+    "id": {
+      "q": "Apa fungsi fisik utama Motor DC pada Mini Crane?",
+      "a": "Memberikan tenaga rotasi untuk menaikkan dan menurunkan tali pengangkat yang menahan keranjang ikan."
+    }
+  },
+  {
+    "en": {
+      "q": "What role does the Mainboard play in the Mini Crane setup?",
+      "a": "It acts as the central hub, routing signals and power between the input Push Button and output DC Motor."
+    },
+    "id": {
+      "q": "Apa peran Mainboard dalam rangkaian Mini Crane?",
+      "a": "Berfungsi sebagai pusat penghubung yang menyalurkan sinyal dan daya antara input Push Button dan output Motor DC."
+    }
+  },
+  {
+    "en": {
+      "q": "What component supplies electrical energy to the Mini Crane circuit?",
+      "a": "Battery Pack"
+    },
+    "id": {
+      "q": "Komponen mana yang menyuplai energi listrik ke rangkaian Mini Crane?",
+      "a": "Battery Pack (Paket Baterai)"
+    }
+  },
+  {
+    "en": {
+      "q": "How does pressing the Push Button initiate lifting of the fish basket?",
+      "a": "Pressing the button completes the circuit to power the DC motor, winding up the lifting line."
+    },
+    "id": {
+      "q": "Bagaimana menekan Push Button memulai pengangkatan keranjang ikan?",
+      "a": "Menekan tombol melengkapi rangkaian untuk memberi daya ke motor DC, sehingga menggulung tali pengangkat."
+    }
+  },
+  {
+    "en": {
+      "q": "How can an operator precisely stop the fish basket at dock height?",
+      "a": "By releasing the Push Button, which immediately cuts electrical power to the DC motor."
+    },
+    "id": {
+      "q": "Bagaimana operator dapat menghentikan keranjang ikan secara presisi setinggi dermaga?",
+      "a": "Dengan melepas Push Button, yang langsung memutus daya listrik ke motor DC."
+    }
+  },
+  {
+    "en": {
+      "q": "Why is momentary push-button control safer for crane operations than a continuous toggle switch?",
+      "a": "If the operator lets go, motion stops instantly, preventing accidental over-winding, dropping, or collisions."
+    },
+    "id": {
+      "q": "Mengapa kontrol push button sesaat (momentary) lebih aman untuk operasi crane dibanding sakelar toggle kontinu?",
+      "a": "Jika operator melepasnya, gerakan langsung berhenti sehingga mencegah gulungan berlebih, jatuh, atau benturan yang tidak disengaja."
+    }
+  },
+  {
+    "en": {
+      "q": "What mechanical advantage do intermeshed gears provide in the crane assembly?",
+      "a": "They transfer rotational motion and increase torque to lift heavier loads effortlessly."
+    },
+    "id": {
+      "q": "Keuntungan mekanis apa yang diberikan roda gigi yang saling bertautan (intermeshed gears) pada rakitan crane?",
+      "a": "Menyalurkan gerak rotasi dan meningkatkan torsi agar dapat mengangkat beban lebih berat dengan lebih ringan."
+    }
+  },
+  {
+    "en": {
+      "q": "What structural role does the long horizontal boom (upper arm) perform on the crane?",
+      "a": "It extends over the edge of the dock so the lifting line hangs directly over the boat."
+    },
+    "id": {
+      "q": "Peran struktural apa yang dijalankan lengan horizontal panjang (boom) pada crane?",
+      "a": "Menjulur melewati tepi dermaga agar tali pengangkat menggantung tepat di atas perahu."
+    }
+  },
+  {
+    "en": {
+      "q": "In mechatronics, how is a Push Button switch classified?",
+      "a": "An input sensor / manual switch"
+    },
+    "id": {
+      "q": "Dalam mekatronika, bagaimana sakelar Push Button diklasifikasikan?",
+      "a": "Sensor input / sakelar manual"
+    }
+  },
+  {
+    "en": {
+      "q": "In mechatronics, how is a DC Motor classified?",
+      "a": "An output device / actuator"
+    },
+    "id": {
+      "q": "Dalam mekatronika, bagaimana Motor DC diklasifikasikan?",
+      "a": "Perangkat output / aktuator"
+    }
+  },
+  {
+    "en": {
+      "q": "What components form the complete electrical control loop of the Mini Crane?",
+      "a": "Battery Pack $\\rightarrow$ Mainboard $\\rightarrow$ Push Button Switch $\\rightarrow$ DC Motor"
+    },
+    "id": {
+      "q": "Komponen apa saja yang membentuk loop kendali listrik lengkap pada Mini Crane?",
+      "a": "Battery Pack -> Mainboard -> Sakelar Push Button -> Motor DC"
+    }
+  },
+  {
+    "en": {
+      "q": "Why is lifting heavy baskets from low boats to high docks physically hazardous for fishermen?",
+      "a": "Lifting against gravity across height differences increases risks of musculoskeletal strain, slips, and dropped cargo."
+    },
+    "id": {
+      "q": "Mengapa mengangkat keranjang berat dari perahu rendah ke dermaga tinggi berbahaya secara fisik bagi nelayan?",
+      "a": "Mengangkat melawan gravitasi melintasi perbedaan ketinggian meningkatkan risiko cedera otot/tulang, terpeleset, dan muatan jatuh."
+    }
+  },
+  {
+    "en": {
+      "q": "How does the string attached to the motor spool convert motor rotation?",
+      "a": "It converts rotational shaft movement into vertical linear lifting force."
+    },
+    "id": {
+      "q": "Bagaimana tali yang terpasang pada gulungan motor mengubah putaran motor?",
+      "a": "Mengubah gerakan rotasi poros menjadi gaya angkat linier vertikal."
+    }
+  },
+  {
+    "en": {
+      "q": "What type of electrical current is provided by standard battery packs in mobile robotics kits?",
+      "a": "Direct Current (DC)"
+    },
+    "id": {
+      "q": "Jenis arus listrik apa yang disediakan oleh paket baterai standar pada kit robotika mobile?",
+      "a": "Arus Searah / Direct Current (DC)"
+    }
+  },
+  {
+    "en": {
+      "q": "What visual module is shown below? A white module with a large red push button labeled i1 PUSH PLEGO",
+      "a": "Push Button switch module (`i1 PUSH`)"
+    },
+    "id": {
+      "q": "Modul visual apa yang ditampilkan di bawah ini? Modul putih dengan tombol tekan merah besar berlabel i1 PUSH PLEGO",
+      "a": "Modul sakelar Push Button (`i1 PUSH`)"
+    }
+  },
+  {
+    "en": {
+      "q": "What module is shown in this component diagram? A translucent module with a motor shaft output labeled 04 MOTOR PLEGO",
+      "a": "DC Motor module (`04 MOTOR`)"
+    },
+    "id": {
+      "q": "Modul apa yang ditampilkan pada diagram komponen ini? Modul transparan dengan keluaran poros motor berlabel 04 MOTOR PLEGO",
+      "a": "Modul Motor DC (`04 MOTOR`)"
+    }
+  },
+  {
+    "en": {
+      "q": "Identify this control interface component: A small white circuit block with port connectors labeled P1 MAIN 1/O PLEGO",
+      "a": "Mainboard (`P1 MAIN 1/O`)"
+    },
+    "id": {
+      "q": "Identifikasi komponen antarmuka kendali ini: Blok sirkuit putih kecil dengan konektor port berlabel P1 MAIN 1/O PLEGO",
+      "a": "Mainboard (`P1 MAIN 1/O`)"
+    }
+  },
+  {
+    "en": {
+      "q": "Identify this electronic component: A black plastic battery box with connecting wire leads and ON/OFF switch",
+      "a": "Battery Pack"
+    },
+    "id": {
+      "q": "Identifikasi komponen elektronik ini: Kotak baterai plastik hitam dengan kabel penghubung dan sakelar ON/OFF",
+      "a": "Battery Pack"
+    }
+  },
+  {
+    "en": {
+      "q": "Examine the fully assembled model: Assembled toy mini crane robot made of colorful building blocks and gear wheels with a boom arm and hanging line How does the wheel-based gear system at the base assist the crane?",
+      "a": "It enables mobility along the dock surface while transferring motor rotation across the base."
+    },
+    "id": {
+      "q": "Periksa model rakitan lengkap: Robot mini crane mainan dari blok bangunan warna-warni dan roda gigi dengan lengan boom dan tali menggantung. Bagaimana sistem roda gigi berbasis roda di bagian dasar membantu crane?",
+      "a": "Memungkinkan mobilitas di sepanjang permukaan dermaga sekaligus menyalurkan putaran motor melintasi bagian dasar."
+    }
+  },
+  {
+    "en": {
+      "q": "What gear interaction is featured in this base assembly? Green base block fitted with three intermeshed red spur gears on its side",
+      "a": "Meshed spur gears operating in series to transfer rotational force between adjacent shafts."
+    },
+    "id": {
+      "q": "Interaksi roda gigi apa yang ditampilkan pada rakitan dasar ini? Blok dasar hijau dengan tiga roda gigi pacu (spur gear) merah saling bertautan di sisinya",
+      "a": "Roda gigi pacu (spur gear) yang bertautan secara seri untuk menyalurkan gaya rotasi antar poros yang berdekatan."
+    }
+  },
+  {
+    "en": {
+      "q": "How does faster unloading improve market outcomes for Bitung fishermen?",
+      "a": "Fresh fish retain high quality, commanding better wholesale and retail prices at market."
+    },
+    "id": {
+      "q": "Bagaimana pembongkaran muatan yang lebih cepat meningkatkan hasil pasar bagi nelayan Bitung?",
+      "a": "Ikan segar mempertahankan kualitas tinggi sehingga mendapat harga grosir dan eceran yang lebih baik di pasar."
+    }
+  },
+  {
+    "en": {
+      "q": "What force acts downward on the fish basket during the lifting process?",
+      "a": "Gravitational force (weight of basket and fish)"
+    },
+    "id": {
+      "q": "Gaya apa yang bekerja ke arah bawah pada keranjang ikan selama proses pengangkatan?",
+      "a": "Gaya gravitasi (berat keranjang dan ikan)"
+    }
+  },
+  {
+    "en": {
+      "q": "What mechanical issue occurs if gear teeth are not properly aligned or meshed?",
+      "a": "Gears slip or jam, preventing smooth rotation and efficient power transmission to the crane arm."
+    },
+    "id": {
+      "q": "Masalah mekanis apa yang terjadi jika gigi-gigi roda gigi tidak sejajar atau tidak bertautan dengan benar?",
+      "a": "Roda gigi selip atau macet, sehingga menghambat putaran halus dan transmisi daya yang efisien ke lengan crane."
+    }
+  },
+  {
+    "en": {
+      "q": "What component is used to secure structural beams and gear axles together?",
+      "a": "Connecting pins and axle bushings"
+    },
+    "id": {
+      "q": "Komponen apa yang digunakan untuk mengunci balok struktur dan poros roda gigi bersama-sama?",
+      "a": "Pin penghubung dan bushing poros"
+    }
+  },
+  {
+    "en": {
+      "q": "Why is precision stopping important when placing a fish basket onto the dock?",
+      "a": "It prevents slamming the heavy basket onto the ground or letting it drop back into the water."
+    },
+    "id": {
+      "q": "Mengapa penghentian yang presisi penting saat meletakkan keranjang ikan ke dermaga?",
+      "a": "Mencegah keranjang berat membanting ke lantai atau jatuh kembali ke air."
+    }
+  },
+  {
+    "en": {
+      "q": "In simple circuits, what is the role of a conductor line or cable?",
+      "a": "It routes electrical current between power source, switches, and motor components."
+    },
+    "id": {
+      "q": "Dalam rangkaian sederhana, apa peran jalur konduktor atau kabel?",
+      "a": "Menyalurkan arus listrik di antara sumber daya, sakelar, dan komponen motor."
+    }
+  },
+  {
+    "en": {
+      "q": "What benefit does a motorized Mini Crane offer buyers waiting at the dock?",
+      "a": "Faster access to fresh fish without long waiting delays."
+    },
+    "id": {
+      "q": "Apa manfaat Mini Crane bermotor bagi pembeli yang menunggu di dermaga?",
+      "a": "Akses lebih cepat ke ikan segar tanpa antrean tunggu yang lama."
+    }
+  },
+  {
+    "en": {
+      "q": "How does increasing gear reduction ratio affect crane lifting performance?",
+      "a": "It increases lifting torque, allowing the motor to lift heavier loads at a lower rotation speed."
+    },
+    "id": {
+      "q": "Bagaimana peningkatan rasio reduksi roda gigi memengaruhi kinerja angkat crane?",
+      "a": "Meningkatkan torsi angkat sehingga motor dapat mengangkat beban lebih berat pada kecepatan putar yang lebih rendah."
+    }
+  },
+  {
+    "en": {
+      "q": "What step precedes operating the Mini Crane at the dock?",
+      "a": "Turning ON the Battery Pack power switch and ensuring circuit connections are secure."
+    },
+    "id": {
+      "q": "Langkah apa yang mendahului pengoperasian Mini Crane di dermaga?",
+      "a": "Menyalakan sakelar daya Battery Pack (ON) dan memastikan sambungan rangkaian terpasang kuat."
+    }
+  },
+  {
+    "en": {
+      "q": "What is the primary educational goal of the Bitung Mission Mini Crane challenge?",
+      "a": "To teach young learners how to apply basic robotics, sensors, and mechanisms to solve real-world community problems."
+    },
+    "id": {
+      "q": "Apa tujuan edukasi utama dari tantangan Mini Crane pada Misi Bitung?",
+      "a": "Mengajarkan peserta didik muda cara menerapkan robotika dasar, sensor, dan mekanisme untuk menyelesaikan masalah nyata di komunitas."
+    }
+  }
+];
+
+/* Ilustrasi, kunci = nomor kartu dimulai dari 0 */
+var PICS={};
+
+var lang="id",order=DECK.map(function(_,i){return i}),pos=0,flipped=false;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+function render(){
+  var d=DECK[order[pos]][lang],n=order.length;
+  document.documentElement.lang=lang;
+  document.title=UI[lang].title+" · Flashcards";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=UI[lang][el.getAttribute("data-i")]});
+  card.setAttribute("title",UI[lang].aria);
+  $("q").textContent=d.q;
+  $("a").textContent=d.a;
+  var p=PICS[order[pos]];
+  ["q","a"].forEach(function(s){
+    var el=$("p"+s),on=!!p&&p.side===s;
+    el.hidden=!on;
+    el.innerHTML=on?p.svg:"";
+    if(on)el.setAttribute("aria-label",p[lang]);
+    el.parentNode.classList.toggle("has-pic",on);
+  });
+  $("num").textContent=String(order[pos]+1).padStart(2,"0");
+  $("cnt").textContent=(pos+1)+" / "+n;
+  $("fill").style.width=Math.round((pos+1)/n*100)+"%";
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===n-1;
+  $("l-id").setAttribute("aria-pressed",lang==="id");
+  $("l-en").setAttribute("aria-pressed",lang==="en");
+  card.classList.toggle("flipped",flipped);
+}
+function later(fn){
+  if(flipped){flipped=false;card.classList.remove("flipped");setTimeout(fn,320)}else{fn()}
+}
+function go(delta){
+  var np=pos+delta;
+  if(np<0||np>=order.length)return;
+  later(function(){pos=np;render()});
+}
+function flip(){flipped=!flipped;card.classList.toggle("flipped",flipped)}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem("plego-lang",l)}catch(e){}
+  render();
+}
+
+card.addEventListener("click",flip);
+$("flip").addEventListener("click",flip);
+$("prev").addEventListener("click",function(){go(-1)});
+$("next").addEventListener("click",function(){go(1)});
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+$("shuffle").addEventListener("click",function(){
+  later(function(){
+    var o=DECK.map(function(_,i){return i});
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    order=o;pos=0;render();
+  });
+});
+$("restart").addEventListener("click",function(){
+  later(function(){order=DECK.map(function(_,i){return i});pos=0;render()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip()}
+});
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
