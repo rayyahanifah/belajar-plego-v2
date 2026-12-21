@@ -44,6 +44,12 @@ const MISI = [
   { slug: "Misi-Sumba", judul: "Fire Alarm", misi: "Mission Sumba", komponen: ["Flame Sensor", "Mainboard", "LED", "Battery Pack"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Kalimantan", judul: "Sei Tabuk Floodgate Barrier", misi: "Mission Kalimantan", komponen: ["Servo Motor", "micro:bit", "Conduct Sensor"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-RinjaniRed", judul: "Maintaining the Deer Trail", misi: "Mission RinjaniRed", komponen: ["micro:bit", "DC Motor", "Kabel konektor"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Bitung-Yellow", judul: "Mini Crane", misi: "Mission Bitung", komponen: ["Push Button", "Motor DC", "Robot Basic"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Kolaka", judul: "Automatic Nickel Conveyor", misi: "Mission Kolaka", komponen: ["IR Sensor", "Motor DC", "Touch Sensor", "AND"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-NTT", judul: "Disaster Response Simulation: Alert Signal", misi: "Mission NTT", komponen: ["LED", "Buzzer", "Push Button", "Tilt Sensor"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Mandalika", judul: "Delivery Bot", misi: "Mission Mandalika", komponen: ["IR Sensor", "LED", "Push Button", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-KalimantanSelatan-Yellow", judul: "Sei Tabuk Water Barrier", misi: "Mission KalimantanSelatan-Yellow", komponen: ["Conduct", "Motor DC", "Push Button", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
+
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
