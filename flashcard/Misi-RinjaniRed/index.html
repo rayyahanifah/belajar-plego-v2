@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Flashcard PLEGO Innovation Class: Misi Rinjani – Menjaga Jalur Rusa">
+<title>Misi Rinjani: Menjaga Jalur Rusa · PLEGO Flashcards</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --bg-bar:#e9ecf5; --surface:#ffffff; --surface-2:#eef1f9;
+    --text:#0f1730; --muted:#5a6483; --line:#d3d9ea;
+    --accent:#e8b22a; --accent-ink:#1a1a1a; --card-shadow:0 18px 40px rgba(20,30,70,.12);
+    --footer:#e9ecf5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+      --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+      --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+      --footer:#16213f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+    --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+    --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+    --footer:#16213f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{height:10px;background:var(--bg-bar);position:relative}
+  .topbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .3s ease}
+  main{flex:1;width:100%;max-width:740px;margin:0 auto;padding:30px 20px 40px}
+  header{text-align:center}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+  .sub{color:var(--muted);font-size:16px}
+  .lang{
+    display:inline-flex;margin-top:20px;padding:3px;border:1.5px solid var(--text);
+    border-radius:999px;gap:2px;background:transparent
+  }
+  .lang button{
+    border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:14px;
+    padding:9px 20px;border-radius:999px;cursor:pointer
+  }
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .progress{margin-top:26px}
+  .progress .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress .lbl{font-size:12.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .progress .count{font-weight:800;font-size:17px}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+  .stage{perspective:1400px;margin-top:20px}
+  .card{
+    position:relative;width:100%;min-height:360px;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    border-radius:28px;outline-offset:4px
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--card-shadow);padding:32px;display:flex;flex-direction:column
+  }
+  .face.back{transform:rotateY(180deg)}
+  .tag{display:flex;justify-content:space-between;align-items:center}
+  .tag span{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .tag .ico{
+    width:36px;height:36px;border-radius:10px;background:var(--surface-2);
+    display:grid;place-items:center
+  }
+  .tag .ico svg{width:18px;height:18px}
+  .text{
+    flex:1;display:flex;align-items:center;
+    font-size:clamp(21px,4.2vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.01em;
+    padding:18px 0
+  }
+  .face.back .text{font-weight:700}
+  .hint{color:var(--muted);font-size:14.5px;font-weight:600}
+  .controls{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .controls button,.extras button{
+    font:inherit;font-weight:700;font-size:16px;border-radius:14px;cursor:pointer;
+    padding:15px 24px;border:1px solid var(--line);background:var(--surface);color:var(--text)
+  }
+  .controls .flip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:15px 34px}
+  .controls .next{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .controls button:disabled{opacity:.4;cursor:not-allowed}
+  .extras{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .extras button{font-size:14px;padding:11px 18px;background:var(--surface-2);color:var(--muted);border-radius:12px}
+  button:focus-visible,.card:focus-visible{outline:3px solid var(--accent)}
+  footer{
+    background:var(--footer);padding:20px 28px;display:flex;justify-content:space-between;
+    align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)
+  }
+  .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:800;font-size:28px;letter-spacing:-.02em}
+  .brand .dot{
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:16px;font-weight:800
+  }
+  @media (max-width:520px){
+    .face{padding:24px}
+    .card{min-height:400px}
+    .controls button{padding:13px 16px;font-size:15px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,.bar i,.topbar i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><i id="topfill"></i></div>
+
+<main>
+  <header>
+    <div class="eyebrow">PLEGO Innovation Class · Flashcards</div>
+    <h1 id="title">Misi Rinjani: Menjaga Jalur Rusa</h1>
+    <p class="sub" id="subtitle">Rinjani · Ketuk kartu untuk melihat jawaban</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-id" aria-pressed="true">Indonesia</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="progress" aria-live="polite">
+    <div class="row"><span class="lbl" id="lbl-card">Kartu</span><span class="count" id="count">1 / 1</span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </section>
+
+  <div class="stage">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard">
+      <div class="face front">
+        <div class="tag"><span id="qtag">Pertanyaan 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="qtext"></div>
+        <div class="hint" id="hint-front">Ketuk untuk membalik →</div>
+      </div>
+      <div class="face back">
+        <div class="tag"><span id="atag">Jawaban 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="atext"></div>
+        <div class="hint" id="hint-back">Ketuk untuk membalik →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="prev">← Sebelumnya</button>
+    <button type="button" id="flip" class="flip">Balik</button>
+    <button type="button" id="next" class="next">Berikutnya →</button>
+  </div>
+  <div class="extras">
+    <button type="button" id="shuffle">Acak kartu</button>
+    <button type="button" id="restart">Mulai ulang</button>
+  </div>
+</main>
+
+<footer>
+  <span>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</span>
+  <span class="brand"><span class="dot">p</span>plego</span>
+</footer>
+
+<script>
+/* Misi Rinjani: Menjaga Jalur Rusa — sensor IR (input), lampu LED peringatan (output), micro:bit. */
+const DECK = [
+  { id:{q:"Apa masalah utama yang terjadi di jalan desa penyangga hutan Rinjani pada malam hari?", a:"Jalanan gelap dan sering dilintasi rusa liar, sehingga berisiko tinggi terjadi tabrakan dengan kendaraan."},
+    en:{q:"What is the main problem on the village road beside the Rinjani forest at night?", a:"The road is dark and wild deer often cross it, so there is a high risk of vehicles hitting them."} },
+  { id:{q:"Mengapa penerangan lampu terang terus-menerus tidak disarankan di jalur perlintasan rusa?", a:"Cahaya terang yang menyala terus-menerus dapat mengejutkan rusa liar yang melintas."},
+    en:{q:"Why is constant bright lighting not recommended on the deer crossing path?", a:"Bright light that stays on all the time can startle the wild deer crossing the road."} },
+  { id:{q:"Apa kepanjangan dari singkatan IR pada sensor IR?", a:"Inframerah (Infrared)."},
+    en:{q:"What does IR stand for in the IR sensor?", a:"Infrared."} },
+  { id:{q:"Komponen apakah ini? (Modul sensor IR i9 dari PLEGO dengan pemancar dan penerima inframerah)", a:"Sensor IR (Inframerah)."},
+    en:{q:"What component is this? (PLEGO i9 IR sensor module with an infrared emitter and receiver)", a:"IR (Infrared) Sensor."} },
+  { id:{q:"Bagaimana sifat sinar yang dipancarkan oleh sensor IR?", a:"Sensor memancarkan sinar inframerah yang tidak dapat dilihat oleh mata manusia."},
+    en:{q:"What is the beam sent out by the IR sensor like?", a:"The sensor sends out an infrared beam that human eyes cannot see."} },
+  { id:{q:"Apa yang terjadi pada sinar inframerah ketika ada objek berada di depan sensor IR?", a:"Sinar inframerah dipantulkan kembali oleh objek ke sensor dan memicu output menjadi aktif (menyala)."},
+    en:{q:"What happens to the infrared beam when an object is in front of the IR sensor?", a:"The beam bounces back from the object to the sensor and makes the output turn on."} },
+  { id:{q:"Nama komponen elektronika ini adalah _____. (Modul Mainboard P1 MAIN I/O PLEGO)", a:"Mainboard (P1 MAIN I/O)."},
+    en:{q:"The name of this electronic component is _____. (PLEGO P1 MAIN I/O Mainboard module)", a:"Mainboard (P1 MAIN I/O)."} },
+  { id:{q:"Komponen yang berfungsi sebagai penyedia daya listrik pada sistem ini adalah _____. (Kotak baterai hitam dengan sakelar ON/OFF dan kabel konektor)", a:"Battery Pack."},
+    en:{q:"The component that provides electric power in this system is _____. (Black battery box with an ON/OFF switch and connector cable)", a:"Battery Pack."} },
+  { id:{q:"Komponen output apakah ini yang digunakan untuk memberi peringatan visual kepada pengendara? (Modul lampu LED merah PLEGO)", a:"Lampu LED Peringatan."},
+    en:{q:"Which output component gives a visual warning to drivers? (PLEGO red LED module)", a:"Warning LED light."} },
+  { id:{q:"Apa peran dari micro:bit dalam proyek pendeteksi perlintasan satwa?", a:"Sebagai “otak pintar” tambahan (komputer mungil) yang diprogram untuk mengendalikan sistem."},
+    en:{q:"What is the role of the micro:bit in the wildlife crossing detector project?", a:"It is an extra “smart brain” (a tiny computer) that is programmed to control the system."} },
+  { id:{q:"Ke pin manakah kabel Motor DC dihubungkan pada Mainboard Extension micro:bit?", a:"Pin P1."},
+    en:{q:"Which pin is the DC Motor cable connected to on the micro:bit Mainboard Extension?", a:"Pin P1."} },
+  { id:{q:"Satwa liar apakah yang dilindungi jalurnya dalam proyek “Misi Rinjani” ini? (Foto seekor rusa totol berdiri)", a:"Rusa."},
+    en:{q:"Which wild animal's path is protected in this “Rinjani Mission” project? (Photo of a standing spotted deer)", a:"Deer."} },
+  { id:{q:"Mengapa sensor IR ideal digunakan untuk memantau pergerakan rusa di malam hari?", a:"Karena dapat mendeteksi keberadaan objek dalam gelap tanpa membutuhkan cahaya kasat mata."},
+    en:{q:"Why is the IR sensor ideal for watching deer movement at night?", a:"Because it can detect an object in the dark without needing visible light."} },
+  { id:{q:"Apa fungsi kamera CCTV yang dipasang di beberapa titik jalur perlintasan rusa?", a:"Memantau wilayah lintasan rusa secara langsung dari ruang kontrol."},
+    en:{q:"What is the job of the CCTV cameras placed at several points along the deer crossing path?", a:"To watch the deer crossing area live from the control room."} },
+  { id:{q:"Di manakah posisi terbaik untuk menempatkan sensor IR dan lampu peringatan di dunia nyata? (Pemandangan jalanan malam hari dekat Gunung Rinjani dengan rambu lalu lintas satwa)", a:"Di titik jalanan desa yang sering dilewati rusa liar dan rawan terjadi kecelakaan kendaraan."},
+    en:{q:"Where is the best place in the real world to put the IR sensor and the warning light? (Night road near Mount Rinjani with an animal crossing sign)", a:"At the spot on the village road where wild deer often cross and accidents are likely."} },
+  { id:{q:"Apa indikator bahwa sistem pendeteksi rusa otomatis berfungsi dengan baik? (Model miniatur jalanan dari balok plastik beserta rambu peringatan)", a:"Output (seperti lampu peringatan) otomatis menyala saat ada objek/rusa melintas di depan sensor."},
+    en:{q:"How can you tell the automatic deer detector is working well? (Miniature road model made of plastic blocks with a warning sign)", a:"The output (like the warning light) turns on by itself when an object or deer passes in front of the sensor."} },
+  { id:{q:"Apa langkah yang dilakukan setelah membuat kodingan perintah untuk micro:bit?", a:"Mengunduh (download) program dan memasukkannya ke dalam micro:bit."},
+    en:{q:"What is the step after writing the code for the micro:bit?", a:"Download the program and load it into the micro:bit."} },
+  { id:{q:"Apa tujuan utama penambahan lampu peringatan otomatis pada sistem perlintasan satwa?", a:"Memberi tanda bahaya kepada pengendara agar memperlambat laju kendaraan dan mengamati pergerakan rusa."},
+    en:{q:"What is the main purpose of adding an automatic warning light to the wildlife crossing system?", a:"To warn drivers to slow down and watch for deer moving across the road."} }
+];
+
+const I18N = {
+  id:{ title:"Misi Rinjani: Menjaga Jalur Rusa", sub:"Rinjani · Ketuk kartu untuk melihat jawaban",
+       card:"Kartu", q:"Pertanyaan", a:"Jawaban", hint:"Ketuk untuk membalik →",
+       prev:"← Sebelumnya", flip:"Balik", next:"Berikutnya →", shuffle:"Acak kartu", restart:"Mulai ulang", htmlLang:"id" },
+  en:{ title:"Rinjani Mission: Protecting the Deer Path", sub:"Rinjani · Tap the card to see the answer",
+       card:"Card", q:"Question", a:"Answer", hint:"Tap to flip →",
+       prev:"← Previous", flip:"Flip", next:"Next →", shuffle:"Shuffle", restart:"Restart", htmlLang:"en" }
+};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+let order = DECK.map((_,i)=>i);
+let idx = 0, flipped = false, lang = "id", timer = null;
+
+try { const s = localStorage.getItem("plego-lang"); if (s === "en" || s === "id") lang = s; } catch(e){}
+
+/* jalankan fungsi setelah jeda singkat (agar kartu berbalik ke depan dulu sebelum teks diganti) */
+function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms); }
+
+function render(){
+  const t = I18N[lang], c = DECK[order[idx]][lang], n = order.length;
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.title + " · PLEGO Flashcards";
+  $("title").textContent = t.title;
+  $("subtitle").textContent = t.sub;
+  $("lbl-card").textContent = t.card;
+  $("count").textContent = (idx+1) + " / " + n;
+  const pct = ((idx+1)/n*100) + "%";
+  $("fill").style.width = pct; $("topfill").style.width = pct;
+  $("qtag").textContent = t.q + " " + pad(idx+1);
+  $("atag").textContent = t.a + " " + pad(idx+1);
+  $("qtext").textContent = c.q;
+  $("atext").textContent = c.a;
+  $("hint-front").textContent = t.hint;
+  $("hint-back").textContent = t.hint;
+  $("prev").textContent = t.prev;
+  $("flip").textContent = t.flip;
+  $("next").textContent = t.next;
+  $("shuffle").textContent = t.shuffle;
+  $("restart").textContent = t.restart;
+  $("prev").disabled = idx === 0;
+  $("next").disabled = idx === n-1;
+  $("card").classList.toggle("flipped", flipped);
+  $("btn-id").setAttribute("aria-pressed", lang==="id");
+  $("btn-en").setAttribute("aria-pressed", lang==="en");
+}
+
+function flip(){ flipped = !flipped; $("card").classList.toggle("flipped", flipped); }
+
+function go(d){
+  const j = idx + d;
+  if (j < 0 || j >= order.length) return;
+  if (flipped){
+    flipped = false; $("card").classList.remove("flipped");
+    later(()=>{ idx = j; render(); }, 280);
+  } else { idx = j; render(); }
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem("plego-lang", l); } catch(e){}
+  render();
+}
+
+function shuffle(){
+  for (let i = order.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  idx = 0; flipped = false; render();
+}
+
+function restart(){
+  order = DECK.map((_,i)=>i);
+  idx = 0; flipped = false; render();
+}
+
+$("card").addEventListener("click", flip);
+$("flip").addEventListener("click", flip);
+$("prev").addEventListener("click", ()=>go(-1));
+$("next").addEventListener("click", ()=>go(1));
+$("shuffle").addEventListener("click", shuffle);
+$("restart").addEventListener("click", restart);
+$("btn-id").addEventListener("click", ()=>setLang("id"));
+$("btn-en").addEventListener("click", ()=>setLang("en"));
+
+document.addEventListener("keydown", e=>{
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowRight"){ go(1); }
+  else if (k === "ArrowLeft"){ go(-1); }
+  else if (k === " " || k === "Enter" || k === "ArrowUp" || k === "ArrowDown"){
+    if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "flip") return;
+    e.preventDefault(); flip();
+  }
+  else if (k === "s" || k === "S"){ shuffle(); }
+  else if (k === "r" || k === "R"){ restart(); }
+  else if (k === "i" || k === "I"){ setLang("id"); }
+  else if (k === "e" || k === "E"){ setLang("en"); }
+});
+
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
