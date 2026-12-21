@@ -41,6 +41,7 @@ const MISI = [
   { slug: "Misi-Rinjani", judul: "Keeping The Deer Trail", misi: "Mission Rinjani", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-NusaPenidaRed", judul: "Nusa Penida Mission", misi: "Mission Nusa Penida Red", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bitung", judul: "Mini Crane", misi: "Mission Bitung", komponen: ["Robot Basic"], usia: "6-8 tahun", flashcard: true, quiz: true },
+    { slug: "Misi-Sumba", judul: "Sumba Mission", misi: "Mission Sumba", komponen: ["Flame Sensor", "Mainboard", "LED", "Battery Pack"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
