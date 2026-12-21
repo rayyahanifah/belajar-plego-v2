@@ -22,6 +22,7 @@ const MISI = [
   { slug: "Misi-Padang",    judul: "Nasi Padang Delivery Bot", misi: "Mission Padang", komponen: ["Robot", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-NusaPenida", judul: "Automated Fisherman’s Lights", misi: "Mission Nusa Penida", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Wakatobi",  judul: "Footsteps of a Marine Researcher", misi: "Mission Wakatobi", komponen: ["Push Button", "Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Alor", judul: "Seaweed Solar Dryer Dome", misi: "Mission Alor", komponen: ["Light Sensor", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-SulawesiTengah", judul: "Disaster Response Simulation: Alert Signal", misi: "Mission Sulawesi Tengah", komponen: ["LED", "Buzzer", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Maumere",   judul: "Balanced Flight", misi: "Mission Maumere", komponen: ["Tilt Sensor", "LED"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Banjarmasin", judul: "Klotok Boat", misi: "Mission Banjarmasin", komponen: ["Lock Switch", "Motor DC"], usia: "5-8 tahun", flashcard: true, quiz: true },
@@ -38,7 +39,11 @@ const MISI = [
   { slug: "Misi-Jayapura-Yellow", judul: "Bridge Lights", misi: "Mission Jayapura-Yellow", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bunaken", judul: "Coral Reef Alarm", misi: "Mission Bunaken", komponen: ["Scratch"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Rinjani", judul: "Keeping The Deer Trail", misi: "Mission Rinjani", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-NusaPenidaRed", judul: "Automatic Fisherman's Light", misi: "Mission Nusa Penida Red", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bitung", judul: "Mini Crane", misi: "Mission Bitung", komponen: ["Robot Basic"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Sumba", judul: "Fire Alarm", misi: "Mission Sumba", komponen: ["Flame Sensor", "Mainboard", "LED", "Battery Pack"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Kalimantan", judul: "Sei Tabuk Floodgate Barrier", misi: "Mission Kalimantan", komponen: ["Servo Motor", "micro:bit", "Conduct Sensor"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-RinjaniRed", judul: "Maintaining the Deer Trail", misi: "Mission RinjaniRed", komponen: ["micro:bit", "DC Motor", "Kabel konektor"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
