@@ -39,9 +39,9 @@ const MISI = [
   { slug: "Misi-Jayapura-Yellow", judul: "Bridge Lights", misi: "Mission Jayapura-Yellow", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bunaken", judul: "Coral Reef Alarm", misi: "Mission Bunaken", komponen: ["Scratch"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Rinjani", judul: "Keeping The Deer Trail", misi: "Mission Rinjani", komponen: ["IR Sensor", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
-  { slug: "Misi-NusaPenidaRed", judul: "Maintaining the Deer Trail", misi: "Mission Nusa Penida Red", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-NusaPenidaRed", judul: "Automatic Fisherman's Light", misi: "Mission Nusa Penida Red", komponen: ["Light Sensor"], usia: "5-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Bitung", judul: "Mini Crane", misi: "Mission Bitung", komponen: ["Robot Basic"], usia: "6-8 tahun", flashcard: true, quiz: true },
-  { slug: "Misi-Sumba", judul: "Sumba Mission", misi: "Fire Alarm", komponen: ["Flame Sensor", "Mainboard", "LED", "Battery Pack"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Sumba", judul: "Fire Alarm", misi: "Mission Sumba", komponen: ["Flame Sensor", "Mainboard", "LED", "Battery Pack"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Kalimantan", judul: "Sei Tabuk Floodgate Barrier", misi: "Mission Kalimantan", komponen: ["Servo Motor", "micro:bit", "Conduct Sensor"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-RinjaniRed", judul: "Maintaining the Deer Trail", misi: "Mission RinjaniRed", komponen: ["micro:bit", "DC Motor", "Kabel konektor"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
