@@ -49,6 +49,11 @@ const MISI = [
   { slug: "Misi-NTT", judul: "Disaster Response Simulation: Alert Signal", misi: "Mission NTT", komponen: ["LED", "Buzzer", "Push Button", "Tilt Sensor"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Mandalika", judul: "Delivery Bot", misi: "Mission Mandalika", komponen: ["IR Sensor", "LED", "Push Button", "Motor DC"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-KalimantanSelatan-Yellow", judul: "Sei Tabuk Water Barrier", misi: "Mission KalimantanSelatan-Yellow", komponen: ["Conduct", "Motor DC", "Push Button", "LED"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-MandalikaRed", judul: "Delivery Bot", misi: "Mission MandalikaRed", komponen: ["micro:bit", "Expansion Board", "Ultrasonic Sensor", "Servo", "DC Motor"," Katrol"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Uluwatu", judul: "Golf Picker Bot", misi: "Mission Uluwatu", komponen: ["micro:bit", "Expansion Board", "Grove WiFi 8266 Module", "Sensor Suhu/LDR", "koneksi ke Blynk App"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Sumbawa", judul: "FireFighter Drone", misi: "Mission Sumbawa", komponen: ["micro:bit", "Expansion Board", "Grove WiFi 8266 Module", "Servo/DC Motor", "Blynk Button Widget"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-BiakRed", judul: "Design Your Solution", misi: "Mission BiakRed", komponen: ["micro:bit", "Expansion Board", "Servo/DC Motor/Katrol"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Misi-Waingapu", judul: "Automatic Windows", misi: "Mission Waingapu", komponen: ["micro:bit", "Expansion Board", "Ultrasonic Sensor","LDR","Servo Motor"], usia: "6-8 tahun", flashcard: true, quiz: true },
 
 ];
 
