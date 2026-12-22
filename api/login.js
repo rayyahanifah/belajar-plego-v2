@@ -5,7 +5,16 @@ const crypto = require("crypto");
 
 const sign = () => crypto.createHmac("sha256", process.env.ACCESS_CODE || "").update("plego-ok").digest("hex");
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-const getCookie = req => ((req.headers.cookie || "").split("; ").find(c => c.startsWith("plego_auth=")) || "").slice(11);
+const getCookie = req => {
+  const raw = req.headers.cookie || "";
+  for (const part of raw.split(/;\s*/)) {
+    const idx = part.indexOf("=");
+    if (idx !== -1 && part.slice(0, idx).trim() === "plego_auth") {
+      try { return decodeURIComponent(part.slice(idx + 1).trim()); } catch { return ""; }
+    }
+  }
+  return "";
+};
 
 module.exports = (req, res) => {
   if (!process.env.ACCESS_CODE) return res.status(500).json({ ok: false, error: "ACCESS_CODE belum diatur" });

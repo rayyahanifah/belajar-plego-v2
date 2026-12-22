@@ -50,11 +50,13 @@ function getCookies(req) {
   const raw = req.headers.get("cookie") || "";
   return Object.fromEntries(
     raw
-      .split("; ")
+      .split(/;\s*/)
       .filter(Boolean)
       .map(part => {
         const idx = part.indexOf("=");
-        return idx === -1 ? [part, ""] : [part.slice(0, idx), safeDecode(part.slice(idx + 1))];
+        return idx === -1
+          ? [part.trim(), ""]
+          : [part.slice(0, idx).trim(), safeDecode(part.slice(idx + 1).trim())];
       })
   );
 }
@@ -74,7 +76,7 @@ const allow = () =>
 export default async function middleware(request) {
   const accessCode = process.env.ACCESS_CODE || "";
   const shareSecret = process.env.SHARE_SECRET || "";
-  if (!accessCode || !shareSecret) return toHome(request);
+  if (!accessCode) return toHome(request);
 
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
@@ -89,8 +91,8 @@ export default async function middleware(request) {
   // Halaman admisi: selalu wajib login penuh (tidak pernah memakai token)
   if (section === "admin") return isFullAuth ? allow() : toHome(request);
 
-  // Halaman daftar: hanya login penuh
-  if (!slug) return isFullAuth ? allow() : toHome(request);
+  // Halaman daftar: hanya login penuh (tidak membutuhkan SHARE_SECRET)
+  if (!slug || slug === "index.html") return isFullAuth ? allow() : toHome(request);
 
   // Format slug harus sama dengan api/misi.js
   if (!/^[a-zA-Z0-9_-]+$/.test(slug)) return toHome(request);
@@ -98,7 +100,8 @@ export default async function middleware(request) {
   // Tutor login penuh boleh membuka semua misi
   if (isFullAuth) return allow();
 
-  // Selain itu wajib membawa token yang cocok persis dengan <tipe>:<slug> ini
+  // Selain itu wajib ada SHARE_SECRET & token yang cocok persis dengan <tipe>:<slug> ini
+  if (!shareSecret) return toHome(request);
   const expected = await hmacHex(shareSecret, `misi:${section}:${slug}`);
   const token = url.searchParams.get("token") || "";
   if (token && same(token, expected)) return allow();
