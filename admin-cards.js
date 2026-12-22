@@ -34,6 +34,8 @@
     ".pm-radio{display:flex;flex-direction:column;gap:10px;margin:12px 0 16px}" +
     ".pm-radio label{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-size:14px}" +
     ".pm-radio input{margin-top:3px;accent-color:var(--err)}" +
+    ".slug-chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(232,183,48,.14);color:#E8B730;border:1px solid rgba(232,183,48,.38);border-radius:6px;padding:2px 7px;font-weight:600;user-select:all}" +
+    "#pm-del-confirm{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}" +
     ".plego-toast{position:fixed;bottom:20px;right:20px;z-index:120;max-width:400px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:14px;font-weight:600;border-left:4px solid var(--gold)}" +
     "@media(max-width:600px){.pm-grid{grid-template-columns:1fr}}";
   document.head.appendChild(css);
@@ -86,7 +88,7 @@
           '<label><input type="radio" name="pm-del-mode" value="module" checked><div><strong>Hapus modul <span id="pm-del-mod-name"></span> saja</strong><br><small>Menghapus file HTML modul ini dan menonaktifkannya. Modul lain tetap aman.</small></div></label>' +
           '<label><input type="radio" name="pm-del-mode" value="all"><div><strong>Hapus seluruh misi</strong><br><small>Menghapus file Flashcard &amp; Quiz serta menghapus entry dari <code>api/misi.js</code>.</small></div></label>' +
         '</div>' +
-        '<div class="pm-field"><label for="pm-del-confirm">Ketik slug <code id="pm-del-slug-lbl"></code> untuk konfirmasi</label><input id="pm-del-confirm" type="text" autocomplete="off" placeholder="Ketik slug di sini..."></div>' +
+        '<div class="pm-field"><label for="pm-del-confirm">Ketik <code id="pm-del-slug-lbl" class="slug-chip"></code> untuk konfirmasi</label><input id="pm-del-confirm" type="text" autocomplete="off" placeholder="Ketik slug di sini..."></div>' +
         '<div class="pm-err" id="pm-del-err" hidden></div>' +
         '<div class="pm-actions">' +
           '<button type="button" class="pm-btn sec" id="pm-del-cancel">Batal</button>' +
@@ -243,6 +245,7 @@
       el("pm-del-mod-name").textContent = tipe;
       el("pm-del-slug-lbl").textContent = item.slug || "";
       el("pm-del-confirm").value = "";
+      el("pm-del-confirm").placeholder = item.slug || "Ketik slug di sini...";
       el("pm-del-go").disabled = true;
       el("pm-del-err").hidden = true;
       var firstRadio = document.querySelector('input[name="pm-del-mode"][value="module"]');
