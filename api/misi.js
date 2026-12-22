@@ -57,7 +57,7 @@ const MISI = [
   { slug: "Misi-Itu", judul: "Apa", misi: "Mission Itu", komponen: ["Conduct","LED"], usia: "5-7 tahun", flashcard: false, quiz: true },
   { slug: "Misi-Lagi", judul: "lagii", misi: "Mission Lagi", komponen: ["iya"], usia: "6-8 tahun", flashcard: false, quiz: true },
   { slug: "Misi-LagiLagi", judul: "lagilagi", misi: "Mission LagiLagi", komponen: ["lagi"], usia: "6-8 tahun", flashcard: false, quiz: true },
-  { slug: "misi-teslagi", judul: "iya ke 3", misi: "Mission teslagi", komponen: ["iya"], usia: "6-8 tahun", flashcard: false, quiz: true },
+  { slug: "misi-teslagi", judul: "iya ke 3", misi: "Mission teslagi", komponen: ["iya"], usia: "6-8 tahun", flashcard: true, quiz: true },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
