@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Waingapu · Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAF6;--surface:#fff;--ink:#18223F;--muted:#4A5163;--line:#E3E6EE;--chip:#EEF1F7;--gold:#E8B730;--gold-ink:#8A6A0F;--ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel:#FFF6DA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--line:#2C3A60;--chip:#26345A;--gold-ink:#E8B730;--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel:#3A3320;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--line:#2C3A60;--chip:#26345A;--gold-ink:#E8B730;--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel:#3A3320;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar{height:10px;background:linear-gradient(90deg,#E8B730 220px,#18223F 220px)}
+main{flex:1;width:100%;max-width:800px;margin:0 auto;padding:64px 20px 44px;display:flex;flex-direction:column;gap:18px}
+header{text-align:center}
+.eye{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink)}
+h1{margin:8px 0;font-size:clamp(30px,6vw,44px);line-height:1.1}
+.sub{color:var(--muted)}
+button,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer;font-weight:700}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sw{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px}
+.pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#18223F}
+.meta{display:flex;justify-content:space-between;font-weight:700}
+.track{height:8px;border-radius:9px;background:var(--line)}
+.track i{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:12px}
+.q{margin:0;font-size:clamp(20px,4vw,26px)}
+.opt,.fb,textarea,pre{border:2px solid transparent;border-radius:16px;padding:14px 16px;background:var(--chip);margin:0}
+.opt{display:flex;gap:12px;text-align:left;font-weight:500}
+.opt b{flex:none;width:26px}
+.opt small{display:block;font-weight:700;margin-top:4px}
+.sel{border-color:var(--gold);background:var(--sel)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.miss{border:2px dashed var(--ok)}
+pre{white-space:pre-wrap;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.btn{min-height:52px;padding:0 24px;border-radius:14px;border:1.5px solid var(--ink);background:var(--surface)}
+.gold{background:#E8B730;border-color:#E8B730;color:#18223F}
+.btn:disabled{opacity:.4}
+.score{font-size:72px;font-weight:800;text-align:center}
+.top{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:14px;display:flex;gap:8px}
+.top a,.top button{font-size:14px;padding:6px 14px;text-decoration:none;color:var(--ink);font-weight:700}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF}
+footer strong{font-size:30px;color:#fff;line-height:1}
+footer strong span{color:#E8B730}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar"></div>
+<main>
+<header><div class="eye">PLEGO INNOVATION CLASS · QUIZ</div><h1 id="title"></h1><div class="sub" id="sub"></div></header>
+<div class="sw"><button class="pill" data-lang="id">Indonesia</button><button class="pill" data-lang="en">English</button></div>
+<div id="app"></div>
+</main>
+<footer><div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div><strong><span>●</span> plego</strong></footer>
+</div>
+<script>
+const UI={
+id:{title:"Misi Waingapu",sub:"Jendela Otomatis · Pilih jawabanmu, lalu periksa",q:"Soal",one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",check:"Periksa jawaban",prev:"← Sebelumnya",next:"Berikutnya →",finish:"Selesai",right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",ok:"✓ Benar",no:"✗ Salah",miss:"Jawaban yang benar",why:"Penjelasan",model:"Contoh jawaban",teacher:"Soal uraian dinilai oleh guru atau orang tua.",result:"Skormu (soal pilihan)",again:"Ulangi kuis",flip:"Lihat jawaban",hide:"Lihat soal",back:"← Daftar misi",copy:"Salin link",copied:"Tersalin!",fail:"Salin dari bilah alamat"},
+en:{title:"Waingapu Mission",sub:"Automatic Window · Choose your answers, then check them",q:"Question",one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",check:"Check answer",prev:"← Previous",next:"Next →",finish:"Finish",right:"Correct!",wrong:"Wrong.",part:"Partly correct",ok:"✓ Correct",no:"✗ Wrong",miss:"Correct answer",why:"Why",model:"Sample answer",teacher:"Open questions are reviewed by a teacher or parent.",result:"Your score (choice questions)",again:"Try again",flip:"Show answer",hide:"Show question",back:"← Mission list",copy:"Copy link",copied:"Copied!",fail:"Copy from address bar"}};
+// [id, en]; a = indeks kunci; tanpa a = isian (m = jawaban acuan)
+const Q=[{"a":[1],"id":["Di wilayah Waingapu, Sumba Timur, iklim savana yang kering menyebabkan paparan sinar matahari sangat terik sepanjang hari. Mengapa gedung perpustakaan sekolah di daerah tersebut memerlukan sistem penyesuaian jendela otomatis?",["Untuk memastikan ruang perpustakaan selalu tertutup rapat dan gelap total sepanjang waktu.","Untuk mengatur pencahayaan dan melindungi area perpustakaan dari paparan panas serta sinar matahari yang terlalu terik secara otomatis.","Untuk menggantikan seluruh fungsi lampu listrik tanpa menggunakan komponen sensor elektronik.","Untuk mencegah siswa memasuki ruangan perpustakaan pada siang hari."],"Sistem jendela otomatis menjaga kenyamanan ruang baca dengan merespons perubahan intensitas cahaya/panas secara otomatis tanpa harus diatur manual terus-menerus."],"en":["In Waingapu, East Sumba, the dry savanna climate brings very harsh sunlight all day. Why does a school library there need an automatic window adjustment system?",["To keep the library tightly closed and completely dark at all times.","To automatically control the light and protect the library from excessive heat and harsh sunlight.","To replace all electric lamps without using any electronic sensors.","To stop students from entering the library during the day."],"An automatic window keeps the reading room comfortable by responding to changes in light or heat without constant manual adjustment."]},{"a":[3],"id":["Dalam perancangan maket sistem jendela otomatis, berbagai komponen elektronik memiliki fungsi yang saling melengkapi. Manakah komponen yang bertindak sebagai aktuator untuk menggerakkan atau memutar engsel jendela?",["Sensor Cahaya","Kabel Jumper","Mainboard Micro:bit","Motor Servo"],"Motor servo adalah aktuator (output) yang mengubah sinyal kontrol menjadi gerakan sudut untuk membuka atau menutup engsel jendela."],"en":["In the automatic window model, which component is the actuator that moves or turns the window hinge?",["Light sensor","Jumper cable","micro:bit mainboard","Servo motor"],"The servo motor is the actuator (output) that turns a control signal into angular movement to open or close the hinge."]},{"a":[1,2,3],"id":["Saat menghubungkan Micro Servo SG90 ke papan ekspansi (shield) micro:bit, kabel-kabel servo harus dipasang pada pin yang tepat agar dapat bekerja. Manakah konfigurasinya yang benar?",["Kabel warna oranye (Orange) dihubungkan ke pin GND.","Kabel warna merah (Red) dihubungkan ke pin VCC (+5V).","Kabel warna oranye (Orange) dihubungkan ke pin sinyal kontrol (seperti P0).","Kabel warna cokelat (Brown) dihubungkan ke pin GND."],"Pada servo SG90 standar, cokelat/hitam = GND, merah = VCC (+5V), dan oranye/kuning = sinyal PWM/kontrol (misalnya P0)."],"en":["When connecting an SG90 micro servo to a micro:bit expansion shield, which wiring is correct?",["The orange wire goes to the GND pin.","The red wire goes to the VCC (+5V) pin.","The orange wire goes to a control signal pin (such as P0).","The brown wire goes to the GND pin."],"On a standard SG90, brown/black = GND, red = VCC (+5V), and orange/yellow = PWM/control signal (for example P0)."]},{"a":[2],"id":["Berdasarkan kode program tersebut, pada rentang nilai light level manakah motor servo pada pin P0 akan bergerak ke posisi sudut 90°?",["Hanya saat nilai light level persis bernilai 0.","Saat nilai light level melebihi 255 secara terus-menerus.","Saat nilai light level berada di antara 60 hingga 200 (termasuk nilai 60 dan 200).","Saat nilai light level kurang dari 60 atau lebih besar dari 200."],"Kondisi if pada blok MakeCode mengecek light level >= 60 and light level <= 200, sehingga sudut servo P0 diatur ke 90° di rentang tersebut."],"en":["Based on the program, in which light level range does the servo on pin P0 move to 90°?",["Only when the light level is exactly 0.","When the light level stays above 255.","When the light level is from 60 to 200 (including 60 and 200).","When the light level is below 60 or above 200."],"The if block checks light level >= 60 and light level <= 200, so the P0 servo is set to 90° in that range."],"code":1},{"id":["Jelaskan apa yang terjadi pada kinerja sistem jendela otomatis jika ambang batas (threshold) bawah pada sensor cahaya diatur terlalu rendah dalam program!","Sistem menjadi terlalu sensitif atau telat menutup jendela karena kondisi cahaya redup/sore masih dianggap memenuhi syarat terbuka, sehingga ruangan berisiko tetap terkena silau atau panas berlebih pada waktu yang kurang tepat.","Ambang batas yang terlalu rendah menggeser titik pemicu transisi buka-tutup jendela."],"en":["Explain what happens to the automatic window if the lower light threshold in the program is set too low.","The system becomes too sensitive or closes the window late, because dim or evening light still counts as an open condition, so the room may get glare or heat at the wrong time.","A threshold that is too low shifts the point where the window switches between open and closed."]},{"a":[2],"id":["Pada rangkaian elektronika proyek ini, sensor cahaya terhubung ke port input dan servo terhubung ke port output pada mainboard. Apa peran utama dari mainboard micro:bit dalam alur kerja sistem ini?",["Menjadi sumber utama energi cahaya matahari bagi perpustakaan.","Mematikan aliran listrik secara permanen saat cuaca mulai panas.","Menerima sinyal masukan dari sensor, mengevaluasinya berdasarkan kode program, lalu mengirimkan perintah ke motor servo.","Menghasilkan gerakan fisik secara langsung untuk menggeser daun jendela."],"Mainboard bertindak sebagai pengontrol/pemroses di tengah alur input -> proses -> output."],"en":["The light sensor is on an input port and the servo on an output port. What is the main role of the micro:bit mainboard?",["Being the main source of sunlight energy for the library.","Permanently cutting the power when the weather gets hot.","Receiving the sensor signal, evaluating it with the program, then sending a command to the servo.","Directly producing the physical movement that slides the window."],"The mainboard is the controller in the middle of the input -> process -> output flow."]},{"a":[0,2,3],"id":["Saat melakukan kalibrasi dan pengujian pembacaan light level pada micro:bit, faktor-faktor apa saja yang secara langsung memengaruhi nilai angka kecerahan yang dibaca oleh sensor?",["Sudut dan orientasi peletakan sensor terhadap arah datangnya paparan sinar.","Warna kabel jumper yang digunakan untuk menghubungkan motor servo.","Adanya penutup atau halangan fisik yang menghalangi permukaan sensor cahaya.","Jarak antara sumber cahaya (seperti senter atau matahari) dengan permukaan sensor."],"Pembacaan cahaya dipengaruhi arah/sudut, halangan fisik, dan jarak sumber cahaya, bukan warna kabel jumper."],"en":["When calibrating the micro:bit light level, which factors directly affect the brightness value the sensor reads?",["The angle and orientation of the sensor relative to the light.","The color of the jumper wires connected to the servo.","A cover or object blocking the sensor surface.","The distance between the light source and the sensor."],"The reading depends on angle, obstacles, and distance to the light source, not on wire color."]},{"a":[0],"id":["Sebuah program jendela otomatis diprogram dengan logika berikut: Jika light level >= 60 dan <= 200, sudut servo diatur ke 90° (jendela terbuka). Pada kondisi selain itu (else), sudut servo diatur ke 0° (jendela tertutup). Jika pada sore hari sensor membaca light level sebesar 45, bagaimana posisi motor servo?",["Motor servo berada pada sudut 0° (jendela tertutup).","Motor servo berada pada sudut 90° (jendela terbuka).","Motor servo kehilangan daya dan berhenti merespons perintah program.","Motor servo akan terus berputar 360° tanpa henti."],"Nilai 45 tidak memenuhi syarat >= 60, sehingga program masuk ke cabang else dan mengarahkan servo ke 0° (tertutup)."],"en":["The program sets the servo to 90° (open) if light level is >= 60 and <= 200, otherwise 0° (closed). If the sensor reads 45 in the afternoon, where is the servo?",["At 0° (window closed).","At 90° (window open).","It loses power and stops responding.","It keeps spinning 360° without stopping."],"45 does not meet >= 60, so the program runs the else branch and sets the servo to 0° (closed)."]},{"id":["Mengapa sensor cahaya dikategorikan sebagai komponen input, sedangkan motor servo dikategorikan sebagai komponen output dalam sistem otomatisasi ini?","Sensor cahaya menangkap informasi kondisi lingkungan (intensitas cahaya) dan mengirimkannya sebagai sinyal ke sistem (input), sedangkan motor servo menerima perintah dari sistem untuk menghasilkan respons gerak fisik membuka/menutup jendela (output).","Klasifikasi input vs output ditentukan oleh arah aliran informasi/energi: mendeteksi ke sistem vs merespons dari sistem."],"en":["Why is the light sensor an input while the servo motor is an output in this system?","The light sensor captures the light level and sends it as a signal to the system (input), while the servo receives a command and moves the window open or closed (output).","Input or output depends on the direction of information: sensing into the system versus responding from it."]},{"a":[3],"id":["Dalam pembuatan maket ruangan perpustakaan berbahan kardus, sebuah lubang persegi panjang dibuat pada salah satu sisi dinding maket. Apakah fungsi utama dari pembuatan lubang tersebut?",["Sebagai tempat bagi siswa untuk memasukkan buku ke dalam maket perpustakaan.","Sebagai wadah untuk menyimpan mainboard micro:bit agar terhindar dari cahaya.","Sebagai saluran pembuangan air hujan dari atap maket.","Sebagai tempat pemasangan bilah jendela yang terhubung ke lengan motor servo agar dapat membuka dan menutup."],"Bukaan pada dinding maket berfungsi sebagai rangka jendela tempat bilah bergerak sesuai putaran lengan servo."],"en":["A rectangular hole is cut in one wall of the cardboard library model. What is it mainly for?",["A slot for students to put books into the model.","A space to keep the micro:bit away from light.","A drain for rainwater from the roof.","The place for the window panel linked to the servo arm so it can open and close."],"The opening acts as the window frame where the panel moves with the servo arm."]},{"a":[0,1,3],"id":["Melalui eksperimen pembuatan sistem jendela otomatis ini, kemampuan berpikir teknologis dan pemecahan masalah apa saja yang dilatih pada siswa?",["Menerapkan logika pemrograman kondisional untuk menyelesaikan permasalahan nyata di lingkungan sekitar.","Memahami hubungan sebab-akibat antara pembacaan kondisi lingkungan oleh sensor dan aksi mekanisme aktuator.","Merancang sirkuit pembangkit listrik tenaga nuklir untuk kebutuhan energi kota.","Mengembangkan pemikiran sistematis dalam merangkai jalur pengkabelan dan melakukan kalibrasi nilai ambang batas."],"Proyek ini melatih logika kondisional, kausalitas sensor-aktuator, serta perakitan dan kalibrasi sistem, bukan rekayasa PLTN."],"en":["Which technology thinking and problem-solving skills do students practice in this project?",["Applying conditional programming logic to solve real problems around them.","Understanding cause and effect between sensor readings and actuator action.","Designing nuclear power plant circuits for a city’s energy.","Thinking systematically while wiring and calibrating threshold values."],"The project trains conditional logic, sensor-actuator cause and effect, and assembly and calibration."]},{"id":["Bagaimanakah dampak terhadap efektivitas kerja jendela otomatis jika sensor cahaya dipasang di sudut ruangan yang gelap dan tertutup bayangan rak buku, bukannya di dekat jendela luar?","Pembacaan light level tidak mencerminkan kondisi cahaya luar yang sebenarnya (cenderung terus rendah/gelap), sehingga jendela bisa tetap tertutup atau salah merespons meskipun sinar matahari di luar sangat terik.","Penempatan sensor yang tidak sesuai membuat input tidak representatif terhadap masalah yang ingin dikendalikan."],"en":["What happens if the light sensor is placed in a dark corner shaded by a bookshelf instead of near the outside window?","The reading does not reflect the real outdoor light (it stays low), so the window may stay closed or respond wrongly even when the sun is very harsh.","Poor sensor placement gives input that does not represent the problem being controlled."]}];
+let lang="id",mode="quiz",pos=0,sel,txt,done,flip=false,end=false;
+try{if(localStorage.getItem("plego-lang")==="en")lang="en"}catch(e){}
+const reset=()=>{sel=Q.map(()=>[]);txt=Q.map(()=>"");done=Q.map(()=>false);pos=0;end=false};
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const same=i=>[...sel[i]].sort().join()===Q[i].a.join();
+function btn(parent,cls,text,fn,off){const b=el("button",cls,text);b.type="button";b.disabled=!!off;b.onclick=fn;parent.append(b);return b}
+function go(n){pos=n;flip=false;render();scrollTo(0,0)}
+function render(){
+ const T=UI[lang];document.documentElement.lang=lang;document.title=T.title+" · Quiz";
+ $("#title").textContent=T.title;$("#sub").textContent=T.sub;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ const back=$("#back"),copy=$("#copy");if(back){back.textContent=T.back;copy.textContent=T.copy}
+ const app=$("#app");app.textContent="";
+ const card=el("div","card"),acts=el("div","acts");
+ if(end&&mode==="quiz"){
+  const ids=Q.map((q,i)=>i).filter(i=>Q[i].a);
+  card.append(el("div","eye",T.result),el("div","score",ids.filter(same).length+" / "+ids.length));
+  Q.forEach((q,i)=>btn(card,"opt"+(q.a?(same(i)?" ok":" bad"):""),(i+1)+". "+q[lang][0],()=>{end=false;go(i)}));
+  btn(acts,"btn gold",T.again,()=>{reset();go(0)});app.append(card,acts);acts.style.marginTop="18px";return;
+ }
+ const q=Q[pos],d=q[lang],open=!q.a,multi=!open&&q.a.length>1,lock=mode==="quiz"&&done[pos];
+ const meta=el("div","meta");meta.append(el("span",null,T.q),el("span",null,(pos+1)+" / "+Q.length));
+ const track=el("div","track"),fill=el("i");fill.style.width=(pos+1)/Q.length*100+"%";track.append(fill);
+ card.append(el("div","eye",T.q+" "+(pos+1)+" · "+(open?T.open:multi?T.multi:T.one)),el("h2","q",d[0]));
+ if(q.code)card.append(el("pre",null,"forever\n  if light level >= 60 and light level <= 200\n    servo write pin P0 to 90\n  else\n    servo write pin P0 to 0"));
+ const why=(cls,title,lines)=>{const f=el("div","fb "+cls);f.append(el("strong",null,title));lines.forEach(t=>f.append(el("div",null,t)));card.append(f)};
+ if(mode==="card"){
+  if(flip){const ans=open?[d[1]]:q.a.map(i=>"✓ "+d[1][i]);why("ok",T.miss,ans);why("",T.why,[d[2]])}
+  btn(acts,"btn gold",flip?T.hide:T.flip,()=>{flip=!flip;render()});
+ }else if(open){
+  const ta=el("textarea");ta.value=txt[pos];ta.maxLength=500;ta.disabled=lock;ta.setAttribute("aria-label",d[0]);
+  ta.oninput=()=>{txt[pos]=ta.value;$("#chk").disabled=!ta.value.trim()};card.append(ta);
+  if(lock){why("",T.model,[d[1],T.teacher]);why("",T.why,[d[2]])}
+ }else{
+  d[1].forEach((text,i)=>{
+   const on=sel[pos].includes(i),right=q.a.includes(i);
+   const state=lock?(on&&right?"ok":on?"bad":right?"miss":""):on?"sel":"";
+   const b=btn(card,"opt "+state,null,()=>{sel[pos]=multi?(on?sel[pos].filter(k=>k!==i):[...sel[pos],i]):[i];render()},lock);
+   b.setAttribute("aria-pressed",on);
+   const span=el("span",null,text);
+   if(lock&&state)span.append(el("small",null,state==="miss"?T.miss:state==="ok"?T.ok:T.no));
+   b.append(el("b",null,"ABCD"[i]),span);
+  });
+  if(lock){const good=same(pos),hit=sel[pos].filter(k=>q.a.includes(k)).length;
+   why(good?"ok":"bad",good?T.right:multi&&hit?T.part+" ("+hit+"/"+q.a.length+")":T.wrong,[T.why+":",d[2]])}
+ }
+ btn(acts,"btn",T.prev,()=>go(pos-1),!pos);
+ if(mode==="quiz"&&!lock)btn(acts,"btn gold",T.check,()=>{done[pos]=true;render()},open?!txt[pos].trim():!sel[pos].length).id="chk";
+ const last=pos===Q.length-1;
+ btn(acts,"btn",last&&mode==="quiz"?T.finish:T.next,()=>{if(last){end=true;render();scrollTo(0,0)}else go(pos+1)},mode==="quiz"?!lock:last);
+ app.append(meta,track,card,acts);[track,card,acts].forEach(e=>e.style.marginTop="14px");
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("plego-lang",lang)}catch(e){}render()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;flip=false;render()});
+reset();render();
+// Tombol cadangan bila tutor-tools.js tidak menambahkannya
+addEventListener("load",()=>{
+ if([...document.querySelectorAll("a,button")].some(e=>/Daftar misi|Salin link/.test(e.textContent)))return;
+ const nav=el("div","top"),a=el("a","pill");a.id="back";a.href="../";nav.append(a);
+ const c=btn(nav,"pill",null,()=>{const T=UI[lang];Promise.resolve().then(()=>navigator.clipboard.writeText(location.href)).then(()=>c.textContent=T.copied,()=>c.textContent=T.fail)});c.id="copy";
+ document.body.append(nav);render();
+});
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

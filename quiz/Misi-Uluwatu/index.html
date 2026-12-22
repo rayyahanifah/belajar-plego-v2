@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Uluwatu: Golf Picker Bot · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+.top-actions{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px 0}
+.pill{font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;line-height:1.2}
+.pill.light{background:#fff;color:#18223F;border:1px solid var(--line)}
+.pill.gold{background:var(--gold);color:#18223F}
+.pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:14px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.qimg{max-width:100%;border-radius:14px;border:1px solid var(--line);align-self:center}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p+p{margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <div class="top-actions">
+    <a class="pill light" id="b-list" href="/">← Daftar misi</a>
+    <button class="pill gold" id="b-copy" type="button">Salin link</button>
+  </div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Uluwatu Mission",sub:"Golf Picker Bot · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",copied:"Link copied ✓",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Misi Uluwatu",sub:"Golf Picker Bot · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",copied:"Link tersalin ✓",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+/* t: s = satu jawaban, m = pilih semua yang sesuai, o = isian/uraian. ans = indeks jawaban benar (mulai dari 0).
+   img (opsional): path gambar untuk soal yang membutuhkannya (soal 7 dan 8 = gambar blok kode MakeCode). */
+var Q=[
+{"t":"o",
+ "id":{"q":"Apa masalah utama yang dihadapi oleh petugas di lapangan golf Uluwatu sehingga dibutuhkan inovasi Golf Picker Bot?","m":"Petugas harus mengumpulkan atau membersihkan bola-bola golf yang tersebar di area lapangan secara manual satu per satu, yang memakan waktu, tenaga, dan kurang efisien."},
+ "en":{"q":"What is the main problem faced by the staff at the Uluwatu golf course that makes the Golf Picker Bot innovation necessary?","m":"The staff have to collect or clean up golf balls scattered across the course one by one by hand, which takes time and effort and is inefficient."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Bagaimana cara Golf Picker Bot membantu menyelesaikan masalah di lapangan golf?","o":["Mengisap dan menyimpan bola golf ke dalam tangki penampung internal robot.","Mendorong bola-bola golf ke luar area lapangan agar petugas tidak perlu mengumpulkan satu per satu.","Mengambil bola menggunakan lengan robotik dan memasukkannya ke dalam keranjang.","Menghancurkan bola golf yang tersisa di lapangan agar area cepat bersih."],"x":"Pada skenario Misi Uluwatu ini, robot mendorong bola keluar arena agar area bersih tanpa pengumpulan manual satu per satu."},
+ "en":{"q":"How does the Golf Picker Bot help solve the problem on the golf course?","o":["By sucking up and storing golf balls in the robot's internal tank.","By pushing the golf balls out of the course area so the staff do not need to collect them one by one.","By picking up balls with a robotic arm and putting them into a basket.","By crushing the remaining golf balls on the course so the area is cleaned quickly."],"x":"In this Uluwatu Mission scenario, the robot pushes the balls out of the arena so the area is clean without collecting them one by one by hand."}},
+{"t":"s","ans":[3],
+ "id":{"q":"Pada Golf Picker Bot, komponen yang berfungsi sebagai 'mata' untuk mendeteksi bola di depannya adalah...","o":["Line Sensor (Sensor Garis)","Sensor Warna","Sensor Sentuh","Sensor Ultrasonik"],"x":"Sensor Ultrasonik HC-SR04 mengukur jarak objek di depan robot sehingga berperan mendeteksi keberadaan bola."},
+ "en":{"q":"On the Golf Picker Bot, the component that works as the 'eyes' to detect the ball in front of it is...","o":["Line Sensor","Color Sensor","Touch Sensor","Ultrasonic Sensor"],"x":"The HC-SR04 Ultrasonic Sensor measures the distance of objects in front of the robot, so it is what detects the presence of a ball."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Bagaimana prinsip kerja Sensor Ultrasonik dalam mengukur jarak benda di depan robot?","o":["Memancarkan sinar inframerah dan mengukur intensitas cahaya yang terserap oleh benda.","Mengirimkan gelombang suara ultrasonik dari satu bagian dan menerima pantulannya di bagian lain untuk menghitung waktu tempuh.","Mengukur perbedaan suhu antara udara sekitar dengan permukaan benda di depannya.","Menghitung jumlah putaran roda untuk memperkirakan posisi benda yang ada di depan."],"x":"Sensor ultrasonik menghitung jarak dari selang waktu pancaran dan pantulan gelombang suara berfrekuensi tinggi."},
+ "en":{"q":"What is the working principle of the Ultrasonic Sensor in measuring the distance of an object in front of the robot?","o":["It emits infrared light and measures the intensity of light absorbed by the object.","It sends ultrasonic sound waves from one part and receives the echo in another part to calculate travel time.","It measures the temperature difference between the surrounding air and the surface of the object in front.","It counts the number of wheel rotations to estimate the position of the object ahead."],"x":"The ultrasonic sensor calculates distance from the time between emitting a high-frequency sound wave and receiving its reflection."}},
+{"t":"m","ans":[2,3],
+ "id":{"q":"Golf Picker Bot menggabungkan dua jenis sensor untuk beroperasi secara mandiri. Manakah pernyataan yang BENAR mengenai peran masing-masing sensor pada misi ini?","o":["Sensor Ultrasonik berfungsi membedakan warna bola golf dengan warna rumput lapangan.","Line Sensor berfungsi untuk menuntun robot mengikuti garis lurus menuju bola golf.","Sensor Ultrasonik berfungsi untuk mencari dan mendeteksi keberadaan bola golf di depan robot.","Line Sensor berfungsi sebagai penjaga batas agar robot tetap berada di dalam area lapangan."],"x":"Ultrasonik mendeteksi jarak objek atau bola di depan, sedangkan Line Sensor membaca garis batas arena agar robot tidak keluar."},
+ "en":{"q":"The Golf Picker Bot combines two types of sensors to operate on its own. Which statements are TRUE about the role of each sensor in this mission?","o":["The Ultrasonic Sensor distinguishes the color of the golf ball from the color of the course grass.","The Line Sensor guides the robot to follow a straight line toward the golf ball.","The Ultrasonic Sensor searches for and detects the presence of a golf ball in front of the robot.","The Line Sensor works as a boundary guard so the robot stays inside the course area."],"x":"The ultrasonic sensor detects the distance of an object or ball ahead, while the Line Sensor reads the arena's boundary line so the robot does not leave it."}},
+{"t":"s","ans":[1],
+ "id":{"q":"Berdasarkan acuan pengujian pada materi, berapa jarak pembacaan sensor ultrasonik yang menandakan bahwa terdapat bola di depan robot?","o":["Jarak antara 50 cm hingga 100 cm","Jarak kurang dari 25 cm","Jarak kurang dari 5 cm","Jarak lebih dari 100 cm"],"x":"Pada blok kode MakeCode di materi Misi Uluwatu, kondisi deteksi objek memakai rentang jarak kurang dari 25 cm (`jarak > 0 and jarak < 25`)."},
+ "en":{"q":"Based on the testing reference in the material, what ultrasonic sensor reading distance indicates there is a ball in front of the robot?","o":["A distance between 50 cm and 100 cm","A distance of less than 25 cm","A distance of less than 5 cm","A distance of more than 100 cm"],"x":"In the MakeCode block code of the Uluwatu Mission material, the object detection condition uses a distance range of less than 25 cm (`jarak > 0 and jarak < 25`)."}},
+{"t":"s","ans":[2],"img":null,
+ "id":{"q":"Perhatikan blok kode pemrograman MakeCode pada gambar. Apa yang dilakukan oleh Golf Picker Bot saat sensor ultrasonik mendeteksi jarak benda (`jarak`) berada di antara 0 cm dan 25 cm (dan robot tidak menyentuh garis)?","o":["Robot langsung berhenti total dan mematikan kedua motor.","Robot mundur dengan kecepatan 80 lalu berputar ke arah kiri.","Robot menggerakkan kedua motor maju (`motor all move Forward`) dengan kecepatan 80 untuk mendorong bola.","Robot berputar di tempat (motor kiri maju kecepatan 35, motor kanan mundur kecepatan 35) untuk mencari bola."],"x":"Di dalam cabang `else` (saat tidak menyentuh garis), kondisi `jarak > 0 and jarak < 25` menjalankan `motor all move Forward at speed 80`."},
+ "en":{"q":"Look at the MakeCode block code in the picture. What does the Golf Picker Bot do when the ultrasonic sensor detects an object distance (`jarak`) between 0 cm and 25 cm (and the robot is not touching the line)?","o":["The robot immediately stops completely and turns off both motors.","The robot reverses at speed 80 and then turns left.","The robot moves both motors forward (`motor all move Forward`) at speed 80 to push the ball.","The robot spins in place (left motor forward at speed 35, right motor backward at speed 35) to look for the ball."],"x":"Inside the `else` branch (when not touching the line), the condition `jarak > 0 and jarak < 25` runs `motor all move Forward at speed 80`."}},
+{"t":"s","ans":[2],"img":null,
+ "id":{"q":"Berdasarkan kode pemrograman MakeCode pada gambar, apa yang akan terjadi jika salah satu Line Tracking Sensor (kiri atau kanan) membaca nilai 0 (mendeteksi garis hitam)?","o":["Robot makin mempercepat gerakan maju hingga kecepatan 80 untuk menyeberangi garis.","Robot menyalakan sensor ultrasonik untuk menghitung ulang jarak garis hitam.","Robot mundur selama 500 ms dengan kecepatan 80, kemudian berputar di tempat selama 400 ms.","Robot langsung berputar pelan dengan kecepatan 35 tanpa melakukan gerakan mundur."],"x":"Blok `if` utama (`read left line tracking sensor = 0 or read right line tracking sensor = 0`) menjalankan mundur speed 80 selama 500 ms, lalu manuver putar kiri/kanan (left forward 60, right backward 60) selama 400 ms."},
+ "en":{"q":"Based on the MakeCode program code in the picture, what will happen if one of the Line Tracking Sensors (left or right) reads 0 (detects the black line)?","o":["The robot speeds up its forward movement to speed 80 to cross the line.","The robot turns on the ultrasonic sensor to recalculate the distance to the black line.","The robot reverses for 500 ms at speed 80, then spins in place for 400 ms.","The robot immediately turns slowly at speed 35 without reversing."],"x":"The main `if` block (`read left line tracking sensor = 0 or read right line tracking sensor = 0`) runs reverse at speed 80 for 500 ms, then a left/right turning maneuver (left forward 60, right backward 60) for 400 ms."}},
+{"t":"m","ans":[0,2,3],
+ "id":{"q":"Saat Golf Picker Bot diuji di dalam arena putih bergaris tepi hitam yang berisi beberapa bola golf, perilaku apa saja yang ditunjukkan oleh robot?","o":["Robot mundur dan berbalik arah ketika menyentuh garis hitam tepi arena.","Robot berhenti otomatis dan menyuarakan musik saat seluruh bola telah bersih.","Robot bergerak lurus maju mendorong bola keluar arena saat menemukan bola di depannya.","Robot berputar di tempat untuk mencari keberadaan bola di sekitarnya."],"x":"Sesuai blok MakeCode pada materi, robot menghindar dari garis tepi, maju mendorong objek dalam rentang `< 25 cm`, dan berputar mencari saat belum ada objek terdeteksi (tidak ada logika musik atau stop otomatis)."},
+ "en":{"q":"When the Golf Picker Bot is tested inside a white arena with a black border line containing several golf balls, what behaviors does the robot show?","o":["The robot reverses and turns around when it touches the black border line of the arena.","The robot stops automatically and plays music when all the balls have been cleared.","The robot moves straight forward pushing the ball out of the arena when it finds a ball in front of it.","The robot spins in place to look for balls around it."],"x":"According to the MakeCode blocks in the material, the robot avoids the border line, drives forward pushing an object within the `< 25 cm` range, and spins to search when no object is detected (there is no music or automatic stop logic)."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Langkah pertama yang harus dilakukan di Microsoft MakeCode untuk micro:bit agar dapat memprogram robot DFRobot Maqueen adalah...","o":["Mengganti papan micro:bit dengan pengendali jenis lain.","Mengunduh pustaka Line Follower dari situs pihak ketiga.","Membuka menu Extensions lalu mencari dan menambahkan ekstensi 'Maqueen'.","Langsung menyambungkan kabel USB ke modul sensor ultrasonik HC-SR04."],"x":"Blok khusus Maqueen (motor, line tracking, ultrasonik) ditambahkan lewat menu Extensions di MakeCode."},
+ "en":{"q":"The first step to take in Microsoft MakeCode for micro:bit to be able to program the DFRobot Maqueen robot is...","o":["Replacing the micro:bit board with another type of controller.","Downloading the Line Follower library from a third-party site.","Opening the Extensions menu, then searching for and adding the 'Maqueen' extension.","Directly connecting the USB cable to the HC-SR04 ultrasonic sensor module."],"x":"The special Maqueen blocks (motor, line tracking, ultrasonic) are added through the Extensions menu in MakeCode."}},
+{"t":"o",
+ "id":{"q":"Jelaskan perbedaan fungsi Line Sensor pada Misi Mandalika sebelumnya dibandingkan dengan Misi Uluwatu saat ini!","m":"Pada Misi Mandalika, Line Sensor dipakai untuk mengikuti jalur garis (line following) dan menentukan arah belok robot; sedangkan pada Misi Uluwatu, Line Sensor berfungsi sebagai pembatas arena (boundary/edge detection) agar robot mundur dan berbalik arah saat menyentuh garis hitam tepi."},
+ "en":{"q":"Explain the difference in the function of the Line Sensor in the previous Mandalika Mission compared with the current Uluwatu Mission!","m":"In the Mandalika Mission, the Line Sensor is used to follow the line track (line following) and decide the robot's turning direction; in the Uluwatu Mission, the Line Sensor works as an arena boundary (boundary/edge detection) so the robot reverses and turns around when it touches the black border line."}},
+{"t":"m","ans":[0,1,2],
+ "id":{"q":"Manakah pernyataan yang BENAR mengenai komponen fisik dan pemasangan Golf Picker Bot berdasarkan sumber materi?","o":["Dua buah roda utama Maqueen digerakkan oleh motor DC terpisah.","Modul micro:bit dipasangkan pada slot utama sasis robot DFRobot Maqueen V4.","Sensor Ultrasonik HC-SR04 dipasang di bagian depan robot menghadap ke arah depan.","Sensor ultrasonik dipasang menghadap ke bawah lantai arena."],"x":"Maqueen memiliki dua motor DC terpisah, slot micro:bit di papan utama, dan HC-SR04 menghadap ke depan (bukan ke bawah)."},
+ "en":{"q":"Which statements are TRUE about the physical components and assembly of the Golf Picker Bot based on the source material?","o":["The two main wheels of the Maqueen are driven by separate DC motors.","The micro:bit module is attached to the main slot of the DFRobot Maqueen V4 robot chassis.","The HC-SR04 Ultrasonic Sensor is mounted at the front of the robot facing forward.","The ultrasonic sensor is mounted facing down toward the arena floor."],"x":"The Maqueen has two separate DC motors, a micro:bit slot on the main board, and the HC-SR04 faces forward (not downward)."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=(lang==="id"?"Misi Uluwatu: Golf Picker Bot":"Uluwatu Mission: Golf Picker Bot")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+  if(q.img){var im=h("img","qimg");im.src=q.img;im.alt=d.q;card.appendChild(im)}
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+/* Salin link */
+var copyBtn=$("b-copy"),copyTimer;
+function copyDone(){copyBtn.textContent=L("copied");clearTimeout(copyTimer);copyTimer=setTimeout(function(){copyBtn.textContent="Salin link"},1800)}
+function copyFallback(){var t=document.createElement("textarea");t.value=location.href;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t);copyDone()}
+copyBtn.addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(copyDone,copyFallback)}
+  else copyFallback();
+});
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

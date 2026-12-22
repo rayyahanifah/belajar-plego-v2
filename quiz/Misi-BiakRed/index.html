@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Biak Red · Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAF6;--surface:#fff;--ink:#18223F;--muted:#4A5163;--line:#E3E6EE;--chip:#EEF1F7;--gold:#E8B730;--gold-ink:#8A6A0F;--ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel:#FFF6DA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--line:#2C3A60;--chip:#26345A;--gold-ink:#E8B730;--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel:#3A3320;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--line:#2C3A60;--chip:#26345A;--gold-ink:#E8B730;--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel:#3A3320;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar{height:10px;background:linear-gradient(90deg,#E8B730 220px,#18223F 220px)}
+main{flex:1;width:100%;max-width:800px;margin:0 auto;padding:64px 20px 44px;display:flex;flex-direction:column;gap:18px}
+header{text-align:center}
+.eye{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink)}
+h1{margin:8px 0;font-size:clamp(30px,6vw,44px);line-height:1.1}
+.sub{color:var(--muted)}
+button,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer;font-weight:700}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sw{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px}
+.pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#18223F}
+.meta{display:flex;justify-content:space-between;font-weight:700}
+.track{height:8px;border-radius:9px;background:var(--line)}
+.track i{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:12px}
+.q{margin:0;font-size:clamp(20px,4vw,26px)}
+.opt,.fb,textarea,pre{border:2px solid transparent;border-radius:16px;padding:14px 16px;background:var(--chip);margin:0}
+.opt{display:flex;gap:12px;text-align:left;font-weight:500}
+.opt b{flex:none;width:26px}
+.opt small{display:block;font-weight:700;margin-top:4px}
+.sel{border-color:var(--gold);background:var(--sel)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.miss{border:2px dashed var(--ok)}
+pre{white-space:pre-wrap;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.btn{min-height:52px;padding:0 24px;border-radius:14px;border:1.5px solid var(--ink);background:var(--surface)}
+.gold{background:#E8B730;border-color:#E8B730;color:#18223F}
+.btn:disabled{opacity:.4}
+.score{font-size:72px;font-weight:800;text-align:center}
+.top{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:14px;display:flex;gap:8px}
+.top a,.top button{font-size:14px;padding:6px 14px;text-decoration:none;color:var(--ink);font-weight:700}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF}
+footer strong{font-size:30px;color:#fff;line-height:1}
+footer strong span{color:#E8B730}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar"></div>
+<main>
+<header><div class="eye">PLEGO INNOVATION CLASS · QUIZ</div><h1 id="title"></h1><div class="sub" id="sub"></div></header>
+<div class="sw"><button class="pill" data-lang="id">Indonesia</button><button class="pill" data-lang="en">English</button></div>
+<div id="app"></div>
+</main>
+<footer><div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div><strong><span>●</span> plego</strong></footer>
+</div>
+<script>
+const UI={
+id:{title:"Misi Biak Red",sub:"Pilih jawabanmu, lalu periksa",q:"Soal",one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",check:"Periksa jawaban",prev:"← Sebelumnya",next:"Berikutnya →",finish:"Selesai",right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",ok:"✓ Benar",no:"✗ Salah",miss:"Jawaban yang benar",why:"Penjelasan",model:"Contoh jawaban",teacher:"Soal uraian dinilai oleh guru atau orang tua.",result:"Skormu (soal pilihan)",again:"Ulangi kuis",flip:"Lihat jawaban",hide:"Lihat soal",back:"← Daftar misi",copy:"Salin link",copied:"Tersalin!",fail:"Salin dari bilah alamat"},
+en:{title:"Biak Red Mission",sub:"Choose your answers, then check them",q:"Question",one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",check:"Check answer",prev:"← Previous",next:"Next →",finish:"Finish",right:"Correct!",wrong:"Wrong.",part:"Partly correct",ok:"✓ Correct",no:"✗ Wrong",miss:"Correct answer",why:"Why",model:"Sample answer",teacher:"Open questions are reviewed by a teacher or parent.",result:"Your score (choice questions)",again:"Try again",flip:"Show answer",hide:"Show question",back:"← Mission list",copy:"Copy link",copied:"Copied!",fail:"Copy from address bar"}};
+// [id, en]; a = indeks kunci; tanpa a = isian (m = jawaban acuan)
+const Q=[
+{a:[2],id:["Mengapa seorang inovator cilik disarankan untuk mencoba dan menguji berbagai kombinasi komponen input dan output sebelum menentukan pilihan akhir?",["Mencoba komponen input dan output dilakukan hanya untuk mengisi waktu sebelum tahap pembuatan prototipe.","Pengujian awal dilakukan untuk menggantikan tahap pemrograman agar robot dapat berfungsi secara otomatis.","Eksperimen membantu membandingkan hasil kerja komponen sehingga dapat dipilih yang paling sesuai dengan kebutuhan cerita atau masalah.","Mencoba berbagai komponen bertujuan untuk memastikan seluruh komponen yang tersedia terpakai dalam satu proyek."],"Eksperimen awal membantu membandingkan efektivitas komponen input/output agar solusi yang dipilih benar-benar sesuai kebutuhan misi."],en:["Why should a young innovator try and test different input and output combinations before making a final choice?",["Trying components is only done to fill time before building the prototype.","Early testing replaces programming so the robot can work automatically.","Experiments help compare how components perform, so the one that best fits the story or problem can be chosen.","Trying many components makes sure every available part is used in one project."],"Early experiments help compare input/output components so the chosen solution really fits the mission’s needs."]},
+{a:[0,1,2],id:["Dalam tahap merancang wadah atau 'rumah' untuk inovasi cilik, langkah-langkah apa saja yang harus dilakukan oleh tim pengembang?",["Memprediksi dan menentukan bentuk wadah yang paling cocok dengan cerita atau permasalahan.","Buat prototipe fisik dari rancangan wadah tersebut.","Tunjukkan hasil prototipe kepada teman-teman untuk mengonfirmasi apakah sesuai dengan bayangan awal.","Membeli wadah pabrikan yang sudah jadi tanpa melakukan perancangan bentuk sendiri."],"Proses desain wadah meliputi perencanaan bentuk sesuai cerita, pembuatan prototipe fisik, dan validasi/umpan balik bersama tim."],en:["When designing a case or ‘house’ for an innovation, which steps should the team take?",["Predict and decide on the case shape that best fits the story or problem.","Build a physical prototype of the case design.","Show the prototype to friends to confirm it matches the original idea.","Buy a ready-made factory case without designing a shape."],"Case design includes planning a shape that fits the story, building a physical prototype, and getting feedback."]},
+{a:[1],code:1,id:["Perhatikan blok kode pemrograman micro:bit berikut. Apa urutan aksi yang terjadi ketika tombol A pada micro:bit ditekan?",["Layar micro:bit akan menampilkan teks 'Innovator Cilik!' terlebih dahulu, baru kemudian menampilkan ikon hati.","Layar micro:bit akan menampilkan ikon hati terlebih dahulu, kemudian dilanjutkan dengan menampilkan teks 'Innovator Cilik!'.","Tombol A akan otomatis tertekan secara berulang ketika teks 'Innovator Cilik!' selesai ditampilkan.","Ikon hati dan teks 'Innovator Cilik!' akan ditampilkan secara bersamaan menumpuk pada layar LED micro:bit."],"Di dalam blok on button A pressed, instruksi dijalankan berurutan dari atas ke bawah: show icon (hati) lalu show string ('Innovator Cilik!')."],en:["Look at the micro:bit code blocks. What happens, in order, when button A is pressed?",["The screen shows the text 'Innovator Cilik!' first, then a heart icon.","The screen shows a heart icon first, then the text 'Innovator Cilik!'.","Button A is pressed again automatically after the text finishes.","The heart and the text appear at the same time on top of each other."],"Inside on button A pressed, instructions run from top to bottom: show icon (heart), then show string ('Innovator Cilik!')."]},
+{id:["Jelaskan apa yang dimaksud dengan 'Tantangan Inovator' dalam proses pengembangan karya teknologi cilik!","Tantangan Inovator adalah tugas atau permasalahan kontekstual yang mendorong siswa merancang, merakit, memprogram, dan menguji solusi teknologi secara kreatif dan mandiri sesuai batasan atau cerita misi.","Fokusnya pada pemecahan masalah nyata melalui eksperimen, iterasi, dan perancangan prototipe."],en:["Explain what an ‘Innovator Challenge’ means when developing a technology project.","An Innovator Challenge is a real-context task or problem that pushes students to design, build, program, and test a technology solution creatively and independently, within the mission’s limits or story.","The focus is solving real problems through experiments, iteration, and prototyping."]},
+{a:[0],id:["Dalam sirkuit mikrokontroler seperti micro:bit, modul berlabel 'LED' dikategorikan sebagai komponen output. Apa fungsi utama komponen ini?",["Mengubah sinyal listrik dari mikroprosesor menjadi indikator visual berupa cahaya.","Mendeteksi tingkat pencahayaan di lingkungan sekitar dan mengirim data ke micro:bit.","Menyimpan perintah program MakeCode agar tidak hilang saat listrik dipadamkan.","Menyuplai daya listrik utama ke seluruh sirkuit modul penggerak."],"LED adalah keluaran visual yang menyala sebagai respons atas sinyal kontrol dari mikrokontroler."],en:["In a micro:bit circuit, the ‘LED’ module is an output component. What is its main function?",["It turns electrical signals from the microprocessor into visible light.","It detects the surrounding light level and sends data to the micro:bit.","It stores the MakeCode program so it is not lost when power is off.","It supplies the main power to the whole drive module circuit."],"An LED is a visual output that lights up in response to a control signal from the microcontroller."]},
+{a:[0],id:["Mengapa komponen motor penggerak diklasifikasikan sebagai komponen output dalam rancangan sirkuit robotik?",["Karena motor menerima sinyal perintah dari mikroprosesor untuk menghasilkan gerakan mekanis.","Karena motor menghasilkan daya listrik untuk menyalakan modul LED.","Karena motor merupakan komponen utama penyusun kode algoritma pada MakeCode.","Karena motor bertindak membaca hambatan jalan dan rintangan di depan robot."],"Komponen output menerima perintah/daya dari sistem untuk menghasilkan efek fisik—pada motor berupa gerak mekanis."],en:["Why is a drive motor classified as an output component in a robotics circuit?",["Because it receives a command from the microprocessor and produces mechanical motion.","Because it generates electricity to light the LED module.","Because it is the main part that builds the algorithm code in MakeCode.","Because it reads obstacles in front of the robot."],"Output components receive commands or power and produce a physical effect; for a motor, that is movement."]},
+{a:[1,2,3],id:["Ciri-ciri apa saja yang menunjukkan bahwa seorang inovator cilik telah berhasil bekerja secara mandiri dalam tantangan 'Mission Biak'?",["Menunggu instruktur merangkaikan seluruh kabel sirkuit sebelum menjalankan program.","Berani mencoba ide baru dan memvalidasi cara kerjanya secara mandiri.","Merancang, membuat, dan menguji inovasi secara independen hingga menemukan solusi.","Mampu memilih kombinasi komponen yang sesuai dengan masalah nyata tanpa dipandu langkah demi langkah."],"Kemandirian tampak dari inisiatif mencoba ide, merakit/menguji sendiri, dan memilih komponen yang relevan tanpa bergantung penuh pada instruktur."],en:["Which signs show a young innovator has worked independently in the ‘Mission Biak’ challenge?",["Waiting for the instructor to connect all the cables before running the program.","Daring to try new ideas and checking how they work on their own.","Designing, building, and testing independently until a solution is found.","Choosing components that fit a real problem without step-by-step guidance."],"Independence shows in trying ideas, building and testing, and choosing relevant components without relying fully on the instructor."]},
+{id:["Mengapa diskusi reflektif mengenai alasan pemilihan kombinasi komponen penting dilakukan oleh inovator cilik setelah menyelesaikan karya?","Diskusi reflektif membantu siswa mengevaluasi kelebihan dan kekurangan keputusan desain, memperkuat pemahaman konsep input-proses-output, serta belajar memperbaiki atau mengembangkan karya pada iterasi berikutnya.","Refleksi mengubah pengalaman praktik menjadi pembelajaran terstruktur dan dasar peningkatan proyek."],en:["Why is it important to discuss the reasons for choosing components after finishing a project?","Reflection helps students judge the strengths and weaknesses of design decisions, understand input-process-output better, and learn how to improve the next version.","Reflection turns hands-on experience into structured learning and a basis for improvement."]},
+{a:[1],id:["Pada tahap awal inovasi, tim membuat prototipe fisik dari kardus atau bahan sederhana. Apa fungsi utama prototipe ini?",["Sebagai produk akhir yang akan langsung diproduksi secara massal tanpa perubahan.","Untuk menguji dan melihat apakah bentuk rancangan sesuai dengan bayangan serta kebutuhan fungsi sirkuit.","Untuk menggantikan fungsi papan micro:bit sehingga tidak memerlukan pemrograman.","Untuk membuktikan bahwa komponen elektronik tidak memerlukan pelindung atau wadah fisik."],"Prototipe murah/sederhana dipakai untuk memvalidasi ukuran, tata letak, dan kecocokan fungsi sebelum finalisasi."],en:["Early on, the team builds a prototype from cardboard or simple materials. What is its main purpose?",["A final product to be mass-produced without changes.","To test whether the design matches the idea and the circuit’s needs.","To replace the micro:bit so no programming is needed.","To prove electronic parts need no protection or case."],"A cheap, simple prototype checks size, layout, and function before finalizing."]},
+{a:[0,2,3],id:["Berdasarkan kerangka Future Skills dalam program inovasi cilik, kompetensi mendasar apa saja yang diasah saat siswa menyelesaikan tantangan proyek berbasis micro:bit?",["Problem Solving (Pemecahan Masalah)","Penghafalan Teori Tanpa Uji Coba Praktis","Berpikir Sistematis","Literasi Dasar Teknologi"],"Proyek berbasis micro:bit melatih pemecahan masalah, alur berpikir sistematis, dan literasi teknologi, bukan sekadar hafalan teori."],en:["Under the Future Skills framework, which core skills grow when students complete micro:bit project challenges?",["Problem solving","Memorizing theory without hands-on testing","Systematic thinking","Basic technology literacy"],"micro:bit projects train problem solving, systematic thinking, and technology literacy, not just memorization."]},
+{a:[1],id:["Sebuah tim mendapati bahwa indikator output tidak merespons ketika tombol input ditekan. Langkah evaluasi awal manakah yang paling tepat dan sistematis?",["Menghapus seluruh program dan membatalkan proyek yang sedang dibuat.","Memeriksa kebenaran sambungan port fisik komponen dan meneliti logika blok kode pemicu pada program.","Membuang seluruh komponen dan menggantinya dengan perangkat keras yang baru.","Mengubah desain wadah prototipe kardus menjadi lebih besar tanpa mengecek sirkuit."],"Troubleshooting sistematis dimulai dari pengecekan koneksi fisik/port dan verifikasi logika program pemicu sebelum mengganti perangkat."],en:["The output does not respond when the input button is pressed. What is the best first step?",["Delete the whole program and cancel the project.","Check the physical port connections and the trigger logic in the code blocks.","Throw away all components and buy new hardware.","Make the cardboard case bigger without checking the circuit."],"Systematic troubleshooting starts with checking connections and program logic before replacing hardware."]},
+{id:["Bagaimana penggunaan Kartu Tantangan (Challenge Cards) membantu mengarahkan inovator cilik dalam merancang solusi teknologi yang relevan?","Kartu Tantangan memberikan skenario, batasan masalah, dan kriteria tujuan yang jelas sehingga ide siswa tetap terarah pada kebutuhan nyata, sekaligus memicu kreativitas dalam memilih komponen dan fitur yang tepat.","Kerangka tantangan menjaga eksplorasi tetap fokus pada masalah yang ingin diselesaikan."],en:["How do Challenge Cards help young innovators design relevant technology solutions?","Challenge Cards give a scenario, problem limits, and clear goals, keeping ideas focused on real needs while sparking creativity in choosing components and features.","The challenge framework keeps exploration focused on the problem to solve."]}
+];
+let lang="id",mode="quiz",pos=0,sel,txt,done,flip=false,end=false;
+try{if(localStorage.getItem("plego-lang")==="en")lang="en"}catch(e){}
+const reset=()=>{sel=Q.map(()=>[]);txt=Q.map(()=>"");done=Q.map(()=>false);pos=0;end=false};
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const same=i=>[...sel[i]].sort().join()===Q[i].a.join();
+function btn(parent,cls,text,fn,off){const b=el("button",cls,text);b.type="button";b.disabled=!!off;b.onclick=fn;parent.append(b);return b}
+function go(n){pos=n;flip=false;render();scrollTo(0,0)}
+function render(){
+ const T=UI[lang];document.documentElement.lang=lang;document.title=T.title+" · Quiz";
+ $("#title").textContent=T.title;$("#sub").textContent=T.sub;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ const back=$("#back"),copy=$("#copy");if(back){back.textContent=T.back;copy.textContent=T.copy}
+ const app=$("#app");app.textContent="";
+ const card=el("div","card"),acts=el("div","acts");
+ if(end&&mode==="quiz"){
+  const ids=Q.map((q,i)=>i).filter(i=>Q[i].a);
+  card.append(el("div","eye",T.result),el("div","score",ids.filter(same).length+" / "+ids.length));
+  Q.forEach((q,i)=>btn(card,"opt"+(q.a?(same(i)?" ok":" bad"):""),(i+1)+". "+q[lang][0],()=>{end=false;go(i)}));
+  btn(acts,"btn gold",T.again,()=>{reset();go(0)});app.append(card,acts);acts.style.marginTop="18px";return;
+ }
+ const q=Q[pos],d=q[lang],open=!q.a,multi=!open&&q.a.length>1,lock=mode==="quiz"&&done[pos];
+ const meta=el("div","meta");meta.append(el("span",null,T.q),el("span",null,(pos+1)+" / "+Q.length));
+ const track=el("div","track"),fill=el("i");fill.style.width=(pos+1)/Q.length*100+"%";track.append(fill);
+ card.append(el("div","eye",T.q+" "+(pos+1)+" · "+(open?T.open:multi?T.multi:T.one)),el("h2","q",d[0]));
+ if(q.code)card.append(el("pre",null,"on button A pressed\n    show icon ♥\n    show string \"Innovator Cilik!\""));
+ const why=(cls,title,lines)=>{const f=el("div","fb "+cls);f.append(el("strong",null,title));lines.forEach(t=>f.append(el("div",null,t)));card.append(f)};
+ if(mode==="card"){
+  if(flip){const ans=open?[d[1]]:q.a.map(i=>"✓ "+d[1][i]);why("ok",T.miss,ans);why("",T.why,[d[2]])}
+  btn(acts,"btn gold",flip?T.hide:T.flip,()=>{flip=!flip;render()});
+ }else if(open){
+  const ta=el("textarea");ta.value=txt[pos];ta.maxLength=500;ta.disabled=lock;ta.setAttribute("aria-label",d[0]);
+  ta.oninput=()=>{txt[pos]=ta.value;$("#chk").disabled=!ta.value.trim()};card.append(ta);
+  if(lock){why("",T.model,[d[1],T.teacher]);why("",T.why,[d[2]])}
+ }else{
+  d[1].forEach((text,i)=>{
+   const on=sel[pos].includes(i),right=q.a.includes(i);
+   const state=lock?(on&&right?"ok":on?"bad":right?"miss":""):on?"sel":"";
+   const b=btn(card,"opt "+state,null,()=>{sel[pos]=multi?(on?sel[pos].filter(k=>k!==i):[...sel[pos],i]):[i];render()},lock);
+   b.setAttribute("aria-pressed",on);
+   const span=el("span",null,text);
+   if(lock&&state)span.append(el("small",null,state==="miss"?T.miss:state==="ok"?T.ok:T.no));
+   b.append(el("b",null,"ABCD"[i]),span);
+  });
+  if(lock){const good=same(pos),hit=sel[pos].filter(k=>q.a.includes(k)).length;
+   why(good?"ok":"bad",good?T.right:multi&&hit?T.part+" ("+hit+"/"+q.a.length+")":T.wrong,[T.why+":",d[2]])}
+ }
+ btn(acts,"btn",T.prev,()=>go(pos-1),!pos);
+ if(mode==="quiz"&&!lock)btn(acts,"btn gold",T.check,()=>{done[pos]=true;render()},open?!txt[pos].trim():!sel[pos].length).id="chk";
+ const last=pos===Q.length-1;
+ btn(acts,"btn",last&&mode==="quiz"?T.finish:T.next,()=>{if(last){end=true;render();scrollTo(0,0)}else go(pos+1)},mode==="quiz"?!lock:last);
+ app.append(meta,track,card,acts);[track,card,acts].forEach(e=>e.style.marginTop="14px");
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("plego-lang",lang)}catch(e){}render()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;flip=false;render()});
+reset();render();
+// Tombol cadangan bila tutor-tools.js tidak menambahkannya
+addEventListener("load",()=>{
+ if([...document.querySelectorAll("a,button")].some(e=>/Daftar misi|Salin link/.test(e.textContent)))return;
+ const nav=el("div","top"),a=el("a","pill");a.id="back";a.href="../";nav.append(a);
+ const c=btn(nav,"pill",null,()=>{const T=UI[lang];Promise.resolve().then(()=>navigator.clipboard.writeText(location.href)).then(()=>c.textContent=T.copied,()=>c.textContent=T.fail)});c.id="copy";
+ document.body.append(nav);render();
+});
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Flashcard PLEGO Innovation Class: Misi Sumbawa – Firefighter Drone">
+<title>Misi Sumbawa: Firefighter Drone · PLEGO Flashcards</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --bg-bar:#e9ecf5; --surface:#ffffff; --surface-2:#eef1f9;
+    --text:#0f1730; --muted:#5a6483; --line:#d3d9ea;
+    --accent:#e8b22a; --accent-ink:#1a1a1a; --card-shadow:0 18px 40px rgba(20,30,70,.12);
+    --footer:#e9ecf5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+      --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+      --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+      --footer:#16213f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+    --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+    --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+    --footer:#16213f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{height:10px;background:var(--bg-bar);position:relative}
+  .topbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .3s ease}
+  main{flex:1;width:100%;max-width:740px;margin:0 auto;padding:30px 20px 40px}
+  header{text-align:center}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+  .sub{color:var(--muted);font-size:16px}
+  .lang{
+    display:inline-flex;margin-top:20px;padding:3px;border:1.5px solid var(--text);
+    border-radius:999px;gap:2px;background:transparent
+  }
+  .lang button{
+    border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:14px;
+    padding:9px 20px;border-radius:999px;cursor:pointer
+  }
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .progress{margin-top:26px}
+  .progress .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress .lbl{font-size:12.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .progress .count{font-weight:800;font-size:17px}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+  .stage{perspective:1400px;margin-top:20px}
+  .card{
+    position:relative;width:100%;min-height:360px;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    border-radius:28px;outline-offset:4px
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--card-shadow);padding:32px;display:flex;flex-direction:column
+  }
+  .face.back{transform:rotateY(180deg)}
+  .tag{display:flex;justify-content:space-between;align-items:center}
+  .tag span{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .tag .ico{
+    width:36px;height:36px;border-radius:10px;background:var(--surface-2);
+    display:grid;place-items:center
+  }
+  .tag .ico svg{width:18px;height:18px}
+  .text{
+    flex:1;display:flex;align-items:center;
+    font-size:clamp(21px,4.2vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.01em;
+    padding:18px 0
+  }
+  .face.back .text{font-weight:700}
+  .hint{color:var(--muted);font-size:14.5px;font-weight:600}
+  .controls{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .controls button,.extras button{
+    font:inherit;font-weight:700;font-size:16px;border-radius:14px;cursor:pointer;
+    padding:15px 24px;border:1px solid var(--line);background:var(--surface);color:var(--text)
+  }
+  .controls .flip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:15px 34px}
+  .controls .next{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .controls button:disabled{opacity:.4;cursor:not-allowed}
+  .extras{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .extras button{font-size:14px;padding:11px 18px;background:var(--surface-2);color:var(--muted);border-radius:12px}
+  button:focus-visible,.card:focus-visible{outline:3px solid var(--accent)}
+  footer{
+    background:var(--footer);padding:20px 28px;display:flex;justify-content:space-between;
+    align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)
+  }
+  .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:800;font-size:28px;letter-spacing:-.02em}
+  .brand .dot{
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:16px;font-weight:800
+  }
+  @media (max-width:520px){
+    .face{padding:24px}
+    .card{min-height:400px}
+    .controls button{padding:13px 16px;font-size:15px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,.bar i,.topbar i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><i id="topfill"></i></div>
+
+<main>
+  <header>
+    <div class="eyebrow">PLEGO Innovation Class · Flashcards</div>
+    <h1 id="title">Misi Sumbawa: Firefighter Drone</h1>
+    <p class="sub" id="subtitle">Sumbawa · Ketuk kartu untuk melihat jawaban</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-id" aria-pressed="true">Indonesia</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="progress" aria-live="polite">
+    <div class="row"><span class="lbl" id="lbl-card">Kartu</span><span class="count" id="count">1 / 1</span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </section>
+
+  <div class="stage">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard">
+      <div class="face front">
+        <div class="tag"><span id="qtag">Pertanyaan 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="qtext"></div>
+        <div class="hint" id="hint-front">Ketuk untuk membalik →</div>
+      </div>
+      <div class="face back">
+        <div class="tag"><span id="atag">Jawaban 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="atext"></div>
+        <div class="hint" id="hint-back">Ketuk untuk membalik →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="prev">← Sebelumnya</button>
+    <button type="button" id="flip" class="flip">Balik</button>
+    <button type="button" id="next" class="next">Berikutnya →</button>
+  </div>
+  <div class="extras">
+    <button type="button" id="shuffle">Acak kartu</button>
+    <button type="button" id="restart">Mulai ulang</button>
+  </div>
+</main>
+
+<footer>
+  <span>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</span>
+  <span class="brand"><span class="dot">p</span>plego</span>
+</footer>
+
+<script>
+/* Misi Sumbawa: Firefighter Drone — micro:bit accelerometer (tilt angle), steering dan trigger. */
+const DECK = [
+  { id:{q:"Kuda liar jenis apa yang hidup dan dilindungi di area savana Sumba Timur?", a:"Kuda Sandalwood."},
+    en:{q:"Which kind of wild horse lives and is protected on the savanna of East Sumba?", a:"The Sandalwood horse."} },
+  { id:{q:"Wilayah di Indonesia yang menjadi lokasi habitat savana bagi tempat tinggal kuda Sandalwood adalah _____ Timur.", a:"Sumba."},
+    en:{q:"The area in Indonesia that is the savanna habitat of the Sandalwood horse is East _____.", a:"Sumba."} },
+  { id:{q:"Apa fungsi utama dari Firefighter Drone dalam Misi Sumbawa?", a:"Menyisir wilayah savana untuk menemukan lokasi titik api dan memadamkan kebakaran."},
+    en:{q:"What is the main job of the Firefighter Drone in the Sumbawa Mission?", a:"To sweep over the savanna to find where the fire spots are and put the fire out."} },
+  { id:{q:"Komponen apa pada papan micro:bit yang berfungsi sebagai tilt sensor (sensor kemiringan)?", a:"Accelerometer."},
+    en:{q:"Which component on the micro:bit board works as the tilt sensor?", a:"The accelerometer."} },
+  { id:{q:"Bagaimana cara kerja sensor accelerometer pada micro:bit saat dimiringkan?", a:"Sensor mendeteksi arah gaya gravitasi bumi saat micro:bit dimiringkan, lalu mengubah posisi tersebut menjadi data nilai angka."},
+    en:{q:"How does the accelerometer on the micro:bit work when it is tilted?", a:"The sensor detects the direction of Earth's gravity when the micro:bit is tilted, then turns that position into number values."} },
+  { id:{q:"Mengapa nilai bacaan tilt angle pada micro:bit dikategorikan sebagai input analog?", a:"Karena nilainya bervariasi secara kontinu berupa rentang angka, bukan sekadar nilai biner tunggal (0 atau 1)."},
+    en:{q:"Why is the tilt angle reading on the micro:bit counted as an analog input?", a:"Because its value changes continuously over a range of numbers, not just a single binary value (0 or 1)."} },
+  { id:{q:"Sebutkan contoh penerapan sensor accelerometer pada perangkat smartphone di kehidupan sehari-hari!", a:"Rotasi layar otomatis (mengubah tampilan dari potret ke lanskap saat gawai dimiringkan)."},
+    en:{q:"Give an example of how an accelerometer is used in a smartphone in everyday life.", a:"Automatic screen rotation (the display changes from portrait to landscape when the phone is tilted)."} },
+  { id:{q:"Apa fungsi utama sensor accelerometer jika dipasang pada drone sungguhan di dunia nyata?", a:"Menjaga keseimbangan dan stabilitas posisi drone saat terbang di udara."},
+    en:{q:"What is the main job of an accelerometer when it is fitted on a real drone?", a:"To keep the drone balanced and stable while it flies in the air."} },
+  { id:{q:"Dalam sistem kendali drone pemadam, apa yang dimaksud dengan steering?", a:"Aksi mengarahkan posisi horizontal drone ke kiri atau ke kanan agar berada tepat di atas titik api."},
+    en:{q:"In the firefighter drone control system, what is steering?", a:"The action of moving the drone's horizontal position left or right so it is right above the fire spot."} },
+  { id:{q:"Gerakan kemiringan micro:bit mana yang digunakan untuk melakukan steering pada drone?", a:"Memiringkan micro:bit ke arah kiri atau ke kanan."},
+    en:{q:"Which micro:bit tilt movement is used to steer the drone?", a:"Tilting the micro:bit to the left or to the right."} },
+  { id:{q:"Dalam konteks kendali micro:bit, apa yang dimaksud dengan trigger?", a:"Aksi pemicu yang hanya terjadi sekali saat kondisi syarat kemiringan tertentu terpenuhi (seperti menjatuhkan air)."},
+    en:{q:"In micro:bit control, what is a trigger?", a:"An action that happens only once when a certain tilt condition is met (like dropping water)."} },
+  { id:{q:"Gerakan kemiringan micro:bit mana yang berfungsi sebagai trigger untuk menjatuhkan air?", a:"Memiringkan micro:bit ke arah depan atau belakang."},
+    en:{q:"Which micro:bit tilt movement works as the trigger to drop water?", a:"Tilting the micro:bit forward or backward."} },
+  { id:{q:"Mengapa aksi steering dan trigger tidak boleh digabungkan ke dalam satu gerakan kemiringan (tilt) yang sama?", a:"Agar air tidak sengaja terjatuh saat pengguna sedang memindahkan atau mengarahkan posisi horizontal drone."},
+    en:{q:"Why must steering and trigger not be combined into the same tilt movement?", a:"So water is not dropped by accident while the user is moving or aiming the drone horizontally."} },
+  { id:{q:"Berdasarkan diagram skema kendali berikut, gerakan apa yang memicu pemicu (trigger) pelepasan air dari drone? (Diagram aturan kontrol micro:bit untuk mengarahkan drone dan menjatuhkan air)", a:"Memiringkan micro:bit ke arah depan."},
+    en:{q:"Based on this control scheme diagram, which movement triggers the release of water from the drone? (Diagram of micro:bit control rules for steering the drone and dropping water)", a:"Tilting the micro:bit forward."} },
+  { id:{q:"Perhatikan blok pemrograman Scratch micro:bit berikut. Variabel posisi mana yang nilainya dipengaruhi oleh sudut kemiringan kanan micro:bit? (Blok kode Scratch micro:bit untuk tilt angle right)", a:"Posisi koordinat horizontal x (ditentukan oleh persamaan set x to 2 × tilt angle right)."},
+    en:{q:"Look at this micro:bit Scratch block. Which position variable is affected by the micro:bit's right tilt angle? (Scratch code block for tilt angle right)", a:"The horizontal coordinate x (set by the equation set x to 2 × tilt angle right)."} },
+  { id:{q:"Pada rumus Scratch ‘set x to 2 × tilt angle right’, apa tujuan perkalian nilai tilt angle dengan angka 2?", a:"Mengatur tingkat sensitivitas pergerakan drone agar merespons perubahan sudut kemiringan secara lebih cepat."},
+    en:{q:"In the Scratch formula ‘set x to 2 × tilt angle right’, why is the tilt angle multiplied by 2?", a:"To set how sensitive the drone's movement is, so it reacts faster to changes in the tilt angle."} },
+  { id:{q:"Papan pengontrol micro:bit berikut memiliki sensor accelerometer bawaan. Apa nama istilah untuk nilai besaran sudut kemiringan yang dibaca oleh sensor tersebut? (Foto papan pengontrol micro:bit)", a:"Tilt angle."},
+    en:{q:"This micro:bit controller board has a built-in accelerometer. What is the term for the tilt angle value that the sensor reads? (Photo of the micro:bit controller board)", a:"Tilt angle."} },
+  { id:{q:"Perbedaan mendasar antara aksi steering dan trigger terletak pada sifat responsnya; steering bersifat _____ sedangkan trigger bersifat diskrit (aksi tunggal).", a:"Kontinu (berkelanjutan seiring besarnya kemiringan)."},
+    en:{q:"The basic difference between steering and trigger is how they respond: steering is _____ while a trigger is discrete (a single action).", a:"Continuous (it keeps changing with how far you tilt)."} },
+  { id:{q:"Dalam pemrograman Scratch micro:bit, blok input apa yang digunakan untuk mengukur sudut kemiringan ke arah kanan secara langsung?", a:"‘tilt angle right’."},
+    en:{q:"In micro:bit Scratch programming, which input block measures the tilt angle to the right directly?", a:"‘tilt angle right’."} },
+  { id:{q:"Mengapa penggunaan drone pemadam kebakaran lebih efektif dalam menangani titik api di savana Sumbawa dibanding armada darat?", a:"Drone dapat bergerak cepat melintasi savana yang luas dan sulit dijangkau untuk mendeteksi serta memadamkan titik api awal sebelum meluas."},
+    en:{q:"Why is a firefighter drone more effective at handling fire spots on the Sumbawa savanna than ground vehicles?", a:"A drone can move fast across the wide, hard-to-reach savanna to find and put out the first fire spots before they spread."} }
+];
+
+const I18N = {
+  id:{ title:"Misi Sumbawa: Firefighter Drone", sub:"Sumbawa · Ketuk kartu untuk melihat jawaban",
+       card:"Kartu", q:"Pertanyaan", a:"Jawaban", hint:"Ketuk untuk membalik →",
+       prev:"← Sebelumnya", flip:"Balik", next:"Berikutnya →", shuffle:"Acak kartu", restart:"Mulai ulang", htmlLang:"id" },
+  en:{ title:"Sumbawa Mission: Firefighter Drone", sub:"Sumbawa · Tap the card to see the answer",
+       card:"Card", q:"Question", a:"Answer", hint:"Tap to flip →",
+       prev:"← Previous", flip:"Flip", next:"Next →", shuffle:"Shuffle", restart:"Restart", htmlLang:"en" }
+};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+let order = DECK.map((_,i)=>i);
+let idx = 0, flipped = false, lang = "id", timer = null;
+
+try { const s = localStorage.getItem("plego-lang"); if (s === "en" || s === "id") lang = s; } catch(e){}
+
+/* jalankan fungsi setelah jeda singkat (agar kartu berbalik ke depan dulu sebelum teks diganti) */
+function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms); }
+
+function render(){
+  const t = I18N[lang], c = DECK[order[idx]][lang], n = order.length;
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.title + " · PLEGO Flashcards";
+  $("title").textContent = t.title;
+  $("subtitle").textContent = t.sub;
+  $("lbl-card").textContent = t.card;
+  $("count").textContent = (idx+1) + " / " + n;
+  const pct = ((idx+1)/n*100) + "%";
+  $("fill").style.width = pct; $("topfill").style.width = pct;
+  $("qtag").textContent = t.q + " " + pad(idx+1);
+  $("atag").textContent = t.a + " " + pad(idx+1);
+  $("qtext").textContent = c.q;
+  $("atext").textContent = c.a;
+  $("hint-front").textContent = t.hint;
+  $("hint-back").textContent = t.hint;
+  $("prev").textContent = t.prev;
+  $("flip").textContent = t.flip;
+  $("next").textContent = t.next;
+  $("shuffle").textContent = t.shuffle;
+  $("restart").textContent = t.restart;
+  $("prev").disabled = idx === 0;
+  $("next").disabled = idx === n-1;
+  $("card").classList.toggle("flipped", flipped);
+  $("btn-id").setAttribute("aria-pressed", lang==="id");
+  $("btn-en").setAttribute("aria-pressed", lang==="en");
+}
+
+function flip(){ flipped = !flipped; $("card").classList.toggle("flipped", flipped); }
+
+function go(d){
+  const j = idx + d;
+  if (j < 0 || j >= order.length) return;
+  if (flipped){
+    flipped = false; $("card").classList.remove("flipped");
+    later(()=>{ idx = j; render(); }, 280);
+  } else { idx = j; render(); }
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem("plego-lang", l); } catch(e){}
+  render();
+}
+
+function shuffle(){
+  for (let i = order.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  idx = 0; flipped = false; render();
+}
+
+function restart(){
+  order = DECK.map((_,i)=>i);
+  idx = 0; flipped = false; render();
+}
+
+$("card").addEventListener("click", flip);
+$("flip").addEventListener("click", flip);
+$("prev").addEventListener("click", ()=>go(-1));
+$("next").addEventListener("click", ()=>go(1));
+$("shuffle").addEventListener("click", shuffle);
+$("restart").addEventListener("click", restart);
+$("btn-id").addEventListener("click", ()=>setLang("id"));
+$("btn-en").addEventListener("click", ()=>setLang("en"));
+
+document.addEventListener("keydown", e=>{
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowRight"){ go(1); }
+  else if (k === "ArrowLeft"){ go(-1); }
+  else if (k === " " || k === "Enter" || k === "ArrowUp" || k === "ArrowDown"){
+    if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "flip") return;
+    e.preventDefault(); flip();
+  }
+  else if (k === "s" || k === "S"){ shuffle(); }
+  else if (k === "r" || k === "R"){ restart(); }
+  else if (k === "i" || k === "I"){ setLang("id"); }
+  else if (k === "e" || k === "E"){ setLang("en"); }
+});
+
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

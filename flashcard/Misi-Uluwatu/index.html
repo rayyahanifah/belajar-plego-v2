@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Flashcard PLEGO Innovation Class: Misi Uluwatu – Golf Picker Bot">
+<title>Misi Uluwatu: Golf Picker Bot · PLEGO Flashcards</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --bg-bar:#e9ecf5; --surface:#ffffff; --surface-2:#eef1f9;
+    --text:#0f1730; --muted:#5a6483; --line:#d3d9ea;
+    --accent:#e8b22a; --accent-ink:#1a1a1a; --card-shadow:0 18px 40px rgba(20,30,70,.12);
+    --footer:#e9ecf5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+      --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+      --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+      --footer:#16213f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+    --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+    --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+    --footer:#16213f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{height:10px;background:var(--bg-bar);position:relative}
+  .topbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .3s ease}
+  main{flex:1;width:100%;max-width:740px;margin:0 auto;padding:30px 20px 40px}
+  header{text-align:center}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+  .sub{color:var(--muted);font-size:16px}
+  .lang{
+    display:inline-flex;margin-top:20px;padding:3px;border:1.5px solid var(--text);
+    border-radius:999px;gap:2px;background:transparent
+  }
+  .lang button{
+    border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:14px;
+    padding:9px 20px;border-radius:999px;cursor:pointer
+  }
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .progress{margin-top:26px}
+  .progress .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress .lbl{font-size:12.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .progress .count{font-weight:800;font-size:17px}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+  .stage{perspective:1400px;margin-top:20px}
+  .card{
+    position:relative;width:100%;min-height:360px;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    border-radius:28px;outline-offset:4px
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--card-shadow);padding:32px;display:flex;flex-direction:column
+  }
+  .face.back{transform:rotateY(180deg)}
+  .tag{display:flex;justify-content:space-between;align-items:center}
+  .tag span{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .tag .ico{
+    width:36px;height:36px;border-radius:10px;background:var(--surface-2);
+    display:grid;place-items:center
+  }
+  .tag .ico svg{width:18px;height:18px}
+  .text{
+    flex:1;display:flex;align-items:center;
+    font-size:clamp(21px,4.2vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.01em;
+    padding:18px 0
+  }
+  .face.back .text{font-weight:700}
+  .hint{color:var(--muted);font-size:14.5px;font-weight:600}
+  .controls{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .controls button,.extras button{
+    font:inherit;font-weight:700;font-size:16px;border-radius:14px;cursor:pointer;
+    padding:15px 24px;border:1px solid var(--line);background:var(--surface);color:var(--text)
+  }
+  .controls .flip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:15px 34px}
+  .controls .next{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .controls button:disabled{opacity:.4;cursor:not-allowed}
+  .extras{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .extras button{font-size:14px;padding:11px 18px;background:var(--surface-2);color:var(--muted);border-radius:12px}
+  button:focus-visible,.card:focus-visible{outline:3px solid var(--accent)}
+  footer{
+    background:var(--footer);padding:20px 28px;display:flex;justify-content:space-between;
+    align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)
+  }
+  .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:800;font-size:28px;letter-spacing:-.02em}
+  .brand .dot{
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:16px;font-weight:800
+  }
+  @media (max-width:520px){
+    .face{padding:24px}
+    .card{min-height:400px}
+    .controls button{padding:13px 16px;font-size:15px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,.bar i,.topbar i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><i id="topfill"></i></div>
+
+<main>
+  <header>
+    <div class="eyebrow">PLEGO Innovation Class · Flashcards</div>
+    <h1 id="title">Misi Uluwatu: Golf Picker Bot</h1>
+    <p class="sub" id="subtitle">Uluwatu · Ketuk kartu untuk melihat jawaban</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-id" aria-pressed="true">Indonesia</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="progress" aria-live="polite">
+    <div class="row"><span class="lbl" id="lbl-card">Kartu</span><span class="count" id="count">1 / 1</span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </section>
+
+  <div class="stage">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard">
+      <div class="face front">
+        <div class="tag"><span id="qtag">Pertanyaan 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="qtext"></div>
+        <div class="hint" id="hint-front">Ketuk untuk membalik →</div>
+      </div>
+      <div class="face back">
+        <div class="tag"><span id="atag">Jawaban 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="atext"></div>
+        <div class="hint" id="hint-back">Ketuk untuk membalik →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="prev">← Sebelumnya</button>
+    <button type="button" id="flip" class="flip">Balik</button>
+    <button type="button" id="next" class="next">Berikutnya →</button>
+  </div>
+  <div class="extras">
+    <button type="button" id="shuffle">Acak kartu</button>
+    <button type="button" id="restart">Mulai ulang</button>
+  </div>
+</main>
+
+<footer>
+  <span>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</span>
+  <span class="brand"><span class="dot">p</span>plego</span>
+</footer>
+
+<script>
+/* Misi Uluwatu: Golf Picker Bot — micro:bit + DFRobot Maqueen, Sensor Ultrasonik, Line Sensor. */
+const DECK = [
+  { id:{q:"Di mana lokasi lapangan golf yang menjadi latar belakang Misi Uluwatu?", a:"Uluwatu, Bali."},
+    en:{q:"Where is the golf course that is the setting of the Uluwatu Mission?", a:"Uluwatu, Bali."} },
+  { id:{q:"Apa masalah utama yang dihadapi petugas pengumpul bola golf di Uluwatu?", a:"Lapangan golf sangat luas dan jumlah bola golf yang tersebar sangat banyak, sehingga melelahkan jika diambil satu per satu secara manual."},
+    en:{q:"What is the main problem faced by the golf ball collectors in Uluwatu?", a:"The golf course is very wide and there are very many golf balls spread out, so picking them up one by one by hand is tiring."} },
+  { id:{q:"Apa fungsi utama dari Golf Picker Bot yang dirancang dalam Misi Uluwatu?", a:"Membersihkan lapangan dengan mendorong bola-bola golf ke luar area secara otomatis agar tidak perlu diambil satu per satu oleh petugas."},
+    en:{q:"What is the main job of the Golf Picker Bot designed in the Uluwatu Mission?", a:"To clear the course by pushing golf balls out of the area automatically, so staff do not need to pick them up one by one."} },
+  { id:{q:"Perangkat robot utama apa yang digunakan untuk membangun Golf Picker Bot?", a:"DFRobot Maqueen yang dipadukan dengan mikrokontroler micro:bit."},
+    en:{q:"Which main robot device is used to build the Golf Picker Bot?", a:"DFRobot Maqueen combined with the micro:bit microcontroller."} },
+  { id:{q:"Apa peran utama dari Sensor Ultrasonik pada Golf Picker Bot?", a:"Berfungsi sebagai “mata” robot untuk mendeteksi keberadaan serta mengukur jarak benda (bola golf) di depannya."},
+    en:{q:"What is the main role of the Ultrasonic Sensor on the Golf Picker Bot?", a:"It works as the robot's “eyes” to detect objects (golf balls) in front of it and measure how far away they are."} },
+  { id:{q:"Apa peran utama dari Line Sensor (sensor garis) pada Golf Picker Bot?", a:"Berfungsi sebagai penjaga batas lapangan agar robot tetap berada di dalam area permainan dan tidak keluar lapangan."},
+    en:{q:"What is the main role of the Line Sensor on the Golf Picker Bot?", a:"It guards the edge of the field so the robot stays inside the play area and does not leave the field."} },
+  { id:{q:"Komponen sensor ini berfungsi untuk mendeteksi keberadaan objek dengan memanfaatkan suara ____. (Modul sensor ultrasonik HC-SR04 dengan dua silinder pemancar dan penerima gelombang)", a:"Ultrasonik."},
+    en:{q:"This sensor component detects objects by using ____ sound. (HC-SR04 ultrasonic sensor module with two cylinders, one for sending and one for receiving waves)", a:"Ultrasonic."} },
+  { id:{q:"Bagaimana dua silinder bagian depan pada Sensor Ultrasonik bekerja mendeteksi objek?", a:"Satu silinder memancarkan/mengirimkan gelombang suara ultrasonik, sedangkan silinder lainnya menerima pantulan gelombang dari benda."},
+    en:{q:"How do the two cylinders on the front of the Ultrasonic Sensor work to detect an object?", a:"One cylinder sends out ultrasonic sound waves, and the other cylinder receives the waves that bounce back from the object."} },
+  { id:{q:"Bagaimanakah Sensor Ultrasonik menghitung jarak benda di depannya?", a:"Sensor menghitung jarak (dalam cm) berdasarkan lama waktu yang dibutuhkan gelombang suara ultrasonik untuk memantul kembali dari benda."},
+    en:{q:"How does the Ultrasonic Sensor work out the distance of an object in front of it?", a:"It works out the distance (in cm) from how long the ultrasonic sound wave takes to bounce back from the object."} },
+  { id:{q:"Berapa batas nilai jarak pembacaan sensor ultrasonik yang menandakan bahwa terdapat bola di depan robot?", a:"Jarak kurang dari 25 cm (0 < jarak < 25 cm)."},
+    en:{q:"What distance reading from the ultrasonic sensor means there is a ball in front of the robot?", a:"A distance of less than 25 cm (0 < distance < 25 cm)."} },
+  { id:{q:"Apa nama platform perangkat lunak berbasis blok yang digunakan untuk memprogram micro:bit?", a:"Microsoft MakeCode untuk micro:bit."},
+    en:{q:"What is the name of the block-based software platform used to program the micro:bit?", a:"Microsoft MakeCode for micro:bit."} },
+  { id:{q:"Bagaimana cara menambahkan blok perintah khusus untuk robot Maqueen pada platform MakeCode?", a:"Buka menu Extensions pada MakeCode, lalu cari dan pilih ekstensi “maqueen”."},
+    en:{q:"How do you add the special command blocks for the Maqueen robot in MakeCode?", a:"Open the Extensions menu in MakeCode, then search for and choose the “maqueen” extension."} },
+  { id:{q:"Pembacaan Line Tracking Sensor yang menghasilkan angka 0 menunjukkan bahwa sensor mendeteksi warna _____.", a:"Hitam (garis batas arena)."},
+    en:{q:"A Line Tracking Sensor reading of 0 means the sensor detects the colour _____.", a:"Black (the edge line of the arena)."} },
+  { id:{q:"Apa yang dilakukan oleh Golf Picker Bot saat Line Sensor mendeteksi garis hitam batas lapangan?", a:"Robot akan bergerak mundur (backward) beberapa saat lalu berputar untuk mengarahkan posisinya kembali ke dalam arena."},
+    en:{q:"What does the Golf Picker Bot do when the Line Sensor detects the black edge line of the field?", a:"The robot moves backward for a moment, then turns to point itself back into the arena."} },
+  { id:{q:"Apa pergerakan Golf Picker Bot ketika tidak ada bola di depannya (jarak ≥ 25 cm) dan belum menyentuh garis batas?", a:"Robot berputar di tempat untuk memindai dan mencari keberadaan bola golf di sekitarnya."},
+    en:{q:"What does the Golf Picker Bot do when there is no ball in front of it (distance ≥ 25 cm) and it has not touched the edge line?", a:"The robot spins on the spot to scan and look for golf balls around it."} },
+  { id:{q:"Apa reaksi pergerakan Golf Picker Bot ketika mendeteksi bola di depannya pada jarak 0 < jarak < 25 cm?", a:"Robot akan bergerak maju (forward) lurus untuk mendorong bola golf ke arah luar arena."},
+    en:{q:"How does the Golf Picker Bot move when it detects a ball in front of it at a distance of 0 < distance < 25 cm?", a:"The robot drives straight forward to push the golf ball out of the arena."} },
+  { id:{q:"Mengapa arena uji coba dibuat berwarna putih dengan garis tepi hitam? (Robot DFRobot Maqueen di tengah arena putih bergaris batas hitam)", a:"Warna putih menjadi area bergerak robot, sedangkan garis melingkar hitam berfungsi sebagai acuan batas arena bagi Line Sensor."},
+    en:{q:"Why is the test arena white with a black edge line? (DFRobot Maqueen in the middle of a white arena with a black boundary line)", a:"The white area is where the robot moves, and the black circular line is the arena boundary for the Line Sensor to follow."} },
+  { id:{q:"Apa perbedaan peran antara Misi Mandalika dan Misi Uluwatu dalam penggunaan Line Sensor?", a:"Pada Misi Mandalika, Line Sensor digunakan untuk mengikuti jalur (line following), sedangkan pada Misi Uluwatu digunakan sebagai penjaga batas lapangan (boundary keeper)."},
+    en:{q:"What is the difference in the Line Sensor's role between the Mandalika Mission and the Uluwatu Mission?", a:"In the Mandalika Mission the Line Sensor is used to follow a track (line following), while in the Uluwatu Mission it is used as a boundary keeper for the field."} },
+  { id:{q:"Mengapa tantangan pembuatan Golf Picker Bot mengharuskan robot bekerja secara otonom?", a:"Agar robot mampu menemukan bola sendiri dan menjaga posisinya tetap di dalam lapangan tanpa perlu selalu dikendalikan oleh manusia."},
+    en:{q:"Why does the Golf Picker Bot challenge require the robot to work on its own (autonomously)?", a:"So the robot can find the balls by itself and stay inside the field without always being controlled by a person."} }
+];
+
+const I18N = {
+  id:{ title:"Misi Uluwatu: Golf Picker Bot", sub:"Uluwatu · Ketuk kartu untuk melihat jawaban",
+       card:"Kartu", q:"Pertanyaan", a:"Jawaban", hint:"Ketuk untuk membalik →",
+       prev:"← Sebelumnya", flip:"Balik", next:"Berikutnya →", shuffle:"Acak kartu", restart:"Mulai ulang", htmlLang:"id" },
+  en:{ title:"Uluwatu Mission: Golf Picker Bot", sub:"Uluwatu · Tap the card to see the answer",
+       card:"Card", q:"Question", a:"Answer", hint:"Tap to flip →",
+       prev:"← Previous", flip:"Flip", next:"Next →", shuffle:"Shuffle", restart:"Restart", htmlLang:"en" }
+};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+let order = DECK.map((_,i)=>i);
+let idx = 0, flipped = false, lang = "id", timer = null;
+
+try { const s = localStorage.getItem("plego-lang"); if (s === "en" || s === "id") lang = s; } catch(e){}
+
+/* jalankan fungsi setelah jeda singkat (agar kartu berbalik ke depan dulu sebelum teks diganti) */
+function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms); }
+
+function render(){
+  const t = I18N[lang], c = DECK[order[idx]][lang], n = order.length;
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.title + " · PLEGO Flashcards";
+  $("title").textContent = t.title;
+  $("subtitle").textContent = t.sub;
+  $("lbl-card").textContent = t.card;
+  $("count").textContent = (idx+1) + " / " + n;
+  const pct = ((idx+1)/n*100) + "%";
+  $("fill").style.width = pct; $("topfill").style.width = pct;
+  $("qtag").textContent = t.q + " " + pad(idx+1);
+  $("atag").textContent = t.a + " " + pad(idx+1);
+  $("qtext").textContent = c.q;
+  $("atext").textContent = c.a;
+  $("hint-front").textContent = t.hint;
+  $("hint-back").textContent = t.hint;
+  $("prev").textContent = t.prev;
+  $("flip").textContent = t.flip;
+  $("next").textContent = t.next;
+  $("shuffle").textContent = t.shuffle;
+  $("restart").textContent = t.restart;
+  $("prev").disabled = idx === 0;
+  $("next").disabled = idx === n-1;
+  $("card").classList.toggle("flipped", flipped);
+  $("btn-id").setAttribute("aria-pressed", lang==="id");
+  $("btn-en").setAttribute("aria-pressed", lang==="en");
+}
+
+function flip(){ flipped = !flipped; $("card").classList.toggle("flipped", flipped); }
+
+function go(d){
+  const j = idx + d;
+  if (j < 0 || j >= order.length) return;
+  if (flipped){
+    flipped = false; $("card").classList.remove("flipped");
+    later(()=>{ idx = j; render(); }, 280);
+  } else { idx = j; render(); }
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem("plego-lang", l); } catch(e){}
+  render();
+}
+
+function shuffle(){
+  for (let i = order.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  idx = 0; flipped = false; render();
+}
+
+function restart(){
+  order = DECK.map((_,i)=>i);
+  idx = 0; flipped = false; render();
+}
+
+$("card").addEventListener("click", flip);
+$("flip").addEventListener("click", flip);
+$("prev").addEventListener("click", ()=>go(-1));
+$("next").addEventListener("click", ()=>go(1));
+$("shuffle").addEventListener("click", shuffle);
+$("restart").addEventListener("click", restart);
+$("btn-id").addEventListener("click", ()=>setLang("id"));
+$("btn-en").addEventListener("click", ()=>setLang("en"));
+
+document.addEventListener("keydown", e=>{
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowRight"){ go(1); }
+  else if (k === "ArrowLeft"){ go(-1); }
+  else if (k === " " || k === "Enter" || k === "ArrowUp" || k === "ArrowDown"){
+    if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "flip") return;
+    e.preventDefault(); flip();
+  }
+  else if (k === "s" || k === "S"){ shuffle(); }
+  else if (k === "r" || k === "R"){ restart(); }
+  else if (k === "i" || k === "I"){ setLang("id"); }
+  else if (k === "e" || k === "E"){ setLang("en"); }
+});
+
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

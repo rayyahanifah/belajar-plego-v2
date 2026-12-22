@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Flashcard PLEGO Innovation Class: Misi Mandalika – Delivery Bot">
+<title>Misi Mandalika: Delivery Bot · PLEGO Flashcards</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --bg-bar:#e9ecf5; --surface:#ffffff; --surface-2:#eef1f9;
+    --text:#0f1730; --muted:#5a6483; --line:#d3d9ea;
+    --accent:#e8b22a; --accent-ink:#1a1a1a; --card-shadow:0 18px 40px rgba(20,30,70,.12);
+    --footer:#e9ecf5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+      --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+      --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+      --footer:#16213f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1129; --bg-bar:#0a0f24; --surface:#18254a; --surface-2:#1a2547;
+    --text:#f4f6ff; --muted:#a9b3d6; --line:#2c3a66;
+    --accent:#e8b82e; --accent-ink:#14182b; --card-shadow:0 18px 40px rgba(0,0,0,.4);
+    --footer:#16213f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{height:10px;background:var(--bg-bar);position:relative}
+  .topbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .3s ease}
+  main{flex:1;width:100%;max-width:740px;margin:0 auto;padding:30px 20px 40px}
+  header{text-align:center}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+  .sub{color:var(--muted);font-size:16px}
+  .lang{
+    display:inline-flex;margin-top:20px;padding:3px;border:1.5px solid var(--text);
+    border-radius:999px;gap:2px;background:transparent
+  }
+  .lang button{
+    border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:14px;
+    padding:9px 20px;border-radius:999px;cursor:pointer
+  }
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .progress{margin-top:26px}
+  .progress .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress .lbl{font-size:12.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .progress .count{font-weight:800;font-size:17px}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+  .stage{perspective:1400px;margin-top:20px}
+  .card{
+    position:relative;width:100%;min-height:360px;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    border-radius:28px;outline-offset:4px
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--card-shadow);padding:32px;display:flex;flex-direction:column
+  }
+  .face.back{transform:rotateY(180deg)}
+  .tag{display:flex;justify-content:space-between;align-items:center}
+  .tag span{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .tag .ico{
+    width:36px;height:36px;border-radius:10px;background:var(--surface-2);
+    display:grid;place-items:center
+  }
+  .tag .ico svg{width:18px;height:18px}
+  .text{
+    flex:1;display:flex;align-items:center;
+    font-size:clamp(21px,4.2vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.01em;
+    padding:18px 0
+  }
+  .face.back .text{font-weight:700}
+  .hint{color:var(--muted);font-size:14.5px;font-weight:600}
+  .controls{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .controls button,.extras button{
+    font:inherit;font-weight:700;font-size:16px;border-radius:14px;cursor:pointer;
+    padding:15px 24px;border:1px solid var(--line);background:var(--surface);color:var(--text)
+  }
+  .controls .flip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:15px 34px}
+  .controls .next{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .controls button:disabled{opacity:.4;cursor:not-allowed}
+  .extras{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .extras button{font-size:14px;padding:11px 18px;background:var(--surface-2);color:var(--muted);border-radius:12px}
+  button:focus-visible,.card:focus-visible{outline:3px solid var(--accent)}
+  footer{
+    background:var(--footer);padding:20px 28px;display:flex;justify-content:space-between;
+    align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)
+  }
+  .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:800;font-size:28px;letter-spacing:-.02em}
+  .brand .dot{
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:16px;font-weight:800
+  }
+  @media (max-width:520px){
+    .face{padding:24px}
+    .card{min-height:400px}
+    .controls button{padding:13px 16px;font-size:15px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,.bar i,.topbar i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><i id="topfill"></i></div>
+
+<main>
+  <header>
+    <div class="eyebrow">PLEGO Innovation Class · Flashcards</div>
+    <h1 id="title">Misi Mandalika: Delivery Bot</h1>
+    <p class="sub" id="subtitle">Mandalika · Ketuk kartu untuk melihat jawaban</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-id" aria-pressed="true">Indonesia</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="progress" aria-live="polite">
+    <div class="row"><span class="lbl" id="lbl-card">Kartu</span><span class="count" id="count">1 / 1</span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </section>
+
+  <div class="stage">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard">
+      <div class="face front">
+        <div class="tag"><span id="qtag">Pertanyaan 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="qtext"></div>
+        <div class="hint" id="hint-front">Ketuk untuk membalik →</div>
+      </div>
+      <div class="face back">
+        <div class="tag"><span id="atag">Jawaban 01</span>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="12" height="18" rx="2" fill="currentColor" opacity=".9"/><rect x="18" y="3" width="2.5" height="18" rx="1.2" fill="#e8b82e"/><rect x="7" y="8" width="6" height="1.8" fill="#18254a"/><rect x="7" y="12" width="6" height="1.8" fill="#18254a"/></svg>
+          </div>
+        </div>
+        <div class="text" id="atext"></div>
+        <div class="hint" id="hint-back">Ketuk untuk membalik →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="prev">← Sebelumnya</button>
+    <button type="button" id="flip" class="flip">Balik</button>
+    <button type="button" id="next" class="next">Berikutnya →</button>
+  </div>
+  <div class="extras">
+    <button type="button" id="shuffle">Acak kartu</button>
+    <button type="button" id="restart">Mulai ulang</button>
+  </div>
+</main>
+
+<footer>
+  <span>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</span>
+  <span class="brand"><span class="dot">p</span>plego</span>
+</footer>
+
+<script>
+/* Misi Mandalika: Delivery Bot — micro:bit + DFRobot Maqueen, Line Tracking Sensor. */
+const DECK = [
+  { id:{q:"Apa tujuan utama dari proyek Delivery Bot dalam Misi Mandalika?", a:"Membantu membawa perlengkapan di area pit lane agar para kru dapat tetap fokus pada tugas mereka."},
+    en:{q:"What is the main goal of the Delivery Bot project in the Mandalika Mission?", a:"To help carry equipment around the pit lane so the crew can stay focused on their tasks."} },
+  { id:{q:"Komponen utama apa yang berfungsi sebagai pengendali (controller) pada robot Delivery Bot?", a:"BBC micro:bit."},
+    en:{q:"Which main component works as the controller of the Delivery Bot?", a:"BBC micro:bit."} },
+  { id:{q:"Platform robot edukasi apa yang digunakan sebagai sasis dan basis mekanis Delivery Bot?", a:"DFRobot Maqueen."},
+    en:{q:"Which educational robot platform is used as the chassis and mechanical base of the Delivery Bot?", a:"DFRobot Maqueen."} },
+  { id:{q:"Sensor apa yang digunakan pada Maqueen untuk membaca dan mengikuti jalur secara otomatis?", a:"Line Tracking Sensor (Sensor Garis)."},
+    en:{q:"Which sensor does the Maqueen use to read and follow the track automatically?", a:"Line Tracking Sensor."} },
+  { id:{q:"Bagaimana cara kerja Line Sensor pada robot Maqueen dalam menentukan gerakan robot?", a:"Sensor membaca warna permukaan jalur dan menghasilkan nilai digital yang digunakan program untuk mengatur arah motor."},
+    en:{q:"How does the Line Sensor on the Maqueen robot decide how the robot moves?", a:"The sensor reads the colour of the surface and gives a digital value that the program uses to control the direction of the motors."} },
+  { id:{q:"Berapa nilai digital yang dihasilkan oleh Line Sensor Maqueen saat mendeteksi warna hitam?", a:"0 (menunjukkan robot berada di atas garis hitam untuk berbelok atau berhenti)."},
+    en:{q:"What digital value does the Maqueen Line Sensor give when it detects black?", a:"0 (the robot is over the black line, to turn or stop)."} },
+  { id:{q:"Berapa nilai digital yang dihasilkan oleh Line Sensor Maqueen saat mendeteksi warna putih?", a:"1 (menunjukkan permukaan terang/putih di mana robot berjalan)."},
+    en:{q:"What digital value does the Maqueen Line Sensor give when it detects white?", a:"1 (a bright/white surface where the robot is driving)."} },
+  { id:{q:"Pin berapakah yang terhubung ke sensor garis kanan (Line-R) dan sensor garis kiri (Line-L) pada DFRobot Maqueen v4.2? (Tampak bawah sasis DFRobot Maqueen v4.2)", a:"Line-R (kanan) terhubung ke pin P14, dan Line-L (kiri) terhubung ke pin P13."},
+    en:{q:"Which pins connect to the right line sensor (Line-R) and the left line sensor (Line-L) on the DFRobot Maqueen v4.2? (Bottom view of the DFRobot Maqueen v4.2 chassis)", a:"Line-R (right) is connected to pin P14, and Line-L (left) is connected to pin P13."} },
+  { id:{q:"Dalam logika pembacaan sensor garis, kondisi apa yang membuat Maqueen berjalan lurus ke depan?", a:"Ketika kedua sensor membaca nilai 1 (Sensor Kiri = 1 AND Sensor Kanan = 1)."},
+    en:{q:"In the line sensor logic, what condition makes the Maqueen drive straight ahead?", a:"When both sensors read 1 (Left Sensor = 1 AND Right Sensor = 1)."} },
+  { id:{q:"Bagaimana kondisi motor Maqueen saat Sensor Kiri mendeteksi garis hitam (0) dan Sensor Kanan mendeteksi warna putih (1)?", a:"Motor kiri berhenti (stop) dan motor kanan bergerak maju (Forward) untuk mengoreksi arah."},
+    en:{q:"What do the Maqueen motors do when the Left Sensor detects the black line (0) and the Right Sensor detects white (1)?", a:"The left motor stops and the right motor goes forward to correct the direction."} },
+  { id:{q:"Bagaimana kondisi motor Maqueen saat Sensor Kiri mendeteksi warna putih (1) dan Sensor Kanan mendeteksi garis hitam (0)?", a:"Motor kiri bergerak maju (Forward) dan motor kanan berhenti (stop)."},
+    en:{q:"What do the Maqueen motors do when the Left Sensor detects white (1) and the Right Sensor detects the black line (0)?", a:"The left motor goes forward and the right motor stops."} },
+  { id:{q:"Apa yang terjadi pada gerakan motor Maqueen jika tidak ada kondisi pembacaan sensor garis yang terpenuhi (statement else)?", a:"Semua motor berhenti (motor all stop)."},
+    en:{q:"What happens to the Maqueen motors if none of the line sensor conditions are met (the else statement)?", a:"All motors stop (motor all stop)."} },
+  { id:{q:"Platform perangkat lunak apa yang digunakan untuk memprogram micro:bit dan robot Maqueen?", a:"Microsoft MakeCode untuk micro:bit."},
+    en:{q:"Which software platform is used to program the micro:bit and the Maqueen robot?", a:"Microsoft MakeCode for micro:bit."} },
+  { id:{q:"Langkah awal apa yang harus dilakukan pada Microsoft MakeCode agar perintah khusus robot Maqueen dapat digunakan?", a:"Menambahkan Extension ‘maqueen’ (sesuai versi robot yang digunakan) ke dalam proyek MakeCode."},
+    en:{q:"What is the first step in Microsoft MakeCode so the special Maqueen robot commands can be used?", a:"Add the ‘maqueen’ Extension (matching the robot version you use) to the MakeCode project."} },
+  { id:{q:"Identifikasi komponen elektronik pengendali pada gambar berikut. (Papan BBC micro:bit tampak depan)", a:"BBC micro:bit."},
+    en:{q:"Identify the electronic controller component in this picture. (Front view of the BBC micro:bit board)", a:"BBC micro:bit."} },
+  { id:{q:"Identifikasi sasis robot edukasi pada gambar berikut. (Sasis utama DFRobot Maqueen dengan tempat baterai dan dua roda)", a:"DFRobot Maqueen (sebelum micro:bit dipasangkan)."},
+    en:{q:"Identify the educational robot chassis in this picture. (Main DFRobot Maqueen chassis with a battery holder and two wheels)", a:"DFRobot Maqueen (before the micro:bit is attached)."} },
+  { id:{q:"Bagaimana langkah perakitan fisik antara micro:bit dan sasis DFRobot Maqueen? (Sasis DFRobot Maqueen yang sudah terpasang papan micro:bit di slot tengah)", a:"Memasangkan papan micro:bit secara vertikal ke dalam slot konektor utama yang ada pada robot DFRobot Maqueen."},
+    en:{q:"How do you physically assemble the micro:bit and the DFRobot Maqueen chassis? (Maqueen chassis with the micro:bit board already in the middle slot)", a:"Push the micro:bit board vertically into the main connector slot on the DFRobot Maqueen robot."} },
+  { id:{q:"Bagaimana cara melakukan tahap pengujian (testing) program pembacaan garis pada robot Maqueen? (Robot Maqueen di atas lembar lintasan Track Map-V1.2 dengan garis hitam lengkung)", a:"Meletakkan robot Maqueen langsung di atas lintasan garis hitam yang telah disiapkan (track map)."},
+    en:{q:"How do you test the line reading program on the Maqueen robot? (Maqueen on a Track Map-V1.2 sheet with a curved black line)", a:"Put the Maqueen robot right on top of the prepared black line track (track map)."} },
+  { id:{q:"Berapakah nilai kecepatan motor yang diatur pada blok contoh program pergerakan lurus Maqueen? (Blok MakeCode untuk gerak lurus Maqueen)", a:"Kecepatan 30 (speed 30)."},
+    en:{q:"What motor speed is set in the example block for the Maqueen driving straight? (MakeCode block for Maqueen driving straight)", a:"Speed 30."} },
+  { id:{q:"Mengapa penggunaan Line Sensor memungkinkan robot bernavigasi tanpa dikendalikan langsung oleh manusia?", a:"Sensor garis menjadi input yang mendeteksi perubahan warna jalur secara berkesinambungan, yang kemudian diproses oleh logika program micro:bit untuk mengarahkan motor DC secara otomatis."},
+    en:{q:"Why does using a Line Sensor let the robot navigate without being controlled directly by a person?", a:"The line sensor is an input that keeps detecting changes in track colour, and the micro:bit program logic processes it to steer the DC motors automatically."} }
+];
+
+const I18N = {
+  id:{ title:"Misi Mandalika: Delivery Bot", sub:"Mandalika · Ketuk kartu untuk melihat jawaban",
+       card:"Kartu", q:"Pertanyaan", a:"Jawaban", hint:"Ketuk untuk membalik →",
+       prev:"← Sebelumnya", flip:"Balik", next:"Berikutnya →", shuffle:"Acak kartu", restart:"Mulai ulang", htmlLang:"id" },
+  en:{ title:"Mandalika Mission: Delivery Bot", sub:"Mandalika · Tap the card to see the answer",
+       card:"Card", q:"Question", a:"Answer", hint:"Tap to flip →",
+       prev:"← Previous", flip:"Flip", next:"Next →", shuffle:"Shuffle", restart:"Restart", htmlLang:"en" }
+};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+let order = DECK.map((_,i)=>i);
+let idx = 0, flipped = false, lang = "id", timer = null;
+
+try { const s = localStorage.getItem("plego-lang"); if (s === "en" || s === "id") lang = s; } catch(e){}
+
+/* jalankan fungsi setelah jeda singkat (agar kartu berbalik ke depan dulu sebelum teks diganti) */
+function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms); }
+
+function render(){
+  const t = I18N[lang], c = DECK[order[idx]][lang], n = order.length;
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.title + " · PLEGO Flashcards";
+  $("title").textContent = t.title;
+  $("subtitle").textContent = t.sub;
+  $("lbl-card").textContent = t.card;
+  $("count").textContent = (idx+1) + " / " + n;
+  const pct = ((idx+1)/n*100) + "%";
+  $("fill").style.width = pct; $("topfill").style.width = pct;
+  $("qtag").textContent = t.q + " " + pad(idx+1);
+  $("atag").textContent = t.a + " " + pad(idx+1);
+  $("qtext").textContent = c.q;
+  $("atext").textContent = c.a;
+  $("hint-front").textContent = t.hint;
+  $("hint-back").textContent = t.hint;
+  $("prev").textContent = t.prev;
+  $("flip").textContent = t.flip;
+  $("next").textContent = t.next;
+  $("shuffle").textContent = t.shuffle;
+  $("restart").textContent = t.restart;
+  $("prev").disabled = idx === 0;
+  $("next").disabled = idx === n-1;
+  $("card").classList.toggle("flipped", flipped);
+  $("btn-id").setAttribute("aria-pressed", lang==="id");
+  $("btn-en").setAttribute("aria-pressed", lang==="en");
+}
+
+function flip(){ flipped = !flipped; $("card").classList.toggle("flipped", flipped); }
+
+function go(d){
+  const j = idx + d;
+  if (j < 0 || j >= order.length) return;
+  if (flipped){
+    flipped = false; $("card").classList.remove("flipped");
+    later(()=>{ idx = j; render(); }, 280);
+  } else { idx = j; render(); }
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem("plego-lang", l); } catch(e){}
+  render();
+}
+
+function shuffle(){
+  for (let i = order.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  idx = 0; flipped = false; render();
+}
+
+function restart(){
+  order = DECK.map((_,i)=>i);
+  idx = 0; flipped = false; render();
+}
+
+$("card").addEventListener("click", flip);
+$("flip").addEventListener("click", flip);
+$("prev").addEventListener("click", ()=>go(-1));
+$("next").addEventListener("click", ()=>go(1));
+$("shuffle").addEventListener("click", shuffle);
+$("restart").addEventListener("click", restart);
+$("btn-id").addEventListener("click", ()=>setLang("id"));
+$("btn-en").addEventListener("click", ()=>setLang("en"));
+
+document.addEventListener("keydown", e=>{
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowRight"){ go(1); }
+  else if (k === "ArrowLeft"){ go(-1); }
+  else if (k === " " || k === "Enter" || k === "ArrowUp" || k === "ArrowDown"){
+    if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "flip") return;
+    e.preventDefault(); flip();
+  }
+  else if (k === "s" || k === "S"){ shuffle(); }
+  else if (k === "r" || k === "R"){ restart(); }
+  else if (k === "i" || k === "I"){ setLang("id"); }
+  else if (k === "e" || k === "E"){ setLang("en"); }
+});
+
+render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>

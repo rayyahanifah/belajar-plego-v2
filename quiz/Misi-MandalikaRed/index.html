@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Mandalika: Delivery Bot · Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--shadow:0 14px 34px rgba(24,34,63,.10);
+  --ok:#17803F;--ok-bg:#E6F5EC;--bad:#C0392B;--bad-bg:#FBEAE8;--sel-bg:#FFF6DA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;--gold-ink:#E8B730;--navy:#0A1124;--shadow:0 14px 34px rgba(0,0,0,.35);--ok:#5FD08A;--ok-bg:#16382A;--bad:#FF8A7A;--bad-bg:#40201F;--sel-bg:#3A3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.4}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+.top-actions{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px 0}
+.pill{font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;line-height:1.2}
+.pill.light{background:#fff;color:#18223F;border:1px solid var(--line)}
+.pill.gold{background:var(--gold);color:#18223F}
+.pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:14px 20px 44px}
+.head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:clamp(16px,2.4vw,18px);color:var(--muted)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;min-width:84px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#18223F}
+.wrap{width:100%;max-width:760px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.cnt{font-size:18px;font-weight:700}
+.track{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);text-transform:uppercase}
+.kind{font-size:14px;font-weight:600;color:var(--soft)}
+.qtext{margin:0;font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.qimg{max-width:100%;border-radius:14px;border:1px solid var(--line);align-self:center}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font:inherit;font-size:clamp(16px,2.6vw,18px);font-weight:500;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--btn-line)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt:disabled{cursor:default}
+.mk{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--surface);border:1.5px solid var(--btn-line);font-weight:700;font-size:15px}
+.opt.multi .mk{border-radius:8px}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg)}
+.opt.sel .mk{background:var(--gold);border-color:var(--gold);color:#18223F}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .mk{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.ot{flex:1;padding-top:3px}
+.st{display:block;margin-top:4px;font-size:14px;font-weight:700}
+.opt.ok .st,.opt.miss .st{color:var(--ok)}.opt.bad .st{color:var(--bad)}
+textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:16px;padding:14px 16px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea:disabled{opacity:.85}
+.tc{font-size:14px;color:var(--soft);text-align:right;margin-top:-10px}
+.fb{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--chip)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}.fb.part b{color:var(--gold-ink)}
+.fb ul{margin:4px 0 8px;padding-left:22px;font-size:16px;color:var(--ink)}.fb li{margin:3px 0}.fb p.fbh{font-weight:700;font-size:15px;margin-top:10px;margin-bottom:2px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.fb p+p{margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,34,63,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:not-allowed;opacity:.4}
+.big{min-width:150px;height:54px;padding:0 28px;border-radius:14px;font-size:18px;font-weight:700}
+.b-prev{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.b-chk{border:0;background:var(--gold);color:#18223F}
+.b-next{border:0;background:var(--navy);color:#fff}
+:root[data-theme="dark"] .b-next,:root:not([data-theme="light"]) .b-next{border:1.5px solid var(--btn-line)}
+.res{align-items:center;text-align:center;gap:10px}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+.li .n{flex:none;font-weight:800;min-width:28px}
+.li .s{flex:none;font-weight:700;font-size:14px;margin-left:auto;padding-left:8px;text-align:right}
+.li.ok .s{color:var(--ok)}.li.bad .s{color:var(--bad)}.li.op .s{color:var(--gold-ink)}
+.li small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.li[role="button"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#18223F;color:#C9CFDF;font-size:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .p{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E8B730;font-size:19px;font-weight:800;color:#18223F;line-height:1}
+.logo .w{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){.track i,.btn{transition:none}}
+@media (max-width:560px){.qcard{padding:22px 18px}.big{min-width:0;flex:1 1 40%;padding:0 12px;font-size:16px}footer{padding:18px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar-top"><i></i><i></i></div>
+  <div class="top-actions">
+    <a class="pill light" id="b-list" href="/">← Daftar misi</a>
+    <button class="pill gold" id="b-copy" type="button">Salin link</button>
+  </div>
+  <main>
+    <div class="head">
+      <div class="eyebrow">PLEGO INNOVATION CLASS · QUIZ</div>
+      <h1 data-i="title"></h1>
+      <div class="sub" data-i="sub"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button id="l-id" aria-pressed="true">Indonesia</button>
+      <button id="l-en" aria-pressed="false">English</button>
+    </div>
+    <div class="wrap" id="prog">
+      <div class="meta"><div class="lbl" data-i="qlabel"></div><div class="cnt" id="cnt"></div></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+    <div class="wrap" id="body"></div>
+    <div class="wrap actions" id="acts"></div>
+  </main>
+  <footer>
+    <div>PLEGO · #JadiInovatorCilikBisa · Dilarang menyebarkan tanpa seizin PLEGO</div>
+    <div class="logo"><div class="p">p</div><div class="w">plego</div></div>
+  </footer>
+</div>
+
+<script>
+var UI={
+ en:{title:"Mandalika Mission",sub:"Delivery Bot · Choose your answers, then check them",qlabel:"Question",question:"Question",
+  one:"Choose one answer",multi:"Choose all that apply",open:"Write your answer",ph:"Type your answer here…",
+  check:"Check answer",submit:"Submit answer",next:"Next →",prev:"← Previous",finish:"Finish",
+  right:"Correct!",wrong:"Not quite.",part:"Partly correct",almost:"Almost there",butWrong:"(but some choices are not correct)",partS:"Partial",pickedOf:"You picked {n} of {t} correct answers.",missed:"Correct answers you missed:",wrongPicks:"Choices that are not correct:",why:"Why:",model:"Sample answer",gradedLater:"Open questions are reviewed by a teacher or parent.",
+  yours:"Your answer",none:"(no answer)",miss:"Correct answer",ok:"✓ Correct",no:"✗ Wrong",review:"To review",
+  result:"Your score",outOf:"out of",auto:"auto-graded questions",again:"Try again",copied:"Link copied ✓",
+  m3:"Great job, little innovator!",m2:"Good effort! Review the explanations and try again.",m1:"Keep practicing. You can do it!"},
+ id:{title:"Misi Mandalika",sub:"Delivery Bot · Pilih jawabanmu, lalu periksa",qlabel:"Soal",question:"Soal",
+  one:"Pilih satu jawaban",multi:"Pilih semua yang sesuai",open:"Tulis jawabanmu",ph:"Ketik jawabanmu di sini…",
+  check:"Periksa jawaban",submit:"Kirim jawaban",next:"Berikutnya →",prev:"← Sebelumnya",finish:"Selesai",
+  right:"Benar!",wrong:"Belum tepat.",part:"Sebagian benar",almost:"Hampir benar",butWrong:"(tapi ada pilihan yang keliru)",partS:"Sebagian",pickedOf:"Kamu memilih {n} dari {t} jawaban yang benar.",missed:"Jawaban benar yang terlewat:",wrongPicks:"Pilihan yang kurang tepat:",why:"Penjelasan:",model:"Contoh jawaban",gradedLater:"Soal uraian dinilai oleh guru atau orang tua.",
+  yours:"Jawabanmu",none:"(belum dijawab)",miss:"Jawaban yang benar",ok:"✓ Benar",no:"✗ Salah",review:"Perlu dinilai",
+  result:"Skormu",outOf:"dari",auto:"soal yang dinilai otomatis",again:"Ulangi kuis",copied:"Link tersalin ✓",
+  m3:"Hebat, inovator cilik!",m2:"Bagus! Baca lagi penjelasannya lalu coba lagi.",m1:"Terus berlatih. Kamu pasti bisa!"}
+};
+/* t: s = satu jawaban, m = pilih semua yang sesuai, o = isian/uraian. ans = indeks jawaban benar (mulai dari 0).
+   img (opsional): path gambar untuk soal yang membutuhkannya (soal 8 = tampak bawah sirkuit Maqueen). */
+var Q=[
+{"t":"s","ans":[0],
+ "id":{"q":"Apa tujuan utama dari pembuatan proyek Delivery Bot dalam skenario Misi Mandalika?","o":["Membantu mengangkut perlengkapan teknis agar para kru pit lane dapat tetap fokus pada tugas utama mereka.","Mengendalikan lampu lalu lintas di area pit lane secara manual menggunakan remote control.","Mengukur kecepatan angin dan kondisi cuaca di sekitar lintasan balap Mandalika.","Menggantikan peran pengemudi utama saat balapan berlangsung di sirkuit Mandalika."],"x":"Delivery Bot membantu distribusi perlengkapan atau logistik di area pit lane secara otomatis sehingga kru dapat fokus pada pekerjaan teknis utama."},
+ "en":{"q":"What is the main purpose of building the Delivery Bot project in the Mandalika Mission scenario?","o":["To help carry technical equipment so the pit lane crew can stay focused on their main tasks.","To control the traffic lights in the pit lane area manually with a remote control.","To measure wind speed and weather conditions around the Mandalika race track.","To replace the main driver while the race is underway at the Mandalika circuit."],"x":"The Delivery Bot helps distribute equipment or logistics in the pit lane area automatically so the crew can focus on their main technical work."}},
+{"t":"s","ans":[3],
+ "id":{"q":"Komponen utama apakah yang bertindak sebagai pengontrol (brain/microcontroller) pada robot DFRobot Maqueen?","o":["LEGO Mindstorms EV3","Raspberry Pi","Arduino Uno","micro:bit"],"x":"DFRobot Maqueen menggunakan BBC micro:bit sebagai mikrokontroler utama yang diprogram melalui MakeCode."},
+ "en":{"q":"Which main component acts as the controller (brain/microcontroller) on the DFRobot Maqueen robot?","o":["LEGO Mindstorms EV3","Raspberry Pi","Arduino Uno","micro:bit"],"x":"The DFRobot Maqueen uses the BBC micro:bit as its main microcontroller, programmed through MakeCode."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Dalam pengujian sensor garis pada robot Maqueen, apakah arti dari pembacaan nilai logika `0` dan `1`?","o":["Nilai 0 menandakan motor berhenti, sedangkan nilai 1 menandakan motor bergerak mundur.","Nilai 0 menandakan daya baterai penuh, sedangkan nilai 1 menandakan baterai habis.","Nilai 0 mendeteksi permukaan hitam, sedangkan nilai 1 mendeteksi permukaan putih.","Nilai 0 mendeteksi permukaan putih, sedangkan nilai 1 mendeteksi permukaan hitam."],"x":"Pada sensor garis Maqueen yang digunakan di misi ini, logika 0 mewakili garis hitam dan logika 1 mewakili permukaan putih."},
+ "en":{"q":"In testing the line sensor on the Maqueen robot, what do the logic readings `0` and `1` mean?","o":["A value of 0 means the motor stops, while 1 means the motor moves backward.","A value of 0 means the battery is full, while 1 means the battery is empty.","A value of 0 detects a black surface, while 1 detects a white surface.","A value of 0 detects a white surface, while 1 detects a black surface."],"x":"On the Maqueen line sensor used in this mission, logic 0 represents the black line and logic 1 represents the white surface."}},
+{"t":"m","ans":[1,2,3],
+ "id":{"q":"Manakah di antara pernyataan berikut yang benar mengenai sistem kerja pergerakan otonom Delivery Bot pada Misi Mandalika?","o":["Robot membutuhkan kendali manual terus-menerus dari kru pit lane menggunakan remote control.","Kombinasi pembacaan sensor kiri dan kanan menentukan apakah robot berjalan lurus atau berbelok.","Motor DC menggerakkan roda robot sesuai dengan instruksi logika program.","Line Sensor berfungsi sebagai input untuk membaca warna permukaan jalur."],"x":"Robot bekerja otonom berdasarkan input Line Sensor (kiri dan kanan), logika percabangan program, dan aktuasi Motor DC."},
+ "en":{"q":"Which of the following statements are true about how the Delivery Bot's autonomous movement works in the Mandalika Mission?","o":["The robot needs continuous manual control from the pit lane crew using a remote control.","The combination of the left and right sensor readings determines whether the robot goes straight or turns.","The DC motors drive the robot's wheels according to the program's logic instructions.","The Line Sensor works as an input that reads the color of the track surface."],"x":"The robot works autonomously based on the Line Sensor input (left and right), the program's branching logic, and the DC Motor actuation."}},
+{"t":"s","ans":[0],
+ "id":{"q":"Apa yang akan terjadi pada pergerakan robot jika sensor garis kiri membaca nilai `0` (hitam) dan sensor garis kanan membaca nilai `1` (putih)?","o":["Motor kiri berhenti (stop) dan motor kanan bergerak maju dengan kecepatan 30, sehingga robot berbelok ke kiri.","Kedua motor bergerak maju bersamaan dengan kecepatan 30 sehingga robot berjalan lurus.","Seluruh motor berhenti total (`motor all stop`).","Motor kiri bergerak maju dengan kecepatan 30 dan motor kanan berhenti (stop), sehingga robot berbelok ke kanan."],"x":"Pada blok `else if` di program MakeCode, kondisi kiri `0` dan kanan `1` menghentikan motor kiri (`stop`) serta menjalankan motor kanan maju (`speed 30`) agar robot berbelok ke kiri."},
+ "en":{"q":"What will happen to the robot's movement if the left line sensor reads `0` (black) and the right line sensor reads `1` (white)?","o":["The left motor stops and the right motor moves forward at speed 30, so the robot turns left.","Both motors move forward together at speed 30 so the robot goes straight.","All motors stop completely (`motor all stop`).","The left motor moves forward at speed 30 and the right motor stops, so the robot turns right."],"x":"In the `else if` block of the MakeCode program, the condition left `0` and right `1` stops the left motor (`stop`) and runs the right motor forward (`speed 30`) so the robot turns left."}},
+{"t":"o",
+ "id":{"q":"Jelaskan peran penting Line Sensor pada robot DFRobot Maqueen saat menjalankan Misi Mandalika tanpa bantuan pengendali manusia!","m":"Line Sensor berfungsi sebagai input pendeteksi jalur yang membaca perbedaan warna (hitam/putih) di lintasan secara real-time, lalu mengirimkan data tersebut ke micro:bit agar robot dapat mengambil keputusan (maju, berbelok, atau berhenti) secara otomatis mengikuti rute."},
+ "en":{"q":"Explain the important role of the Line Sensor on the DFRobot Maqueen robot when running the Mandalika Mission without a human controller!","m":"The Line Sensor works as an input that detects the track by reading the difference in color (black/white) on the course in real time, then sends that data to the micro:bit so the robot can decide (go forward, turn, or stop) automatically and follow the route."}},
+{"t":"s","ans":[2],
+ "id":{"q":"Langkah awal apa yang harus dilakukan pada platform Microsoft MakeCode agar blok perintah khusus robot Maqueen dapat digunakan?","o":["Mengubah bahasa pemrograman MakeCode menjadi Python secara wajib.","Mengunggah file gambar sirkuit Mandalika langsung ke dalam micro:bit.","Membuka menu Extensions lalu mencari dan menambahkan ekstensi 'Maqueen'.","Menghubungkan robot ke jaringan internet (Wi-Fi) sebelum melakukan koding."],"x":"Blok khusus sensor garis dan motor Maqueen tersedia setelah ekstensi Maqueen ditambahkan melalui menu Extensions di MakeCode."},
+ "en":{"q":"What first step must be taken on the Microsoft MakeCode platform so the Maqueen robot's special command blocks can be used?","o":["Switching the MakeCode programming language to Python, which is mandatory.","Uploading an image file of the Mandalika circuit directly into the micro:bit.","Opening the Extensions menu, then searching for and adding the 'Maqueen' extension.","Connecting the robot to the internet (Wi-Fi) before coding."],"x":"The special Maqueen line sensor and motor blocks become available after the Maqueen extension is added through the Extensions menu in MakeCode."}},
+{"t":"s","ans":[0],"img":null,
+ "id":{"q":"Perhatikan tampak bawah sirkuit DFRobot Maqueen pada gambar. Berdasarkan keterangan pin yang tertera pada sirkuit robot tersebut, pin manakah yang terhubung ke sensor garis kiri (`Line-L`) dan sensor garis kanan (`Line-R`)?","o":["Line-L terhubung ke pin P13 dan Line-R terhubung ke pin P14.","Line-L terhubung ke pin P0 dan Line-R terhubung ke pin P1.","Line-L terhubung ke pin P15 dan Line-R terhubung ke pin RGB0.","Line-L terhubung ke pin P14 dan Line-R terhubung ke pin P13."],"x":"Pada label papan bawah DFRobot micro:Maqueen V4.2 tertulis jelas `Line-L P13` dan `Line-R P14`."},
+ "en":{"q":"Look at the bottom view of the DFRobot Maqueen circuit in the picture. Based on the pin labels printed on the robot's circuit, which pins are connected to the left line sensor (`Line-L`) and the right line sensor (`Line-R`)?","o":["Line-L is connected to pin P13 and Line-R is connected to pin P14.","Line-L is connected to pin P0 and Line-R is connected to pin P1.","Line-L is connected to pin P15 and Line-R is connected to pin RGB0.","Line-L is connected to pin P14 and Line-R is connected to pin P13."],"x":"On the bottom board label of the DFRobot micro:Maqueen V4.2, `Line-L P13` and `Line-R P14` are clearly printed."}},
+{"t":"o",
+ "id":{"q":"Mengapa penggunaan Delivery Bot di area pit lane Mandalika sangat membantu pekerjaan para kru balap?","m":"Karena dapat mengotomatiskan pengantaran alat atau suku cadang ke titik yang dibutuhkan lebih cepat dan konsisten, sehingga mengurangi beban mobilitas kru dan meminimalkan kesalahan/keterlambatan saat pit stop."},
+ "en":{"q":"Why is using a Delivery Bot in the Mandalika pit lane area so helpful for the race crew's work?","m":"Because it can automate the delivery of tools or spare parts to the needed spot faster and more consistently, reducing the crew's movement burden and minimizing mistakes/delays during a pit stop."}},
+{"t":"m","ans":[0],
+ "id":{"q":"Berdasarkan program sensor garis Maqueen yang telah dirancang di MakeCode, situasi manakah yang akan membuat kedua motor robot berhenti total (`motor all stop`)?","o":["Ketika robot keluar sepenuhnya dari jalur dan tidak memenuhi salah satu dari tiga kondisi `if` / `else if` pertama.","Ketika kedua sensor (kiri dan kanan) sama-sama membaca angka 0 (keduanya mendeteksi warna hitam).","Ketika sensor kiri membaca angka 1 dan sensor kanan membaca angka 1.","Ketika sensor kiri membaca 0 dan sensor kanan membaca 1."],"x":"Blok `motor all stop` berada di cabang `else`, sehingga hanya aktif saat ketiga kondisi `if` / `else if` sebelumnya tidak terpenuhi."},
+ "en":{"q":"Based on the Maqueen line sensor program designed in MakeCode, which situation will make both robot motors stop completely (`motor all stop`)?","o":["When the robot leaves the track entirely and does not meet any of the first three `if` / `else if` conditions.","When both sensors (left and right) read 0 (both detect the color black).","When the left sensor reads 1 and the right sensor reads 1.","When the left sensor reads 0 and the right sensor reads 1."],"x":"The `motor all stop` block sits in the `else` branch, so it only activates when none of the three previous `if` / `else if` conditions is met."}},
+{"t":"o",
+ "id":{"q":"Bagaimana cara program MakeCode mengatur gerakan motor DC agar robot Maqueen dapat berbelok menyesuaikan arah garis?","m":"Program menggunakan percabangan `if` / `else if` untuk membandingkan nilai sensor kiri dan kanan, lalu memberi kecepatan berbeda atau menghentikan salah satu motor DC (misalnya satu motor `stop` dan motor lainnya `move forward`), sehingga tercipta perbedaan putaran roda untuk berbelok mengikuti garis."},
+ "en":{"q":"How does the MakeCode program control the DC motors' movement so the Maqueen robot can turn to follow the direction of the line?","m":"The program uses `if` / `else if` branching to compare the left and right sensor values, then gives different speeds or stops one of the DC motors (for example one motor `stop` and the other `move forward`), creating a difference in wheel rotation so the robot turns to follow the line."}}
+];
+var N=Q.length,GRADED=Q.filter(function(q){return q.t!=="o"}).length;
+var lang="id",pos=0,view="quiz",sel,txt,done;
+try{var sv=localStorage.getItem("plego-lang");if(sv==="en"||sv==="id")lang=sv}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function reset(){sel=Q.map(function(){return[]});txt=Q.map(function(){return""});done=Q.map(function(){return false});pos=0;view="quiz"}
+function ok(i){var q=Q[i];if(q.t==="o")return null;var a=sel[i].slice().sort().join(),b=q.ans.slice().sort().join();return a===b}
+var L=function(k){return UI[lang][k]};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  document.title=(lang==="id"?"Misi Mandalika: Delivery Bot":"Mandalika Mission: Delivery Bot")+" · Quiz";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"))});
+  $("l-id").setAttribute("aria-pressed",lang==="id");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+function render(){
+  chrome();
+  var body=$("body"),acts=$("acts");
+  body.textContent="";acts.textContent="";
+  if(view==="result"){$("prog").style.display="none";return renderResult(body,acts)}
+  $("prog").style.display="";
+  $("cnt").textContent=(pos+1)+" / "+N;
+  $("fill").style.width=Math.round((pos+1)/N*100)+"%";
+  var q=Q[pos],d=q[lang],lock=done[pos];
+  var card=h("div","qcard");
+  var r=h("div","row");
+  r.appendChild(h("div","tag",L("question")+" "+String(pos+1).padStart(2,"0")));
+  r.appendChild(h("div","kind",L(q.t==="s"?"one":q.t==="m"?"multi":"open")));
+  card.appendChild(r);
+  card.appendChild(h("p","qtext",d.q));
+  if(q.img){var im=h("img","qimg");im.src=q.img;im.alt=d.q;card.appendChild(im)}
+
+  if(q.t==="o"){
+    var ta=h("textarea");ta.maxLength=500;ta.placeholder=L("ph");ta.value=txt[pos];ta.disabled=lock;ta.setAttribute("aria-label",d.q);
+    var tc=h("div","tc",txt[pos].length+" / 500");
+    ta.addEventListener("input",function(){txt[pos]=ta.value;tc.textContent=ta.value.length+" / 500";var cb=document.querySelector(".b-chk");if(cb)cb.disabled=ta.value.trim().length===0});
+    card.appendChild(ta);card.appendChild(tc);
+    if(lock){var fb=h("div","fb");fb.appendChild(h("b",null,L("model")));fb.appendChild(h("p",null,d.m));fb.appendChild(h("p",null,L("gradedLater")));card.appendChild(fb)}
+  }else{
+    var list=h("div","opts");list.setAttribute("role",q.t==="s"?"radiogroup":"group");
+    d.o.forEach(function(text,i){
+      var on=sel[pos].indexOf(i)>=0,right=q.ans.indexOf(i)>=0;
+      var cls="opt"+(q.t==="m"?" multi":"");
+      var status="";
+      if(lock){
+        if(on&&right){cls+=" ok";status=L("ok")}
+        else if(on){cls+=" bad";status=L("no")}
+        else if(right){cls+=" miss";status=L("miss")}
+      }else if(on){cls+=" sel"}
+      var b=h("button",cls);b.type="button";b.disabled=lock;
+      b.setAttribute("role",q.t==="s"?"radio":"checkbox");b.setAttribute("aria-checked",on);
+      b.appendChild(h("span","mk",q.t==="m"?(on||(lock&&right)?"✓":""):String.fromCharCode(65+i)));
+      var ot=h("span","ot",text);
+      if(status)ot.appendChild(h("span","st",status));
+      b.appendChild(ot);
+      b.addEventListener("click",function(){
+        if(q.t==="s"){sel[pos]=[i]}
+        else{var k=sel[pos].indexOf(i);if(k>=0)sel[pos].splice(k,1);else sel[pos].push(i)}
+        render();
+        var again=$("body").querySelectorAll(".opt")[i];if(again)again.focus();
+      });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    if(lock){
+      var good=ok(pos),cls2=good?"ok":"bad",title=good?L("right"):L("wrong"),st=null;
+      if(q.t==="m"){
+        var tot=q.ans.length,
+            hit=sel[pos].filter(function(k){return q.ans.indexOf(k)>=0}),
+            wr=sel[pos].filter(function(k){return q.ans.indexOf(k)<0}),
+            ms=q.ans.filter(function(k){return sel[pos].indexOf(k)<0});
+        st={hit:hit.length,tot:tot,wr:wr,ms:ms};
+        if(good)title=L("right")+" ("+tot+"/"+tot+")";
+        else if(hit.length>0){cls2="part";title=(hit.length===tot?L("almost")+": "+hit.length+"/"+tot+" "+L("butWrong"):L("part")+": "+hit.length+"/"+tot)}
+        else title=L("wrong")+" (0/"+tot+")";
+      }
+      var fb2=h("div","fb "+cls2);
+      fb2.appendChild(h("b",null,title));
+      if(st&&!good){
+        fb2.appendChild(h("p",null,L("pickedOf").replace("{n}",String(st.hit)).replace("{t}",String(st.tot))));
+        if(st.ms.length){fb2.appendChild(h("p","fbh",L("missed")));var ul=h("ul");st.ms.forEach(function(k){ul.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul)}
+        if(st.wr.length){fb2.appendChild(h("p","fbh",L("wrongPicks")));var ul2=h("ul");st.wr.forEach(function(k){ul2.appendChild(h("li",null,d.o[k]))});fb2.appendChild(ul2)}
+      }
+      fb2.appendChild(h("p",st&&!good?"fbh":null,L("why")));
+      fb2.appendChild(h("p",null,d.x));
+      card.appendChild(fb2);
+    }
+  }
+  body.appendChild(card);
+
+  var prev=h("button","btn big b-prev",L("prev"));prev.disabled=pos===0;
+  prev.addEventListener("click",function(){pos--;render()});acts.appendChild(prev);
+  if(!lock){
+    var has=q.t==="o"?txt[pos].trim().length>0:sel[pos].length>0;
+    var chk=h("button","btn big b-chk",L(q.t==="o"?"submit":"check"));chk.disabled=!has;
+    chk.addEventListener("click",function(){done[pos]=true;render()});acts.appendChild(chk);
+  }
+  var nx=h("button","btn big b-next",L(pos===N-1?"finish":"next"));nx.disabled=!lock;
+  nx.addEventListener("click",function(){if(pos===N-1){view="result"}else{pos++}render();window.scrollTo(0,0)});
+  acts.appendChild(nx);
+}
+function renderResult(body,acts){
+  var score=0;Q.forEach(function(q,i){if(ok(i))score++});
+  var card=h("div","qcard res");
+  card.appendChild(h("div","tag",L("result")));
+  card.appendChild(h("div","score",score+" / "+GRADED));
+  card.appendChild(h("div","sub",L("outOf")+" "+GRADED+" "+L("auto")));
+  var ratio=score/GRADED;
+  card.appendChild(h("p","qtext",L(ratio>=.75?"m3":ratio>=.5?"m2":"m1")));
+  var list=h("div","list");
+  Q.forEach(function(q,i){
+    var g=ok(i),li=h("div","li "+(g===null?"op":g?"ok":"bad"));
+    li.appendChild(h("span","n",String(i+1)));
+    var t=h("span",null,q[lang].q);
+    if(q.t==="o"){
+      t.appendChild(h("small",null,L("yours")+": "+(txt[i].trim()||L("none"))));
+      t.appendChild(h("small",null,L("model")+": "+q[lang].m));
+    }
+    li.appendChild(t);
+    var lab=g===null?L("review"):g?L("ok"):L("no");
+    if(q.t==="m"&&g===false){var hh=sel[i].filter(function(k){return q.ans.indexOf(k)>=0}).length;if(hh>0)lab=L("partS")+" "+hh+"/"+q.ans.length}
+    li.appendChild(h("span","s",lab));
+    li.style.cursor="pointer";li.tabIndex=0;li.setAttribute("role","button");
+    var open=function(){view="quiz";pos=i;render();window.scrollTo(0,0)};
+    li.addEventListener("click",open);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    list.appendChild(li);
+  });
+  card.appendChild(list);
+  body.appendChild(card);
+  var again=h("button","btn big b-chk",L("again"));
+  again.addEventListener("click",function(){reset();render();window.scrollTo(0,0)});
+  acts.appendChild(again);
+}
+function setLang(l){lang=l;try{localStorage.setItem("plego-lang",l)}catch(e){}render()}
+$("l-id").addEventListener("click",function(){setLang("id")});
+$("l-en").addEventListener("click",function(){setLang("en")});
+
+/* Salin link */
+var copyBtn=$("b-copy"),copyTimer;
+function copyDone(){copyBtn.textContent=L("copied");clearTimeout(copyTimer);copyTimer=setTimeout(function(){copyBtn.textContent="Salin link"},1800)}
+function copyFallback(){var t=document.createElement("textarea");t.value=location.href;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t);copyDone()}
+copyBtn.addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(copyDone,copyFallback)}
+  else copyFallback();
+});
+
+reset();render();
+</script>
+<script src="/tutor-tools.js" defer></script>
+</body>
+</html>
