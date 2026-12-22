@@ -43,7 +43,12 @@ a.card:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-of
 .card p{margin:0 0 14px;color:var(--muted);line-height:1.5}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .chip{padding:5px 12px;border-radius:999px;border:1.5px dashed var(--btn-line);font-size:13px;color:var(--muted)}
-.go{margin-top:auto;align-self:flex-end;font-weight:700}.go i{font-style:normal;color:var(--gold)}
+.go{font-weight:700;text-decoration:none;color:var(--ink)}.go i{font-style:normal;color:var(--gold)}
+.card-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
+.copy-btn{font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;border:1.5px solid var(--btn-line);background:var(--surface);color:var(--ink);cursor:pointer}
+.copy-btn:hover{border-color:var(--gold)}
+.btn-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;padding:11px 18px}
+.bar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end}
 .card.soon{opacity:.55;border-style:dashed;cursor:not-allowed;box-shadow:none}
 .state{padding:36px 0;color:var(--muted);font-size:18px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -74,7 +79,10 @@ footer{background:var(--navy);color:#fff;padding:22px}
   <hr class="rule">
   <div class="bar">
     <div class="count" id="count"></div>
-    <input class="search" id="search" type="search" placeholder="Cari misi atau komponen…" aria-label="Cari misi" hidden>
+    <div class="bar-right">
+      <input class="search" id="search" type="search" placeholder="Cari misi atau komponen…" aria-label="Cari misi" hidden>
+      <a class="btn btn-link" id="addBtn" href="/admin?tipe=quiz" hidden>+ Tambah Quiz</a>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
   <div class="state" id="state">Memuat daftar misi…</div>
@@ -95,15 +103,33 @@ let semua = [];
 function tampil(list) {
   $("count").textContent = list.length + " misi tersedia";
   $("grid").innerHTML = list.map(m => `
-    <a class="card" href="${esc(m.href)}">
+    <div class="card">
       <div class="icon"><svg viewBox="0 0 24 24">${ICON}</svg></div>
       <div class="misi">${esc(m.misi)}</div>
       <h2>${esc(m.judul)}</h2>
       <div class="chips">${(m.komponen || []).concat(m.usia ? [m.usia] : []).map(k => `<span class="chip">${esc(k)}</span>`).join("")}</div>
-      <div class="go">Buka quiz <i>→</i></div>
-    </a>`).join("");
+      <div class="card-actions">
+        <button type="button" class="copy-btn" data-href="${esc(m.href)}">Salin link</button>
+        <a class="go" href="${esc(m.href)}">Buka quiz <i>→</i></a>
+      </div>
+    </div>`).join("");
   $("state").textContent = list.length ? "" : "Tidak ada misi yang cocok.";
 }
+$("grid").addEventListener("click", e => {
+  const btn = e.target.closest(".copy-btn");
+  if (!btn) return;
+  const url = location.origin + btn.getAttribute("data-href");
+  const done = ok => {
+    btn.textContent = ok ? "Tersalin ✓" : "Salin manual";
+    if (!ok) window.prompt("Salin link ini:", url);
+    setTimeout(() => { btn.textContent = "Salin link"; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => done(true), () => done(false));
+  } else {
+    done(false);
+  }
+});
 $("search").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
   tampil(semua.filter(m => [m.judul, m.misi, ...(m.komponen || [])].join(" ").toLowerCase().includes(q)));
@@ -113,7 +139,7 @@ $("search").addEventListener("input", e => {
     const r = await fetch("/api/misi?tipe=" + TIPE, { credentials: "same-origin" });
     if (r.status === 401) return location.replace("/");
     const d = await r.json(); if (!d.ok) throw 0;
-    semua = d.misi; $("search").hidden = false; tampil(semua);
+    semua = d.misi; $("search").hidden = false; $("addBtn").hidden = false; tampil(semua);
   } catch { $("state").textContent = "Daftar misi gagal dimuat. Coba muat ulang halaman."; }
 })();
 </script>

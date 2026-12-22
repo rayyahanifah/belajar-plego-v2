@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admisi · Tambah Misi · PLEGO</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--ink:#18223F;--muted:#4A5163;--soft:#6B7280;--line:#E3E6EE;--chip:#EEF1F7;--btn-line:#C3C8D4;
+  --gold:#E8B730;--gold-ink:#8A6A0F;--navy:#18223F;--err:#B3261E;--err-bg:#FDECEC;--ok:#156534;--ok-bg:#EAF7EF;
+  --shadow:0 14px 34px rgba(24,34,63,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630;--surface:#1A2748;--ink:#F4F5F9;--muted:#B4BCD0;--soft:#9AA4BD;--line:#2C3A60;--chip:#26345A;--btn-line:#3E4E7A;
+    --gold-ink:#E8B730;--navy:#0A1124;--err:#FF8A7A;--err-bg:rgba(255,138,122,.12);--ok:#6EE7A0;--ok-bg:rgba(110,231,160,.12);
+    --shadow:0 14px 34px rgba(0,0,0,.35);color-scheme:dark;
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.45}
+.page{display:flex;flex-direction:column;min-height:100vh}
+.bar-top{display:flex;height:10px}.bar-top i{display:block}
+.bar-top i:first-child{width:220px;max-width:30%;background:var(--gold)}.bar-top i:last-child{flex:1;background:var(--navy)}
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:36px 22px 54px}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600}
+.back:hover{color:var(--ink);text-decoration:underline}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase;margin-bottom:8px}
+h1{margin:0;font-size:clamp(30px,5.5vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.sub{margin-top:10px;font-size:clamp(15px,2.2vw,17px);color:var(--muted);max-width:640px}
+.rule{border:0;border-top:1px solid var(--line);margin:24px 0}
+
+.tabs{display:inline-flex;gap:6px;padding:6px;background:var(--chip);border-radius:16px;margin-bottom:22px;border:1.5px solid var(--line)}
+.tab-btn{font:inherit;font-size:14px;font-weight:700;padding:10px 20px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 4px 12px rgba(24,34,63,.10)}
+
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.full{grid-column:1 / -1}
+.field-group{display:flex;flex-direction:column;gap:7px}
+.field-group label{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.req{color:var(--err)}
+.hint{font-size:13px;color:var(--soft);margin:0}
+.hint code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--chip);padding:2px 6px;border-radius:6px;color:var(--ink)}
+
+input[type="text"],select,textarea{
+  font:inherit;font-size:15px;padding:12px 15px;border:1.5px solid var(--btn-line);
+  border-radius:14px;background:var(--surface);color:var(--ink);width:100%;transition:border-color .15s,outline-color .15s
+}
+input[type="text"]:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+input.invalid{border-color:var(--err)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;min-height:220px;resize:vertical}
+
+.tags-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid var(--btn-line);border-radius:14px;background:var(--surface);min-height:48px}
+.tags-box:focus-within{outline:3px solid var(--gold);border-color:var(--gold)}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--ink);padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.tag button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px;font-weight:700}
+.tag button:hover{color:var(--err)}
+.tags-input-row{display:flex;flex:1 1 180px;gap:8px;align-items:center}
+.tags-input-row input{border:0;padding:4px 2px;outline:none!important;background:transparent;min-width:120px}
+.btn-mini{border:1.5px solid var(--btn-line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-mini:hover{border-color:var(--gold)}
+
+.dropzone{border:2px dashed var(--btn-line);border-radius:16px;padding:18px;text-align:center;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:var(--chip)}
+.dropzone p{margin:0;font-size:14px;color:var(--muted)}
+.dropzone strong{color:var(--ink)}
+.file-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.bad{background:var(--err-bg);color:var(--err)}
+
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:13px 26px;border:0;border-radius:14px;background:var(--gold);color:#18223F;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--btn-line)}
+.btn-secondary:hover{border-color:var(--gold);filter:none}
+
+.alert{margin-top:18px;padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600}
+.alert.err{background:var(--err-bg);color:var(--err);border:1px solid currentColor}
+.alert.ok{background:var(--ok-bg);color:var(--ok);border:1px solid currentColor}
+.success-card{background:var(--surface);border:2px solid var(--ok);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.success-card h2{margin:0 0 8px;font-size:24px;font-weight:800;color:var(--ok)}
+.success-card p{margin:0 0 14px;color:var(--muted);line-height:1.55}
+.success-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+footer{background:var(--navy);color:#fff;padding:20px 22px}
+.foot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot small{opacity:.85}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.brand i{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#18223F;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+
+@media(max-width:680px){
+  .form-grid{grid-template-columns:1fr}
+  .panel{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar-top"><i></i><i></i></div>
+<main>
+  <div class="nav-links">
+    <a class="back" href="/flashcard">← Daftar Flashcard</a>
+    <a class="back" href="/quiz">← Daftar Quiz</a>
+    <a class="back" href="/">← Menu utama</a>
+  </div>
+  <div class="eyebrow">PLEGO STEM · Admisi</div>
+  <h1 id="pageTitle">Tambah Flashcard</h1>
+  <p class="sub" id="pageSub">Tambahkan misi flashcard baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat.</p>
+  <hr class="rule">
+
+  <div class="tabs" role="tablist" aria-label="Tipe materi">
+    <button type="button" class="tab-btn active" id="tabFlashcard" role="tab" aria-selected="true">Tambah Flashcard</button>
+    <button type="button" class="tab-btn" id="tabQuiz" role="tab" aria-selected="false">Tambah Quiz</button>
+  </div>
+
+  <div id="loadingState" class="hint">Memeriksa sesi tutor…</div>
+
+  <form id="addForm" class="panel" hidden novalidate>
+    <div class="form-grid">
+      <div class="field-group">
+        <label for="slug">Slug / Nama Folder Misi <span class="req">*</span></label>
+        <input id="slug" type="text" placeholder="Misi-Gorontalo" autocomplete="off" required>
+        <p class="hint" id="slugHint">Tanpa spasi/karakter ilegal. Target: <code id="slugPreview">flashcard/&lt;slug&gt;/index.html</code></p>
+      </div>
+
+      <div class="field-group">
+        <label for="judul">Judul Misi <span class="req">*</span></label>
+        <input id="judul" type="text" placeholder="Sei Tabuk Water Barrier" required>
+        <p class="hint">Nama proyek atau judul utama kartu misi.</p>
+      </div>
+
+      <div class="field-group">
+        <label for="misi">Label Misi <span class="req">*</span></label>
+        <input id="misi" type="text" placeholder="Mission Gorontalo" required>
+        <p class="hint">Terisi otomatis dari slug, tetap bisa diedit manual.</p>
+      </div>
+
+      <div class="field-group">
+        <label for="usiaSelect">Usia / Umur <span class="req">*</span></label>
+        <select id="usiaSelect">
+          <option value="5-7 tahun">5-7 tahun</option>
+          <option value="5-8 tahun">5-8 tahun</option>
+          <option value="6-8 tahun" selected>6-8 tahun</option>
+          <option value="custom">Custom…</option>
+        </select>
+        <input id="usiaCustom" type="text" placeholder="Contoh: 7-10 tahun" hidden>
+      </div>
+
+      <div class="field-group full">
+        <label for="komponenInput">Komponen / Barang yang Dibutuhkan <span class="req">*</span></label>
+        <div class="tags-box" id="tagsBox">
+          <div id="tagsList" style="display:contents"></div>
+          <div class="tags-input-row">
+            <input id="komponenInput" type="text" placeholder="Ketik komponen lalu Enter atau pisah koma (cth: Conduct, Motor DC, LED)">
+            <button type="button" class="btn-mini" id="addTagBtn">+ Tambah</button>
+          </div>
+        </div>
+        <p class="hint">Tekan <strong>Enter</strong> atau ketik tanda koma (<code>,</code>) untuk menambahkan komponen menjadi tag.</p>
+      </div>
+
+      <div class="field-group full">
+        <label for="htmlCode">File <code>index.html</code> Lengkap <span class="req">*</span></label>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload file HTML">
+          <input id="fileInput" type="file" accept=".html,.htm,text/html" hidden>
+          <p><strong>Klik untuk pilih file <code>.html</code></strong> atau seret &amp; lepas file ke sini</p>
+        </div>
+        <div class="file-meta">
+          <span id="fileInfo">Belum ada file dipilih (atau paste langsung kode HTML di bawah).</span>
+          <div class="checks">
+            <span class="badge" id="chkDoctype">&lt;!DOCTYPE html&gt;</span>
+            <span class="badge" id="chkStructure">Objek DECK</span>
+          </div>
+        </div>
+        <textarea id="htmlCode" placeholder="Paste kode HTML lengkap hasil Gemini di sini (harus mengandung <!DOCTYPE html> dan DECK)..."></textarea>
+      </div>
+    </div>
+
+    <div id="formErr" class="alert err" role="alert" hidden></div>
+
+    <div class="actions">
+      <a class="btn btn-secondary" id="cancelBtn" href="/flashcard">Batal</a>
+      <button type="submit" class="btn" id="submitBtn">Add / Simpan Flashcard</button>
+    </div>
+  </form>
+
+  <section id="successBox" class="success-card" hidden>
+    <h2 id="successTitle">Flashcard berhasil disimpan!</h2>
+    <p id="successMsg"></p>
+    <p id="successNote">Vercel sedang melakukan <strong>redeploy otomatis</strong> (biasanya selesai dalam 30–60 detik). Begitu selesai, kartu misi baru akan otomatis muncul di daftar <strong>/flashcard</strong> beserta link bertokennya.</p>
+    <div class="success-actions">
+      <button type="button" class="btn" id="copyNewLinkBtn" hidden>Salin Link Misi</button>
+      <a class="btn btn-secondary" id="viewListLink" href="/flashcard">Lihat Daftar Flashcard</a>
+      <button type="button" class="btn btn-secondary" id="addAnotherBtn">+ Tambah Lagi</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <small>Dilarang menyebarkan tanpa seizin PLEGO · #JadiInovatorCilikBisa</small>
+    <div class="brand"><i>p</i>plego</div>
+  </div>
+</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SLUG_RE = /^[a-zA-Z0-9_-]{2,80}$/;
+
+let currentType = new URLSearchParams(location.search).get("tipe") === "quiz" ? "quiz" : "flashcard";
+let misiEditedManually = false;
+let tags = [];
+let lastSavedHref = "";
+
+function setType(type) {
+  currentType = type === "quiz" ? "quiz" : "flashcard";
+  const isQuiz = currentType === "quiz";
+  $("tabFlashcard").classList.toggle("active", !isQuiz);
+  $("tabFlashcard").setAttribute("aria-selected", String(!isQuiz));
+  $("tabQuiz").classList.toggle("active", isQuiz);
+  $("tabQuiz").setAttribute("aria-selected", String(isQuiz));
+
+  $("pageTitle").textContent = isQuiz ? "Tambah Quiz" : "Tambah Flashcard";
+  $("pageSub").innerHTML = isQuiz
+    ? "Tambahkan misi quiz baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat."
+    : "Tambahkan misi flashcard baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat.";
+  $("chkStructure").textContent = isQuiz ? "var Q= & UI" : "Objek DECK";
+  $("htmlCode").placeholder = isQuiz
+    ? "Paste kode HTML lengkap quiz PLEGO di sini (harus mengandung <!DOCTYPE html>, var Q=, dan UI)..."
+    : "Paste kode HTML lengkap hasil Gemini di sini (harus mengandung <!DOCTYPE html> dan DECK)...";
+  $("submitBtn").textContent = isQuiz ? "Add / Simpan Quiz" : "Add / Simpan Flashcard";
+  $("cancelBtn").href = isQuiz ? "/quiz" : "/flashcard";
+
+  const val = $("slug").value.trim();
+  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + "/index.html";
+  updateHtmlChecks();
+  showError("");
+}
+
+$("tabFlashcard").addEventListener("click", () => setType("flashcard"));
+$("tabQuiz").addEventListener("click", () => setType("quiz"));
+
+function slugToLabel(slug) {
+  const clean = slug.trim();
+  if (!clean) return "";
+  if (/^misi[-_]?/i.test(clean)) {
+    const rest = clean.replace(/^misi[-_]?/i, "").replace(/_/g, " ").trim();
+    return rest ? "Mission " + rest : "Mission";
+  }
+  return "Mission " + clean;
+}
+
+function renderTags() {
+  const list = $("tagsList");
+  list.innerHTML = "";
+  tags.forEach((t, idx) => {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.appendChild(document.createTextNode(t + " "));
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Hapus " + t);
+    btn.textContent = "×";
+    btn.addEventListener("click", () => {
+      tags.splice(idx, 1);
+      renderTags();
+    });
+    span.appendChild(btn);
+    list.appendChild(span);
+  });
+}
+
+function addTagsFromString(raw) {
+  const parts = String(raw).split(",").map(s => s.trim()).filter(Boolean);
+  let added = false;
+  for (const p of parts) {
+    if (!tags.some(t => t.toLowerCase() === p.toLowerCase())) {
+      tags.push(p);
+      added = true;
+    }
+  }
+  if (added) renderTags();
+}
+
+function updateHtmlChecks() {
+  const val = $("htmlCode").value;
+  const hasDoc = /<!doctype\s+html>/i.test(val);
+  const hasStructure = currentType === "quiz"
+    ? /\bQ\s*=/.test(val) && /\bUI\b/.test(val)
+    : /\bDECK\b/.test(val);
+  const setBadge = (el, ok) => {
+    el.className = "badge " + (val.trim() ? (ok ? "ok" : "bad") : "");
+  };
+  setBadge($("chkDoctype"), hasDoc);
+  setBadge($("chkStructure"), hasStructure);
+}
+
+function showError(msg) {
+  const el = $("formErr");
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+$("slug").addEventListener("input", e => {
+  const val = e.target.value.trim();
+  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + "/index.html";
+  const valid = !val || SLUG_RE.test(val);
+  e.target.classList.toggle("invalid", !valid);
+  if (!misiEditedManually) {
+    $("misi").value = slugToLabel(val);
+  }
+});
+
+$("misi").addEventListener("input", () => {
+  misiEditedManually = $("misi").value.trim().length > 0;
+});
+
+$("usiaSelect").addEventListener("change", e => {
+  const isCustom = e.target.value === "custom";
+  $("usiaCustom").hidden = !isCustom;
+  if (isCustom) $("usiaCustom").focus();
+});
+
+$("komponenInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === ",") {
+    e.preventDefault();
+    const val = $("komponenInput").value;
+    if (val.trim()) {
+      addTagsFromString(val);
+      $("komponenInput").value = "";
+    }
+  } else if (e.key === "Backspace" && !$("komponenInput").value && tags.length) {
+    tags.pop();
+    renderTags();
+  }
+});
+
+$("komponenInput").addEventListener("paste", e => {
+  const text = (e.clipboardData || window.clipboardData).getData("text");
+  if (text && text.includes(",")) {
+    e.preventDefault();
+    addTagsFromString(text);
+    $("komponenInput").value = "";
+  }
+});
+
+$("addTagBtn").addEventListener("click", () => {
+  const val = $("komponenInput").value;
+  if (val.trim()) {
+    addTagsFromString(val);
+    $("komponenInput").value = "";
+  }
+  $("komponenInput").focus();
+});
+
+function handleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("htmlCode").value = String(reader.result || "");
+    $("fileInfo").textContent = "File dimuat: " + file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+    updateHtmlChecks();
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+$("dropzone").addEventListener("click", () => $("fileInput").click());
+$("dropzone").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    $("fileInput").click();
+  }
+});
+$("fileInput").addEventListener("change", e => handleFile(e.target.files[0]));
+$("dropzone").addEventListener("dragover", e => {
+  e.preventDefault();
+  $("dropzone").classList.add("drag");
+});
+$("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("drag"));
+$("dropzone").addEventListener("drop", e => {
+  e.preventDefault();
+  $("dropzone").classList.remove("drag");
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    handleFile(e.dataTransfer.files[0]);
+  }
+});
+
+$("htmlCode").addEventListener("input", updateHtmlChecks);
+
+$("addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showError("");
+
+  // Flush sisa teks di input komponen jika belum di-Enter
+  const pendingTag = $("komponenInput").value.trim();
+  if (pendingTag) {
+    addTagsFromString(pendingTag);
+    $("komponenInput").value = "";
+  }
+
+  const slug = $("slug").value.trim();
+  const judul = $("judul").value.trim();
+  const misi = $("misi").value.trim();
+  const usia = $("usiaSelect").value === "custom"
+    ? $("usiaCustom").value.trim()
+    : $("usiaSelect").value;
+  const html = $("htmlCode").value;
+
+  if (!SLUG_RE.test(slug)) {
+    return showError("Slug tidak valid. Gunakan huruf, angka, '-' atau '_' tanpa spasi (2–80 karakter).");
+  }
+  if (!judul) return showError("Judul Misi wajib diisi.");
+  if (!misi) return showError("Label Misi wajib diisi.");
+  if (!usia) return showError("Usia wajib diisi.");
+  if (tags.length === 0) return showError("Tambahkan minimal 1 komponen.");
+  if (!html.trim()) return showError(`Kode HTML ${currentType} tidak boleh kosong.`);
+  if (!/<!doctype\s+html>/i.test(html)) {
+    return showError("Kode HTML harus lengkap (mengandung <!DOCTYPE html>).");
+  }
+  if (currentType === "flashcard" && !/\bDECK\b/.test(html)) {
+    return showError("Kode HTML flashcard harus mengandung objek DECK.");
+  }
+  if (currentType === "quiz" && (!/\bQ\s*=/.test(html) || !/\bUI\b/.test(html))) {
+    return showError("Kode HTML quiz harus mengandung var Q= dan objek UI.");
+  }
+
+  const btn = $("submitBtn");
+  const endpoint = currentType === "quiz" ? "/api/admin-add-quiz" : "/api/admin-add-flashcard";
+  btn.disabled = true;
+  btn.textContent = "Menyimpan ke GitHub…";
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug, judul, misi, usia, komponen: tags, html })
+    });
+
+    if (res.status === 401) {
+      location.replace("/");
+      return;
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      showError(data.error || `Gagal menyimpan ${currentType}.`);
+      return;
+    }
+
+    const labelType = currentType === "quiz" ? "Quiz" : "Flashcard";
+    const listPath = "/" + currentType;
+    const actionText = data.action === "updated" ? "di-update (tanpa duplikat)" : "ditambahkan";
+    lastSavedHref = data.href ? location.origin + data.href : "";
+    $("successTitle").textContent = `${labelType} berhasil disimpan!`;
+    $("successMsg").textContent =
+      `Misi "${judul}" (${data.slug || slug}) telah di-commit ke branch utama dan ${actionText} di api/misi.js.`;
+    $("successNote").innerHTML =
+      `Vercel sedang melakukan <strong>redeploy otomatis</strong> (biasanya selesai dalam 30–60 detik). Begitu selesai, kartu misi baru akan otomatis muncul di daftar <strong>${listPath}</strong> beserta link bertokennya.`;
+    $("viewListLink").href = listPath;
+    $("viewListLink").textContent = `Lihat Daftar ${labelType}`;
+    $("copyNewLinkBtn").hidden = !lastSavedHref;
+    $("addForm").hidden = true;
+    $("successBox").hidden = false;
+  } catch {
+    showError("Tidak bisa terhubung ke server. Periksa koneksi internet Anda.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = currentType === "quiz" ? "Add / Simpan Quiz" : "Add / Simpan Flashcard";
+  }
+});
+
+$("copyNewLinkBtn").addEventListener("click", async () => {
+  if (!lastSavedHref) return;
+  const btn = $("copyNewLinkBtn");
+  try {
+    await navigator.clipboard.writeText(lastSavedHref);
+    btn.textContent = "Link tersalin ✓";
+    setTimeout(() => { btn.textContent = "Salin Link Misi"; }, 2000);
+  } catch {
+    window.prompt("Salin link ini:", lastSavedHref);
+  }
+});
+
+$("addAnotherBtn").addEventListener("click", () => {
+  $("addForm").reset();
+  tags = [];
+  renderTags();
+  misiEditedManually = false;
+  $("usiaCustom").hidden = true;
+  $("slugPreview").textContent = currentType + "/<slug>/index.html";
+  $("fileInfo").textContent = "Belum ada file dipilih (atau paste langsung kode HTML di bawah).";
+  updateHtmlChecks();
+  showError("");
+  $("successBox").hidden = true;
+  $("addForm").hidden = false;
+  $("slug").focus();
+});
+
+setType(currentType);
+
+(async () => {
+  try {
+    const r = await fetch("/api/login", { credentials: "same-origin" });
+    const d = await r.json();
+    if (!d || !d.ok) return location.replace("/");
+    $("loadingState").hidden = true;
+    $("addForm").hidden = false;
+  } catch {
+    location.replace("/");
+  }
+})();
+</script>
+</body>
+</html>

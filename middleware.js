@@ -12,12 +12,14 @@ export const config = {
     "/quiz",
     "/quiz/:path*",
     "/materi",
-    "/materi/:path*"
+    "/materi/:path*",
+    "/admin",
+    "/admin/:path*"
   ]
 };
 
 const encoder = new TextEncoder();
-const SECTIONS = ["flashcard", "quiz", "materi"];
+const SECTIONS = ["flashcard", "quiz", "materi", "admin"];
 
 async function hmacHex(secret, message) {
   const key = await crypto.subtle.importKey(
@@ -83,6 +85,9 @@ export default async function middleware(request) {
 
   const cookies = getCookies(request);
   const isFullAuth = same(cookies.plego_auth || "", await hmacHex(accessCode, "plego-ok"));
+
+  // Halaman admisi: selalu wajib login penuh (tidak pernah memakai token)
+  if (section === "admin") return isFullAuth ? allow() : toHome(request);
 
   // Halaman daftar: hanya login penuh
   if (!slug) return isFullAuth ? allow() : toHome(request);
