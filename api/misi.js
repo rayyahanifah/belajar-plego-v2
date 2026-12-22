@@ -114,10 +114,13 @@ module.exports = (req, res) => {
 
   // Daftar misi
   const misi = MISI.filter(m => m[tipe]).map(m => ({
+    slug: m.slug,
     judul: m.judul,
     misi: m.misi,
     komponen: m.komponen,
     usia: m.usia,
+    flashcard: Boolean(m.flashcard),
+    quiz: Boolean(m.quiz),
     href: link(m)
   }));
   return res.status(200).json({ ok: true, misi });
