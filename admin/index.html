@@ -134,24 +134,24 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
   <form id="addForm" class="panel" hidden novalidate>
     <div class="form-grid">
       <div class="field-group">
-        <label for="slug">Slug / Nama Folder Misi <span class="req">*</span></label>
+        <label for="slug" id="slugLabel">Slug / Nama Folder Misi <span class="req">*</span></label>
         <input id="slug" type="text" placeholder="Misi-Gorontalo" autocomplete="off" required>
         <p class="hint" id="slugHint">Tanpa spasi/karakter ilegal. Target: <code id="slugPreview">flashcard/&lt;slug&gt;/index.html</code></p>
       </div>
 
       <div class="field-group">
-        <label for="judul">Judul Misi <span class="req">*</span></label>
+        <label for="judul" id="judulLabel">Judul Misi <span class="req">*</span></label>
         <input id="judul" type="text" placeholder="Sei Tabuk Water Barrier" required>
-        <p class="hint">Nama proyek atau judul utama kartu misi.</p>
+        <p class="hint" id="judulHint">Nama proyek atau judul utama kartu misi.</p>
       </div>
 
-      <div class="field-group">
+      <div class="field-group" id="misiGroup">
         <label for="misi">Label Misi <span class="req">*</span></label>
         <input id="misi" type="text" placeholder="Mission Gorontalo" required>
         <p class="hint">Terisi otomatis dari slug, tetap bisa diedit manual.</p>
       </div>
 
-      <div class="field-group">
+      <div class="field-group" id="usiaGroup">
         <label for="usiaSelect">Usia / Umur <span class="req">*</span></label>
         <select id="usiaSelect">
           <option value="5-7 tahun">5-7 tahun</option>
@@ -264,9 +264,24 @@ function setType(type) {
       ? "Tambahkan misi quiz baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat."
       : "Tambahkan misi flashcard baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat.");
 
+  $("slugLabel").innerHTML = isMateri
+    ? 'Slug / Nama Folder Materi <span class="req">*</span>'
+    : 'Slug / Nama Folder Misi <span class="req">*</span>';
+  $("judulLabel").innerHTML = isMateri
+    ? 'Judul Materi <span class="req">*</span>'
+    : 'Judul Misi <span class="req">*</span>';
+  $("judulHint").textContent = isMateri
+    ? "Nama materi atau proyek yang tampil di kartu."
+    : "Nama proyek atau judul utama kartu misi.";
+  $("misiGroup").hidden = isMateri;
+  $("usiaGroup").hidden = isMateri;
+
   $("komponenLabel").innerHTML = isMateri
-    ? 'Komponen / Tags <span class="hint">(opsional)</span>'
+    ? 'Alat / Tools / Software <span class="hint">(opsional)</span>'
     : 'Komponen / Barang yang Dibutuhkan <span class="req">*</span>';
+  $("komponenInput").placeholder = isMateri
+    ? "Contoh: Roblox Studio, Luau, Scratch, Motor DC"
+    : "Ketik komponen lalu Enter atau pisah koma (cth: Conduct, Motor DC, LED)";
 
   $("htmlSection").hidden = isMateri;
   $("pdfSection").hidden = !isMateri;
@@ -488,18 +503,20 @@ $("addForm").addEventListener("submit", async e => {
 
   const slug = $("slug").value.trim();
   const judul = $("judul").value.trim();
-  const misi = $("misi").value.trim();
-  const usia = $("usiaSelect").value === "custom"
-    ? $("usiaCustom").value.trim()
-    : $("usiaSelect").value;
+  const misi = currentType === "materi"
+    ? ($("misi").value.trim() || slugToLabel(slug))
+    : $("misi").value.trim();
+  const usia = currentType === "materi"
+    ? ""
+    : ($("usiaSelect").value === "custom" ? $("usiaCustom").value.trim() : $("usiaSelect").value);
   const html = $("htmlCode").value;
 
   if (!SLUG_RE.test(slug)) {
     return showError("Slug tidak valid. Gunakan huruf, angka, '-' atau '_' tanpa spasi (2–80 karakter).");
   }
-  if (!judul) return showError("Judul Misi wajib diisi.");
-  if (!misi) return showError("Label Misi wajib diisi.");
-  if (!usia) return showError("Usia wajib diisi.");
+  if (!judul) return showError(currentType === "materi" ? "Judul Materi wajib diisi." : "Judul Misi wajib diisi.");
+  if (currentType !== "materi" && !misi) return showError("Label Misi wajib diisi.");
+  if (currentType !== "materi" && !usia) return showError("Usia wajib diisi.");
   if (currentType !== "materi" && tags.length === 0) return showError("Tambahkan minimal 1 komponen.");
 
   if (currentType === "materi") {

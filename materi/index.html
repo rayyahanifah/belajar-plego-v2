@@ -135,9 +135,9 @@ function tampil(list) {
           <button type="button" class="icon-btn del" data-del="${esc(slug)}" title="Hapus misi" aria-label="Hapus ${esc(m.judul)}"><svg viewBox="0 0 24 24">${ICON_DEL}</svg></button>
         </div>
       </div>
-      <div class="misi">${esc(m.misi)}</div>
+      <div class="misi">${esc(slug)}</div>
       <h2>${esc(m.judul)}</h2>
-      <div class="chips">${(m.komponen || []).concat(m.usia ? [m.usia] : []).map(k => `<span class="chip">${esc(k)}</span>`).join("")}</div>
+      <div class="chips">${(m.komponen || []).map(k => `<span class="chip">${esc(k)}</span>`).join("")}</div>
       <div class="card-actions">
         <a class="act-btn pri" href="${esc(m.href)}">Buka</a>
         <a class="act-btn" href="${esc(presentHref(m.href))}">Presentasi</a>

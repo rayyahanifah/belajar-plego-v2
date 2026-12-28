@@ -37,9 +37,7 @@ module.exports = async (req, res) => {
         "Slug tidak valid. Gunakan huruf, angka, tanda hubung (-), atau underscore (_) tanpa spasi (2–80 karakter)."
     });
   }
-  if (!judul) return res.status(400).json({ ok: false, error: "Judul materi/misi wajib diisi." });
-  if (!misi) return res.status(400).json({ ok: false, error: "Label misi wajib diisi." });
-  if (!usia) return res.status(400).json({ ok: false, error: "Usia wajib diisi." });
+  if (!judul) return res.status(400).json({ ok: false, error: "Judul materi wajib diisi." });
 
   const pdfCheck = validatePdfBase64(body.pdfBase64);
   if (pdfCheck.error) {

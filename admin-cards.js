@@ -50,8 +50,8 @@
           '<div class="pm-grid">' +
             '<div class="pm-field"><label for="pm-slug">Slug</label><input id="pm-slug" type="text" readonly></div>' +
             '<div class="pm-field"><label for="pm-judul">Judul Misi</label><input id="pm-judul" type="text" required></div>' +
-            '<div class="pm-field"><label for="pm-misi">Label Misi</label><input id="pm-misi" type="text" required></div>' +
-            '<div class="pm-field"><label for="pm-usia-sel">Usia</label>' +
+            '<div class="pm-field" id="pm-misi-wrap"><label for="pm-misi">Label Misi</label><input id="pm-misi" type="text"></div>' +
+            '<div class="pm-field" id="pm-usia-wrap"><label for="pm-usia-sel">Usia</label>' +
               '<select id="pm-usia-sel">' +
                 '<option value="5-7 tahun">5-7 tahun</option>' +
                 '<option value="5-8 tahun">5-8 tahun</option>' +
@@ -244,6 +244,9 @@
       el("pm-slug").value = item.slug || "";
       el("pm-judul").value = item.judul || "";
       el("pm-misi").value = item.misi || "";
+      el("pm-misi").required = tipe !== "materi";
+      el("pm-misi-wrap").hidden = tipe === "materi";
+      el("pm-usia-wrap").hidden = tipe === "materi";
       var presets = ["5-7 tahun", "5-8 tahun", "6-8 tahun"];
       if (presets.indexOf(item.usia) !== -1) {
         el("pm-usia-sel").value = item.usia;
@@ -255,7 +258,8 @@
       }
       el("pm-komp").value = (item.komponen || []).join(", ");
       el("pm-komp").required = tipe !== "materi";
-      el("pm-komp-lbl").textContent = tipe === "materi" ? "Komponen / Tags (opsional, pisah koma)" : "Komponen (pisah koma)";
+      el("pm-komp-lbl").textContent = tipe === "materi" ? "Alat / Tools / Software (opsional, pisah koma)" : "Komponen (pisah koma)";
+      el("pm-komp").placeholder = tipe === "materi" ? "Roblox Studio, Luau, Scratch" : "Conduct, Motor DC, LED";
       el("pm-fc").checked = Boolean(item.flashcard);
       el("pm-qz").checked = Boolean(item.quiz);
       el("pm-mt").checked = Boolean(item.materi);

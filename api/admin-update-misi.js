@@ -45,8 +45,8 @@ module.exports = async (req, res) => {
     });
   }
   if (!judul) return res.status(400).json({ ok: false, error: "Judul misi wajib diisi." });
-  if (!misi) return res.status(400).json({ ok: false, error: "Label misi wajib diisi." });
-  if (!usia) return res.status(400).json({ ok: false, error: "Usia wajib diisi." });
+  if (tipe !== "materi" && !misi) return res.status(400).json({ ok: false, error: "Label misi wajib diisi." });
+  if (tipe !== "materi" && !usia) return res.status(400).json({ ok: false, error: "Usia wajib diisi." });
   if (tipe !== "materi" && komponen.length === 0) {
     return res.status(400).json({ ok: false, error: "Minimal 1 komponen wajib diisi." });
   }
