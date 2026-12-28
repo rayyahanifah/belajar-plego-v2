@@ -53,6 +53,7 @@ const MISI = [{ slug: "Misi-Ambon",     judul: "Spice Conveyor",        misi: "M
   { slug: "Misi-Sumbawa", judul: "FireFighter Drone", misi: "Mission Sumbawa", komponen: ["micro:bit", "Expansion Board", "Grove WiFi 8266 Module", "Servo/DC Motor", "Blynk Button Widget"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-BiakRed", judul: "Design Your Solution", misi: "Mission BiakRed", komponen: ["micro:bit", "Expansion Board", "Servo/DC Motor/Katrol"], usia: "6-8 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Waingapu", judul: "Automatic Windows", misi: "Mission Waingapu", komponen: ["micro:bit", "Expansion Board", "Ultrasonic Sensor","LDR","Servo Motor"], usia: "6-8 tahun", flashcard: true, quiz: true },
+  { slug: "Roblox-Scripting-Pemula", judul: "Pemrograman untuk Pemula di Roblox", misi: "Mission Roblox-Scripting-Pemula", komponen: ["Roblox Studio"], usia: "", flashcard: false, quiz: false, materi: true, materiSource: "gdrive", gdriveId: "11eHNvrRpXX1yy9fhbz3dTP8m7nVpwcjs" },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
