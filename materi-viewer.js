@@ -8,6 +8,7 @@
   var token = params.get("token") || "";
   var startPresent = params.get("mode") === "presentasi";
   var isGdrive = meta.materiSource === "gdrive";
+  var HIDE_DOWNLOAD_IN_PRESENTATION = meta.hideDownloadInPresentation !== false;
   var pdfUrl = isGdrive
     ? "/api/materi/file?slug=" + encodeURIComponent(slug) + (token ? "&token=" + encodeURIComponent(token) : "")
     : "/materi/" + encodeURIComponent(slug) + "/index.pdf" + (token ? "?token=" + encodeURIComponent(token) : "");
@@ -32,8 +33,12 @@
     "#mv-canvas{display:block;max-width:100%;height:auto}" +
     ".mv-status{padding:32px 16px;text-align:center;color:var(--muted);font-weight:600}" +
     ".mv-fallback{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px;text-align:center;max-width:460px;margin-top:24px}" +
+    ".mv-notice{max-width:860px;width:100%;margin:0 auto 14px;padding:10px 14px;border-radius:12px;background:rgba(232,183,48,.12);border:1px solid rgba(232,183,48,.45);color:var(--ink);font-size:13px;line-height:1.45}" +
     "body.mv-pres{background:#0E1630;color:#F4F5F9;overflow:hidden}" +
-    "body.mv-pres .mv-bar{position:fixed;bottom:16px;top:auto;left:50%;transform:translateX(-50%);border-radius:999px;border:1.5px solid rgba(255,255,255,.16);background:rgba(24,34,63,.92);backdrop-filter:blur(8px);padding:8px 14px;box-shadow:0 14px 36px rgba(0,0,0,.45)}" +
+    "body.mv-pres .mv-notice{display:none!important}" +
+    "body.mv-pres .mv-bar{position:fixed;bottom:16px;top:auto;left:50%;transform:translateX(-50%) translateY(0);border-radius:999px;border:1.5px solid rgba(255,255,255,.16);background:rgba(24,34,63,.92);backdrop-filter:blur(8px);padding:8px 14px;box-shadow:0 14px 36px rgba(0,0,0,.45);transition:opacity .25s ease,transform .25s ease}" +
+    "body.mv-pres.mv-bar-hidden .mv-bar{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(16px)}" +
+    "body.mv-pres.mv-hide-dl #mv-dl{display:none!important}" +
     "body.mv-pres .mv-title,body.mv-pres .mv-tutor-only{display:none!important}" +
     "body.mv-pres .mv-stage{height:100vh;padding:14px 14px 82px;justify-content:center;align-items:center}" +
     "body.mv-pres .mv-canvas-wrap{max-height:calc(100vh - 96px);display:flex;align-items:center;justify-content:center;background:#fff}" +
@@ -61,6 +66,7 @@
       '</div>' +
     '</header>' +
     '<main class="mv-stage" id="mv-stage">' +
+      '<div class="mv-notice" role="note">⚠️ <strong>Catatan Penggunaan:</strong> Harap hindari buka-tutup atau navigasi bolak-balik berulang kali demi menjaga stabilitas kuota layanan.</div>' +
       '<div class="mv-status" id="mv-status">Memuat dokumen PDF…</div>' +
       '<div class="mv-canvas-wrap" id="mv-wrap" hidden><canvas id="mv-canvas"></canvas></div>' +
       '<div class="mv-fallback" id="mv-fallback" hidden>' +
@@ -78,6 +84,36 @@
   var rendering = false;
   var pendingPage = null;
   var isPres = false;
+  var hideTimer = null;
+  var hoveringBar = false;
+  var barEl = document.querySelector(".mv-bar");
+
+  if (HIDE_DOWNLOAD_IN_PRESENTATION) {
+    document.body.classList.add("mv-hide-dl");
+  }
+
+  function showPresBar() {
+    document.body.classList.remove("mv-bar-hidden");
+    clearTimeout(hideTimer);
+    if (!isPres || hoveringBar) return;
+    hideTimer = setTimeout(function () {
+      if (isPres && !hoveringBar) {
+        document.body.classList.add("mv-bar-hidden");
+      }
+    }, 2800);
+  }
+
+  if (barEl) {
+    barEl.addEventListener("mouseenter", function () {
+      hoveringBar = true;
+      clearTimeout(hideTimer);
+      document.body.classList.remove("mv-bar-hidden");
+    });
+    barEl.addEventListener("mouseleave", function () {
+      hoveringBar = false;
+      if (isPres) showPresBar();
+    });
+  }
 
   function updateControls() {
     var total = pdfDoc ? pdfDoc.numPages : 0;
@@ -148,6 +184,12 @@
   function setPresentation(on) {
     isPres = Boolean(on);
     document.body.classList.toggle("mv-pres", isPres);
+    if (isPres) {
+      showPresBar();
+    } else {
+      clearTimeout(hideTimer);
+      document.body.classList.remove("mv-bar-hidden");
+    }
     if (isPres && document.documentElement.requestFullscreen && !document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(function () {});
     } else if (!isPres && document.fullscreenElement && document.exitFullscreen) {
@@ -172,13 +214,18 @@
   document.addEventListener("fullscreenchange", function () {
     if (!document.fullscreenElement && isPres) {
       isPres = false;
-      document.body.classList.remove("mv-pres");
+      clearTimeout(hideTimer);
+      document.body.classList.remove("mv-pres", "mv-bar-hidden");
       updateControls();
       if (pdfDoc) queueRender(pageNum);
     }
   });
 
+  document.addEventListener("mousemove", function () { if (isPres) showPresBar(); }, { passive: true });
+  document.addEventListener("pointerdown", function () { if (isPres) showPresBar(); }, { passive: true });
+
   document.addEventListener("keydown", function (e) {
+    if (isPres) showPresBar();
     if (e.key === "ArrowLeft" || e.key === "PageUp") goPrev();
     else if (e.key === "ArrowRight" || e.key === "PageDown" || (isPres && e.key === " ")) {
       if (isPres && e.key === " ") e.preventDefault();
@@ -243,6 +290,7 @@
         if (startPresent) {
           isPres = true;
           document.body.classList.add("mv-pres");
+          showPresBar();
           updateControls();
         }
         renderPage(1);

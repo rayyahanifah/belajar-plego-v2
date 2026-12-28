@@ -634,6 +634,7 @@ $("addForm").addEventListener("submit", async e => {
       `Vercel sedang melakukan <strong>redeploy otomatis</strong> (biasanya selesai dalam 30–60 detik). Begitu selesai, kartu misi baru akan otomatis muncul di daftar <strong>${listPath}</strong> beserta link bertokennya.`;
     $("viewListLink").href = listPath;
     $("viewListLink").textContent = `Lihat Daftar ${labelType}`;
+    $("copyNewLinkBtn").textContent = currentType === "materi" ? "Salin Link Materi" : "Salin Link Misi";
     $("copyNewLinkBtn").hidden = !lastSavedHref;
     $("addForm").hidden = true;
     $("successBox").hidden = false;
@@ -650,10 +651,11 @@ $("addForm").addEventListener("submit", async e => {
 $("copyNewLinkBtn").addEventListener("click", async () => {
   if (!lastSavedHref) return;
   const btn = $("copyNewLinkBtn");
+  const defaultLabel = currentType === "materi" ? "Salin Link Materi" : "Salin Link Misi";
   try {
     await navigator.clipboard.writeText(lastSavedHref);
     btn.textContent = "Link tersalin ✓";
-    setTimeout(() => { btn.textContent = "Salin Link Misi"; }, 2000);
+    setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
   } catch {
     window.prompt("Salin link ini:", lastSavedHref);
   }
