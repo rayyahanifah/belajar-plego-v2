@@ -7,7 +7,11 @@
   var params = new URLSearchParams(location.search);
   var token = params.get("token") || "";
   var startPresent = params.get("mode") === "presentasi";
-  var pdfUrl = "/materi/" + encodeURIComponent(slug) + "/index.pdf" + (token ? "?token=" + encodeURIComponent(token) : "");
+  var isGdrive = meta.materiSource === "gdrive";
+  var pdfUrl = isGdrive
+    ? "/api/materi/file?slug=" + encodeURIComponent(slug) + (token ? "&token=" + encodeURIComponent(token) : "")
+    : "/materi/" + encodeURIComponent(slug) + "/index.pdf" + (token ? "?token=" + encodeURIComponent(token) : "");
+  var downloadUrl = isGdrive ? pdfUrl + "&download=1" : pdfUrl;
 
   var css = document.createElement("style");
   css.textContent =
@@ -52,7 +56,7 @@
       '</div>' +
       '<div class="mv-right">' +
         '<button type="button" class="mv-btn pri" id="mv-pres-btn">Presentasi</button>' +
-        '<a class="mv-btn" id="mv-dl" href="' + pdfUrl + '" download="' + slug + '.pdf">Download</a>' +
+        '<a class="mv-btn" id="mv-dl" href="' + downloadUrl + '" download="' + slug + '.pdf">Download</a>' +
         '<button type="button" class="mv-btn mv-tutor-only" id="mv-copy" hidden>Salin link</button>' +
       '</div>' +
     '</header>' +
@@ -60,8 +64,8 @@
       '<div class="mv-status" id="mv-status">Memuat dokumen PDF…</div>' +
       '<div class="mv-canvas-wrap" id="mv-wrap" hidden><canvas id="mv-canvas"></canvas></div>' +
       '<div class="mv-fallback" id="mv-fallback" hidden>' +
-        '<p>Dokumen PDF tidak dapat ditampilkan langsung di pratinjau.</p>' +
-        '<a class="mv-btn pri" href="' + pdfUrl + '" download="' + slug + '.pdf">Download PDF</a>' +
+        '<p id="mv-fallback-msg">Dokumen PDF tidak dapat ditampilkan langsung di pratinjau.</p>' +
+        '<a class="mv-btn pri" href="' + downloadUrl + '" download="' + slug + '.pdf">Download PDF</a>' +
       '</div>' +
     '</main>';
 
@@ -243,8 +247,12 @@
         }
         renderPage(1);
       })
-      .catch(function () {
+      .catch(function (err) {
         el("mv-status").hidden = true;
+        if (isGdrive) {
+          el("mv-fallback-msg").textContent =
+            "Gagal memuat PDF dari Google Drive (file berukuran besar mungkin melebihi batas ukuran/timeout serverless Vercel, atau akses file belum dibuka ke publik).";
+        }
         el("mv-fallback").hidden = false;
       });
   }

@@ -43,6 +43,10 @@ h1{margin:0;font-size:clamp(30px,5.5vw,46px);line-height:1.08;font-weight:800;le
 .tab-btn{font:inherit;font-size:14px;font-weight:700;padding:10px 20px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .tab-btn:hover{color:var(--ink)}
 .tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 4px 12px rgba(24,34,63,.10)}
+.src-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.src-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--btn-line);border-radius:14px;cursor:pointer;background:var(--surface);font-size:14px;font-weight:700}
+.src-opt:has(input:checked){border-color:var(--gold);background:var(--chip)}
+.src-opt input{accent-color:var(--gold);width:17px;height:17px;margin:0}
 
 .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -191,17 +195,27 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
       </div>
 
       <div class="field-group full" id="pdfSection" hidden>
-        <label for="pdfInput">File Materi <code>.pdf</code> <span class="req">*</span></label>
-        <div class="dropzone" id="pdfDropzone" tabindex="0" role="button" aria-label="Upload file PDF">
-          <input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden>
-          <p><strong>Klik untuk pilih file <code>.pdf</code></strong> atau seret &amp; lepas file ke sini (maks. 3 MB)</p>
+        <label>Sumber File Materi (Pilih Salah Satu) <span class="req">*</span></label>
+        <div class="src-toggle" role="radiogroup" aria-label="Sumber file materi">
+          <label class="src-opt"><input type="radio" name="materiSource" value="upload" checked> Upload File PDF</label>
+          <label class="src-opt"><input type="radio" name="materiSource" value="gdrive"> Link Google Drive</label>
         </div>
-        <div class="file-meta">
-          <span id="pdfInfo">Belum ada file PDF dipilih.</span>
-          <div class="checks">
-            <span class="badge" id="chkPdfType">Format PDF</span>
-            <span class="badge" id="chkPdfSize">Maks 3 MB</span>
+        <div id="pdfUploadWrap">
+          <div class="dropzone" id="pdfDropzone" tabindex="0" role="button" aria-label="Upload file PDF">
+            <input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden>
+            <p><strong>Klik untuk pilih file <code>.pdf</code></strong> atau seret &amp; lepas file ke sini (maks. 3 MB)</p>
           </div>
+          <div class="file-meta">
+            <span id="pdfInfo">Belum ada file PDF dipilih.</span>
+            <div class="checks">
+              <span class="badge" id="chkPdfType">Format PDF</span>
+              <span class="badge" id="chkPdfSize">Maks 3 MB</span>
+            </div>
+          </div>
+        </div>
+        <div id="gdriveWrap" hidden>
+          <input id="gdriveInput" type="text" placeholder="https://drive.google.com/file/d/.../view?usp=sharing atau File ID Google Drive">
+          <p class="hint" style="margin-top:6px">Gunakan untuk PDF berukuran besar (mis. 25 MB). Pastikan akses file di Google Drive diset ke <strong>Anyone with the link (Viewer)</strong>.</p>
         </div>
       </div>
     </div>
@@ -245,6 +259,36 @@ let tags = [];
 let lastSavedHref = "";
 let pdfBase64Data = "";
 let pdfByteSize = 0;
+let materiSourceMode = "upload";
+
+function setMateriSourceMode(mode) {
+  materiSourceMode = mode === "gdrive" ? "gdrive" : "upload";
+  const isGdrive = materiSourceMode === "gdrive";
+  $("pdfUploadWrap").hidden = isGdrive;
+  $("gdriveWrap").hidden = !isGdrive;
+
+  if (isGdrive) {
+    $("pdfInput").value = "";
+    pdfBase64Data = "";
+    pdfByteSize = 0;
+    $("pdfInfo").textContent = "Belum ada file PDF dipilih.";
+    $("chkPdfType").className = "badge";
+    $("chkPdfSize").className = "badge";
+  } else {
+    $("gdriveInput").value = "";
+  }
+
+  const val = $("slug").value.trim();
+  if (currentType === "materi") {
+    $("slugPreview").textContent = isGdrive
+      ? "materi/" + (val || "<slug>") + "/index.html (via /api/materi/file)"
+      : "materi/" + (val || "<slug>") + "/index.pdf";
+  }
+}
+
+document.querySelectorAll('input[name="materiSource"]').forEach(r => {
+  r.addEventListener("change", e => setMateriSourceMode(e.target.value));
+});
 
 function setType(type) {
   currentType = type === "quiz" ? "quiz" : (type === "materi" ? "materi" : "flashcard");
@@ -294,7 +338,11 @@ function setType(type) {
   $("cancelBtn").href = "/" + currentType;
 
   const val = $("slug").value.trim();
-  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + (isMateri ? "/index.pdf" : "/index.html");
+  $("slugPreview").textContent = isMateri
+    ? (materiSourceMode === "gdrive"
+      ? "materi/" + (val || "<slug>") + "/index.html (via /api/materi/file)"
+      : "materi/" + (val || "<slug>") + "/index.pdf")
+    : currentType + "/" + (val || "<slug>") + "/index.html";
   updateHtmlChecks();
   showError("");
 }
@@ -366,7 +414,11 @@ function showError(msg) {
 
 $("slug").addEventListener("input", e => {
   const val = e.target.value.trim();
-  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + (currentType === "materi" ? "/index.pdf" : "/index.html");
+  $("slugPreview").textContent = currentType === "materi"
+    ? (materiSourceMode === "gdrive"
+      ? "materi/" + (val || "<slug>") + "/index.html (via /api/materi/file)"
+      : "materi/" + (val || "<slug>") + "/index.pdf")
+    : currentType + "/" + (val || "<slug>") + "/index.html";
   const valid = !val || SLUG_RE.test(val);
   e.target.classList.toggle("invalid", !valid);
   if (!misiEditedManually) {
@@ -520,7 +572,12 @@ $("addForm").addEventListener("submit", async e => {
   if (currentType !== "materi" && tags.length === 0) return showError("Tambahkan minimal 1 komponen.");
 
   if (currentType === "materi") {
-    if (!pdfBase64Data) return showError("Silakan pilih file PDF yang valid (maksimal 3 MB).");
+    if (materiSourceMode === "upload") {
+      if (!pdfBase64Data) return showError("Silakan pilih file PDF yang valid (maksimal 3 MB).");
+    } else {
+      const gdVal = $("gdriveInput").value.trim();
+      if (!gdVal) return showError("Masukkan link atau ID Google Drive yang valid.");
+    }
   } else {
     if (!html.trim()) return showError(`Kode HTML ${currentType} tidak boleh kosong.`);
     if (!/<!doctype\s+html>/i.test(html)) {
@@ -539,7 +596,9 @@ $("addForm").addEventListener("submit", async e => {
     ? "/api/admin-add-materi"
     : (currentType === "quiz" ? "/api/admin-add-quiz" : "/api/admin-add-flashcard");
   const payload = currentType === "materi"
-    ? { slug, judul, misi, usia, komponen: tags, pdfBase64: pdfBase64Data }
+    ? (materiSourceMode === "gdrive"
+      ? { slug, judul, misi, usia, komponen: tags, sourceType: "gdrive", gdriveUrl: $("gdriveInput").value.trim() }
+      : { slug, judul, misi, usia, komponen: tags, sourceType: "upload", pdfBase64: pdfBase64Data })
     : { slug, judul, misi, usia, komponen: tags, html };
 
   btn.disabled = true;
@@ -606,13 +665,10 @@ $("addAnotherBtn").addEventListener("click", () => {
   renderTags();
   misiEditedManually = false;
   $("usiaCustom").hidden = true;
-  $("slugPreview").textContent = currentType + "/<slug>" + (currentType === "materi" ? "/index.pdf" : "/index.html");
+  const uploadRadio = document.querySelector('input[name="materiSource"][value="upload"]');
+  if (uploadRadio) uploadRadio.checked = true;
+  setMateriSourceMode("upload");
   $("fileInfo").textContent = "Belum ada file dipilih (atau paste langsung kode HTML di bawah).";
-  pdfBase64Data = "";
-  pdfByteSize = 0;
-  $("pdfInfo").textContent = "Belum ada file PDF dipilih.";
-  $("chkPdfType").className = "badge";
-  $("chkPdfSize").className = "badge";
   updateHtmlChecks();
   showError("");
   $("successBox").hidden = true;

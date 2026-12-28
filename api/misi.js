@@ -111,19 +111,28 @@ module.exports = (req, res) => {
   }
 
   // Daftar misi
-  const misi = MISI.filter(m => m[tipe]).map(m => ({
-    slug: m.slug,
-    judul: m.judul,
-    misi: m.misi,
-    komponen: m.komponen,
-    usia: m.usia,
-    flashcard: Boolean(m.flashcard),
-    quiz: Boolean(m.quiz),
-    materi: Boolean(m.materi),
-    href: link(m),
-    pdfHref: tipe === "materi"
-      ? `/materi/${m.slug}/index.pdf?token=${signScope(shareSecret, `materi:${m.slug}`)}`
-      : undefined
-  }));
+  const misi = MISI.filter(m => m[tipe]).map(m => {
+    const token = signScope(shareSecret, `${tipe}:${m.slug}`);
+    const isGdrive = m.materiSource === "gdrive" && Boolean(m.gdriveId);
+    return {
+      slug: m.slug,
+      judul: m.judul,
+      misi: m.misi,
+      komponen: m.komponen,
+      usia: m.usia,
+      flashcard: Boolean(m.flashcard),
+      quiz: Boolean(m.quiz),
+      materi: Boolean(m.materi),
+      materiSource: m.materi ? (isGdrive ? "gdrive" : "upload") : undefined,
+      href: `/${tipe}/${m.slug}?token=${token}`,
+      pdfHref: tipe === "materi"
+        ? (isGdrive
+          ? `/api/materi/file?slug=${encodeURIComponent(m.slug)}&token=${token}`
+          : `/materi/${m.slug}/index.pdf?token=${token}`)
+        : undefined
+    };
+  });
   return res.status(200).json({ ok: true, misi });
 };
+
+module.exports.MISI = MISI;

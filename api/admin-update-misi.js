@@ -5,11 +5,13 @@ const {
   githubRequest,
   putGithubFile,
   putGithubFileBase64,
+  deleteGithubFile,
   parseMisiBlock,
   upsertMisiEntry,
   normalizeKomponen,
   validateHtmlForType,
   validatePdfBase64,
+  parseGoogleDriveId,
   buildMateriViewerHtml,
   ensureTutorTools
 } = require("../lib/admin-misi");
@@ -33,7 +35,9 @@ module.exports = async (req, res) => {
   const komponen = normalizeKomponen(body.komponen);
   const rawHtml = typeof body.html === "string" ? body.html : "";
   const htmlTrimmed = rawHtml.trim();
+  const sourceType = body.sourceType === "gdrive" ? "gdrive" : (body.sourceType === "upload" ? "upload" : "");
   const rawPdf = typeof body.pdfBase64 === "string" ? body.pdfBase64.trim() : "";
+  const rawGdrive = typeof body.gdriveUrl === "string" ? body.gdriveUrl.trim() : "";
 
   if (!slug || !/^[a-zA-Z0-9_-]{2,80}$/.test(slug)) {
     return res.status(400).json({ ok: false, error: "Slug misi tidak valid." });
@@ -58,11 +62,25 @@ module.exports = async (req, res) => {
     }
   }
 
+  if (rawPdf && rawGdrive) {
+    return res.status(400).json({
+      ok: false,
+      error: "Sumber file saling eksklusif: tidak boleh mengirim file PDF dan link Google Drive bersamaan."
+    });
+  }
+
   let pdfCheck = null;
+  let gdriveId = null;
   if (tipe === "materi" && rawPdf) {
     pdfCheck = validatePdfBase64(rawPdf);
     if (pdfCheck.error) {
       return res.status(400).json({ ok: false, error: pdfCheck.error });
+    }
+  }
+  if (tipe === "materi" && rawGdrive) {
+    gdriveId = parseGoogleDriveId(rawGdrive);
+    if (!gdriveId) {
+      return res.status(400).json({ ok: false, error: "Link atau ID Google Drive tidak valid." });
     }
   }
 
@@ -101,7 +119,37 @@ module.exports = async (req, res) => {
       typeof body.materi === "boolean" ? body.materi : Boolean(existing.materi);
 
     let fileUpdated = false;
-    if (tipe === "materi" && pdfCheck) {
+    let nextMateriSource = existing.materiSource || "upload";
+    let nextGdriveId = existing.gdriveId || "";
+
+    if (tipe === "materi" && (sourceType === "gdrive" || gdriveId)) {
+      if (!gdriveId) {
+        return res.status(400).json({ ok: false, error: "Link atau ID Google Drive wajib diisi saat memilih sumber Google Drive." });
+      }
+      nextMateriSource = "gdrive";
+      nextGdriveId = gdriveId;
+      await deleteGithubFile(
+        env.apiBase,
+        `materi/${canonicalSlug}/index.pdf`,
+        env.githubBranch,
+        env.githubToken,
+        `chore(materi): switch ${canonicalSlug} to gdrive`
+      );
+      const viewerCommit = await putGithubFile(
+        env.apiBase,
+        `materi/${canonicalSlug}/index.html`,
+        env.githubBranch,
+        env.githubToken,
+        buildMateriViewerHtml({ slug: canonicalSlug, judul, misi, usia, materiSource: "gdrive" }),
+        `feat(materi): update viewer ${canonicalSlug}`
+      );
+      if (!viewerCommit.ok) {
+        return res.status(502).json({ ok: false, error: viewerCommit.error });
+      }
+      fileUpdated = true;
+    } else if (tipe === "materi" && pdfCheck) {
+      nextMateriSource = "upload";
+      nextGdriveId = "";
       const pdfCommit = await putGithubFileBase64(
         env.apiBase,
         `materi/${canonicalSlug}/index.pdf`,
@@ -118,7 +166,7 @@ module.exports = async (req, res) => {
         `materi/${canonicalSlug}/index.html`,
         env.githubBranch,
         env.githubToken,
-        buildMateriViewerHtml({ slug: canonicalSlug, judul, misi, usia }),
+        buildMateriViewerHtml({ slug: canonicalSlug, judul, misi, usia, materiSource: "upload" }),
         `feat(materi): update viewer ${canonicalSlug}`
       );
       if (!viewerCommit.ok) {
@@ -151,7 +199,9 @@ module.exports = async (req, res) => {
         usia,
         flashcard: flashcardFlag,
         quiz: quizFlag,
-        materi: materiFlag
+        materi: materiFlag,
+        materiSource: materiFlag ? nextMateriSource : undefined,
+        gdriveId: materiFlag && nextMateriSource === "gdrive" ? nextGdriveId : ""
       },
       tipe
     );

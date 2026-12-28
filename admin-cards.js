@@ -72,9 +72,20 @@
               '<input id="pm-file" type="file" accept=".html,.htm,text/html">' +
               '<textarea id="pm-html" placeholder="Kosongkan jika tidak ingin mengubah file HTML yang ada..."></textarea>' +
             '</div>' +
-            '<div class="pm-field pm-full" id="pm-pdf-wrap" hidden><label for="pm-pdf-file">Ganti File <code>.pdf</code> (Opsional, maks 3 MB)</label>' +
-              '<input id="pm-pdf-file" type="file" accept=".pdf,application/pdf">' +
-              '<small id="pm-pdf-note" style="color:var(--muted)">Kosongkan jika tidak ingin mengubah file PDF yang sudah ada.</small>' +
+            '<div class="pm-field pm-full" id="pm-pdf-wrap" hidden>' +
+              '<label>Sumber File Materi (Opsional, pilih salah satu untuk mengganti)</label>' +
+              '<div class="pm-checks">' +
+                '<label class="pm-check"><input type="radio" name="pm-msrc" value="upload" checked> Upload PDF baru (maks 3 MB)</label>' +
+                '<label class="pm-check"><input type="radio" name="pm-msrc" value="gdrive"> Link Google Drive</label>' +
+              '</div>' +
+              '<div id="pm-pdf-upload-box">' +
+                '<input id="pm-pdf-file" type="file" accept=".pdf,application/pdf">' +
+                '<small id="pm-pdf-note" style="color:var(--muted)">Kosongkan jika tidak ingin mengubah file PDF yang sudah ada.</small>' +
+              '</div>' +
+              '<div id="pm-pdf-gdrive-box" hidden>' +
+                '<input id="pm-gdrive-url" type="text" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">' +
+                '<small style="color:var(--muted)">Pastikan akses Google Drive diset ke Anyone with the link (Viewer).</small>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<div class="pm-err" id="pm-edit-err" hidden></div>' +
@@ -108,6 +119,25 @@
   var state = { tipe: "flashcard", item: null, onDone: null };
   var toastTimer = null;
   var editPdfBase64 = "";
+  var editMateriSource = "upload";
+
+  function setEditMateriSource(mode) {
+    editMateriSource = mode === "gdrive" ? "gdrive" : "upload";
+    var isGd = editMateriSource === "gdrive";
+    el("pm-pdf-upload-box").hidden = isGd;
+    el("pm-pdf-gdrive-box").hidden = !isGd;
+    if (isGd) {
+      el("pm-pdf-file").value = "";
+      editPdfBase64 = "";
+      el("pm-pdf-note").textContent = "Kosongkan jika tidak ingin mengubah file PDF yang sudah ada.";
+    } else {
+      el("pm-gdrive-url").value = "";
+    }
+  }
+
+  document.querySelectorAll('input[name="pm-msrc"]').forEach(function (r) {
+    r.addEventListener("change", function (e) { setEditMateriSource(e.target.value); });
+  });
 
   function showToast(msg) {
     var t = el("pm-toast");
@@ -177,7 +207,9 @@
           quiz: el("pm-qz").checked,
           materi: el("pm-mt").checked,
           html: state.tipe === "materi" ? "" : el("pm-html").value,
-          pdfBase64: state.tipe === "materi" ? editPdfBase64 : ""
+          sourceType: state.tipe === "materi" ? editMateriSource : undefined,
+          pdfBase64: state.tipe === "materi" && editMateriSource === "upload" ? editPdfBase64 : "",
+          gdriveUrl: state.tipe === "materi" && editMateriSource === "gdrive" ? el("pm-gdrive-url").value.trim() : ""
         })
       });
       if (res.status === 401) return location.replace("/");
@@ -268,7 +300,12 @@
       el("pm-file").value = "";
       el("pm-html").value = "";
       el("pm-pdf-file").value = "";
+      el("pm-gdrive-url").value = "";
       editPdfBase64 = "";
+      var initSrc = item.materiSource === "gdrive" ? "gdrive" : "upload";
+      var radio = document.querySelector('input[name="pm-msrc"][value="' + initSrc + '"]');
+      if (radio) radio.checked = true;
+      setEditMateriSource(initSrc);
       el("pm-pdf-note").textContent = "Kosongkan jika tidak ingin mengubah file PDF yang sudah ada.";
       el("pm-edit-err").hidden = true;
       el("pm-edit-wrap").hidden = false;
