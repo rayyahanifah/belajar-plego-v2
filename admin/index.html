@@ -115,6 +115,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
   <div class="nav-links">
     <a class="back" href="/flashcard">← Daftar Flashcard</a>
     <a class="back" href="/quiz">← Daftar Quiz</a>
+    <a class="back" href="/materi">← Daftar Materi</a>
     <a class="back" href="/">← Menu utama</a>
   </div>
   <div class="eyebrow">PLEGO STEM · Admisi</div>
@@ -125,6 +126,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
   <div class="tabs" role="tablist" aria-label="Tipe materi">
     <button type="button" class="tab-btn active" id="tabFlashcard" role="tab" aria-selected="true">Tambah Flashcard</button>
     <button type="button" class="tab-btn" id="tabQuiz" role="tab" aria-selected="false">Tambah Quiz</button>
+    <button type="button" class="tab-btn" id="tabMateri" role="tab" aria-selected="false">Tambah Materi (PDF)</button>
   </div>
 
   <div id="loadingState" class="hint">Memeriksa sesi tutor…</div>
@@ -161,7 +163,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
       </div>
 
       <div class="field-group full">
-        <label for="komponenInput">Komponen / Barang yang Dibutuhkan <span class="req">*</span></label>
+        <label for="komponenInput" id="komponenLabel">Komponen / Barang yang Dibutuhkan <span class="req">*</span></label>
         <div class="tags-box" id="tagsBox">
           <div id="tagsList" style="display:contents"></div>
           <div class="tags-input-row">
@@ -172,7 +174,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
         <p class="hint">Tekan <strong>Enter</strong> atau ketik tanda koma (<code>,</code>) untuk menambahkan komponen menjadi tag.</p>
       </div>
 
-      <div class="field-group full">
+      <div class="field-group full" id="htmlSection">
         <label for="htmlCode">File <code>index.html</code> Lengkap <span class="req">*</span></label>
         <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload file HTML">
           <input id="fileInput" type="file" accept=".html,.htm,text/html" hidden>
@@ -186,6 +188,21 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
           </div>
         </div>
         <textarea id="htmlCode" placeholder="Paste kode HTML lengkap hasil Gemini di sini (harus mengandung <!DOCTYPE html> dan DECK)..."></textarea>
+      </div>
+
+      <div class="field-group full" id="pdfSection" hidden>
+        <label for="pdfInput">File Materi <code>.pdf</code> <span class="req">*</span></label>
+        <div class="dropzone" id="pdfDropzone" tabindex="0" role="button" aria-label="Upload file PDF">
+          <input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden>
+          <p><strong>Klik untuk pilih file <code>.pdf</code></strong> atau seret &amp; lepas file ke sini (maks. 3 MB)</p>
+        </div>
+        <div class="file-meta">
+          <span id="pdfInfo">Belum ada file PDF dipilih.</span>
+          <div class="checks">
+            <span class="badge" id="chkPdfType">Format PDF</span>
+            <span class="badge" id="chkPdfSize">Maks 3 MB</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -220,38 +237,56 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
 const $ = id => document.getElementById(id);
 const SLUG_RE = /^[a-zA-Z0-9_-]{2,80}$/;
 
-let currentType = new URLSearchParams(location.search).get("tipe") === "quiz" ? "quiz" : "flashcard";
+const MAX_PDF_BYTES = 3 * 1024 * 1024;
+const urlTipe = new URLSearchParams(location.search).get("tipe");
+let currentType = urlTipe === "quiz" ? "quiz" : (urlTipe === "materi" ? "materi" : "flashcard");
 let misiEditedManually = false;
 let tags = [];
 let lastSavedHref = "";
+let pdfBase64Data = "";
+let pdfByteSize = 0;
 
 function setType(type) {
-  currentType = type === "quiz" ? "quiz" : "flashcard";
+  currentType = type === "quiz" ? "quiz" : (type === "materi" ? "materi" : "flashcard");
   const isQuiz = currentType === "quiz";
-  $("tabFlashcard").classList.toggle("active", !isQuiz);
-  $("tabFlashcard").setAttribute("aria-selected", String(!isQuiz));
+  const isMateri = currentType === "materi";
+  $("tabFlashcard").classList.toggle("active", currentType === "flashcard");
+  $("tabFlashcard").setAttribute("aria-selected", String(currentType === "flashcard"));
   $("tabQuiz").classList.toggle("active", isQuiz);
   $("tabQuiz").setAttribute("aria-selected", String(isQuiz));
+  $("tabMateri").classList.toggle("active", isMateri);
+  $("tabMateri").setAttribute("aria-selected", String(isMateri));
 
-  $("pageTitle").textContent = isQuiz ? "Tambah Quiz" : "Tambah Flashcard";
-  $("pageSub").innerHTML = isQuiz
-    ? "Tambahkan misi quiz baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat."
-    : "Tambahkan misi flashcard baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat.";
+  $("pageTitle").textContent = isMateri ? "Tambah Materi (PDF)" : (isQuiz ? "Tambah Quiz" : "Tambah Flashcard");
+  $("pageSub").innerHTML = isMateri
+    ? "Unggah file PDF materi misi langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat."
+    : (isQuiz
+      ? "Tambahkan misi quiz baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat."
+      : "Tambahkan misi flashcard baru langsung ke repository GitHub. Jika slug sudah ada di <code>api/misi.js</code>, data misi akan di-update tanpa membuat duplikat.");
+
+  $("komponenLabel").innerHTML = isMateri
+    ? 'Komponen / Tags <span class="hint">(opsional)</span>'
+    : 'Komponen / Barang yang Dibutuhkan <span class="req">*</span>';
+
+  $("htmlSection").hidden = isMateri;
+  $("pdfSection").hidden = !isMateri;
+
   $("chkStructure").textContent = isQuiz ? "var Q= & UI" : "Objek DECK";
   $("htmlCode").placeholder = isQuiz
     ? "Paste kode HTML lengkap quiz PLEGO di sini (harus mengandung <!DOCTYPE html>, var Q=, dan UI)..."
     : "Paste kode HTML lengkap hasil Gemini di sini (harus mengandung <!DOCTYPE html> dan DECK)...";
-  $("submitBtn").textContent = isQuiz ? "Add / Simpan Quiz" : "Add / Simpan Flashcard";
-  $("cancelBtn").href = isQuiz ? "/quiz" : "/flashcard";
+  $("submitBtn").textContent = isMateri ? "Add / Simpan Materi" : (isQuiz ? "Add / Simpan Quiz" : "Add / Simpan Flashcard");
+  $("cancelBtn").href = "/" + currentType;
 
   const val = $("slug").value.trim();
-  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + "/index.html";
+  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + (isMateri ? "/index.pdf" : "/index.html");
   updateHtmlChecks();
   showError("");
 }
 
 $("tabFlashcard").addEventListener("click", () => setType("flashcard"));
 $("tabQuiz").addEventListener("click", () => setType("quiz"));
+$("tabMateri").addEventListener("click", () => setType("materi"));
 
 function slugToLabel(slug) {
   const clean = slug.trim();
@@ -316,7 +351,7 @@ function showError(msg) {
 
 $("slug").addEventListener("input", e => {
   const val = e.target.value.trim();
-  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + "/index.html";
+  $("slugPreview").textContent = currentType + "/" + (val || "<slug>") + (currentType === "materi" ? "/index.pdf" : "/index.html");
   const valid = !val || SLUG_RE.test(val);
   e.target.classList.toggle("invalid", !valid);
   if (!misiEditedManually) {
@@ -400,6 +435,46 @@ $("dropzone").addEventListener("drop", e => {
 
 $("htmlCode").addEventListener("input", updateHtmlChecks);
 
+function handlePdfFile(file) {
+  if (!file) return;
+  const isPdfName = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+  const sizeOk = file.size > 0 && file.size <= MAX_PDF_BYTES;
+  $("chkPdfType").className = "badge " + (isPdfName ? "ok" : "bad");
+  $("chkPdfSize").className = "badge " + (sizeOk ? "ok" : "bad");
+  $("pdfInfo").textContent = "File dipilih: " + file.name + " (" + (file.size / (1024 * 1024)).toFixed(2) + " MB)";
+  pdfByteSize = file.size;
+  if (!isPdfName || !sizeOk) {
+    pdfBase64Data = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    pdfBase64Data = String(reader.result || "");
+  };
+  reader.readAsDataURL(file);
+}
+
+$("pdfDropzone").addEventListener("click", () => $("pdfInput").click());
+$("pdfDropzone").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    $("pdfInput").click();
+  }
+});
+$("pdfInput").addEventListener("change", e => handlePdfFile(e.target.files[0]));
+$("pdfDropzone").addEventListener("dragover", e => {
+  e.preventDefault();
+  $("pdfDropzone").classList.add("drag");
+});
+$("pdfDropzone").addEventListener("dragleave", () => $("pdfDropzone").classList.remove("drag"));
+$("pdfDropzone").addEventListener("drop", e => {
+  e.preventDefault();
+  $("pdfDropzone").classList.remove("drag");
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    handlePdfFile(e.dataTransfer.files[0]);
+  }
+});
+
 $("addForm").addEventListener("submit", async e => {
   e.preventDefault();
   showError("");
@@ -425,20 +500,31 @@ $("addForm").addEventListener("submit", async e => {
   if (!judul) return showError("Judul Misi wajib diisi.");
   if (!misi) return showError("Label Misi wajib diisi.");
   if (!usia) return showError("Usia wajib diisi.");
-  if (tags.length === 0) return showError("Tambahkan minimal 1 komponen.");
-  if (!html.trim()) return showError(`Kode HTML ${currentType} tidak boleh kosong.`);
-  if (!/<!doctype\s+html>/i.test(html)) {
-    return showError("Kode HTML harus lengkap (mengandung <!DOCTYPE html>).");
-  }
-  if (currentType === "flashcard" && !/\bDECK\b/.test(html)) {
-    return showError("Kode HTML flashcard harus mengandung objek DECK.");
-  }
-  if (currentType === "quiz" && (!/\bQ\s*=/.test(html) || !/\bUI\b/.test(html))) {
-    return showError("Kode HTML quiz harus mengandung var Q= dan objek UI.");
+  if (currentType !== "materi" && tags.length === 0) return showError("Tambahkan minimal 1 komponen.");
+
+  if (currentType === "materi") {
+    if (!pdfBase64Data) return showError("Silakan pilih file PDF yang valid (maksimal 3 MB).");
+  } else {
+    if (!html.trim()) return showError(`Kode HTML ${currentType} tidak boleh kosong.`);
+    if (!/<!doctype\s+html>/i.test(html)) {
+      return showError("Kode HTML harus lengkap (mengandung <!DOCTYPE html>).");
+    }
+    if (currentType === "flashcard" && !/\bDECK\b/.test(html)) {
+      return showError("Kode HTML flashcard harus mengandung objek DECK.");
+    }
+    if (currentType === "quiz" && (!/\bQ\s*=/.test(html) || !/\bUI\b/.test(html))) {
+      return showError("Kode HTML quiz harus mengandung var Q= dan objek UI.");
+    }
   }
 
   const btn = $("submitBtn");
-  const endpoint = currentType === "quiz" ? "/api/admin-add-quiz" : "/api/admin-add-flashcard";
+  const endpoint = currentType === "materi"
+    ? "/api/admin-add-materi"
+    : (currentType === "quiz" ? "/api/admin-add-quiz" : "/api/admin-add-flashcard");
+  const payload = currentType === "materi"
+    ? { slug, judul, misi, usia, komponen: tags, pdfBase64: pdfBase64Data }
+    : { slug, judul, misi, usia, komponen: tags, html };
+
   btn.disabled = true;
   btn.textContent = "Menyimpan ke GitHub…";
 
@@ -447,7 +533,7 @@ $("addForm").addEventListener("submit", async e => {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug, judul, misi, usia, komponen: tags, html })
+      body: JSON.stringify(payload)
     });
 
     if (res.status === 401) {
@@ -461,7 +547,7 @@ $("addForm").addEventListener("submit", async e => {
       return;
     }
 
-    const labelType = currentType === "quiz" ? "Quiz" : "Flashcard";
+    const labelType = currentType === "materi" ? "Materi" : (currentType === "quiz" ? "Quiz" : "Flashcard");
     const listPath = "/" + currentType;
     const actionText = data.action === "updated" ? "di-update (tanpa duplikat)" : "ditambahkan";
     lastSavedHref = data.href ? location.origin + data.href : "";
@@ -479,7 +565,9 @@ $("addForm").addEventListener("submit", async e => {
     showError("Tidak bisa terhubung ke server. Periksa koneksi internet Anda.");
   } finally {
     btn.disabled = false;
-    btn.textContent = currentType === "quiz" ? "Add / Simpan Quiz" : "Add / Simpan Flashcard";
+    btn.textContent = currentType === "materi"
+      ? "Add / Simpan Materi"
+      : (currentType === "quiz" ? "Add / Simpan Quiz" : "Add / Simpan Flashcard");
   }
 });
 
@@ -501,8 +589,13 @@ $("addAnotherBtn").addEventListener("click", () => {
   renderTags();
   misiEditedManually = false;
   $("usiaCustom").hidden = true;
-  $("slugPreview").textContent = currentType + "/<slug>/index.html";
+  $("slugPreview").textContent = currentType + "/<slug>" + (currentType === "materi" ? "/index.pdf" : "/index.html");
   $("fileInfo").textContent = "Belum ada file dipilih (atau paste langsung kode HTML di bawah).";
+  pdfBase64Data = "";
+  pdfByteSize = 0;
+  $("pdfInfo").textContent = "Belum ada file PDF dipilih.";
+  $("chkPdfType").className = "badge";
+  $("chkPdfSize").className = "badge";
   updateHtmlChecks();
   showError("");
   $("successBox").hidden = true;

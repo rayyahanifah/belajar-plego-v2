@@ -60,16 +60,21 @@
               '</select>' +
               '<input id="pm-usia-cus" type="text" placeholder="Contoh: 7-10 tahun" hidden>' +
             '</div>' +
-            '<div class="pm-field pm-full"><label for="pm-komp">Komponen (pisah koma)</label><input id="pm-komp" type="text" placeholder="Conduct, Motor DC, LED" required></div>' +
+            '<div class="pm-field pm-full"><label for="pm-komp" id="pm-komp-lbl">Komponen (pisah koma)</label><input id="pm-komp" type="text" placeholder="Conduct, Motor DC, LED"></div>' +
             '<div class="pm-field pm-full"><label>Status Modul Aktif</label>' +
               '<div class="pm-checks">' +
                 '<label class="pm-check"><input type="checkbox" id="pm-fc"> Flashcard aktif</label>' +
                 '<label class="pm-check"><input type="checkbox" id="pm-qz"> Quiz aktif</label>' +
+                '<label class="pm-check"><input type="checkbox" id="pm-mt"> Materi (PDF) aktif</label>' +
               '</div>' +
             '</div>' +
-            '<div class="pm-field pm-full"><label for="pm-html">Timpa File <code>index.html</code> (Opsional)</label>' +
+            '<div class="pm-field pm-full" id="pm-html-wrap"><label for="pm-html">Timpa File <code>index.html</code> (Opsional)</label>' +
               '<input id="pm-file" type="file" accept=".html,.htm,text/html">' +
               '<textarea id="pm-html" placeholder="Kosongkan jika tidak ingin mengubah file HTML yang ada..."></textarea>' +
+            '</div>' +
+            '<div class="pm-field pm-full" id="pm-pdf-wrap" hidden><label for="pm-pdf-file">Ganti File <code>.pdf</code> (Opsional, maks 3 MB)</label>' +
+              '<input id="pm-pdf-file" type="file" accept=".pdf,application/pdf">' +
+              '<small id="pm-pdf-note" style="color:var(--muted)">Kosongkan jika tidak ingin mengubah file PDF yang sudah ada.</small>' +
             '</div>' +
           '</div>' +
           '<div class="pm-err" id="pm-edit-err" hidden></div>' +
@@ -86,7 +91,7 @@
         '<p class="msub" id="pm-del-sub"></p>' +
         '<div class="pm-radio">' +
           '<label><input type="radio" name="pm-del-mode" value="module" checked><div><strong>Hapus modul <span id="pm-del-mod-name"></span> saja</strong><br><small>Menghapus file HTML modul ini dan menonaktifkannya. Modul lain tetap aman.</small></div></label>' +
-          '<label><input type="radio" name="pm-del-mode" value="all"><div><strong>Hapus seluruh misi</strong><br><small>Menghapus file Flashcard &amp; Quiz serta menghapus entry dari <code>api/misi.js</code>.</small></div></label>' +
+          '<label><input type="radio" name="pm-del-mode" value="all"><div><strong>Hapus seluruh misi</strong><br><small>Menghapus file Flashcard, Quiz, &amp; Materi serta menghapus entry dari <code>api/misi.js</code>.</small></div></label>' +
         '</div>' +
         '<div class="pm-field"><label for="pm-del-confirm">Ketik <code id="pm-del-slug-lbl" class="slug-chip"></code> untuk konfirmasi</label><input id="pm-del-confirm" type="text" autocomplete="off" placeholder="Ketik slug di sini..."></div>' +
         '<div class="pm-err" id="pm-del-err" hidden></div>' +
@@ -102,6 +107,7 @@
   var el = function (id) { return document.getElementById(id); };
   var state = { tipe: "flashcard", item: null, onDone: null };
   var toastTimer = null;
+  var editPdfBase64 = "";
 
   function showToast(msg) {
     var t = el("pm-toast");
@@ -122,6 +128,20 @@
     var r = new FileReader();
     r.onload = function () { el("pm-html").value = String(r.result || ""); };
     r.readAsText(f, "UTF-8");
+  });
+
+  el("pm-pdf-file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) { editPdfBase64 = ""; return; }
+    if (f.size > 3 * 1024 * 1024) {
+      el("pm-pdf-note").textContent = "Ukuran PDF terlalu besar (maks 3 MB).";
+      editPdfBase64 = "";
+      return;
+    }
+    el("pm-pdf-note").textContent = "PDF baru siap diunggah: " + f.name;
+    var r = new FileReader();
+    r.onload = function () { editPdfBase64 = String(r.result || ""); };
+    r.readAsDataURL(f);
   });
 
   el("pm-edit-cancel").addEventListener("click", function () { el("pm-edit-wrap").hidden = true; });
@@ -155,7 +175,9 @@
           komponen: komponen,
           flashcard: el("pm-fc").checked,
           quiz: el("pm-qz").checked,
-          html: el("pm-html").value
+          materi: el("pm-mt").checked,
+          html: state.tipe === "materi" ? "" : el("pm-html").value,
+          pdfBase64: state.tipe === "materi" ? editPdfBase64 : ""
         })
       });
       if (res.status === 401) return location.replace("/");
@@ -232,10 +254,18 @@
         el("pm-usia-cus").value = item.usia || "";
       }
       el("pm-komp").value = (item.komponen || []).join(", ");
+      el("pm-komp").required = tipe !== "materi";
+      el("pm-komp-lbl").textContent = tipe === "materi" ? "Komponen / Tags (opsional, pisah koma)" : "Komponen (pisah koma)";
       el("pm-fc").checked = Boolean(item.flashcard);
       el("pm-qz").checked = Boolean(item.quiz);
+      el("pm-mt").checked = Boolean(item.materi);
+      el("pm-html-wrap").hidden = tipe === "materi";
+      el("pm-pdf-wrap").hidden = tipe !== "materi";
       el("pm-file").value = "";
       el("pm-html").value = "";
+      el("pm-pdf-file").value = "";
+      editPdfBase64 = "";
+      el("pm-pdf-note").textContent = "Kosongkan jika tidak ingin mengubah file PDF yang sudah ada.";
       el("pm-edit-err").hidden = true;
       el("pm-edit-wrap").hidden = false;
     },

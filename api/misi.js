@@ -99,7 +99,7 @@ module.exports = (req, res) => {
 
   const tipe = String(req.query.tipe || "");
   const slug = String(req.query.slug || "");
-  if (tipe !== "flashcard" && tipe !== "quiz") {
+  if (tipe !== "flashcard" && tipe !== "quiz" && tipe !== "materi") {
     return res.status(400).json({ ok: false });
   }
 
@@ -121,7 +121,11 @@ module.exports = (req, res) => {
     usia: m.usia,
     flashcard: Boolean(m.flashcard),
     quiz: Boolean(m.quiz),
-    href: link(m)
+    materi: Boolean(m.materi),
+    href: link(m),
+    pdfHref: tipe === "materi"
+      ? `/materi/${m.slug}/index.pdf?token=${signScope(shareSecret, `materi:${m.slug}`)}`
+      : undefined
   }));
   return res.status(200).json({ ok: true, misi });
 };

@@ -1,5 +1,5 @@
 // DELETE /api/admin-delete-misi
-// Menghapus modul (flashcard/quiz) saja atau seluruh misi dari GitHub & api/misi.js.
+// Menghapus modul (flashcard/quiz/materi) saja atau seluruh misi dari GitHub & api/misi.js.
 const {
   requireTutorEnv,
   githubRequest,
@@ -27,10 +27,10 @@ module.exports = async (req, res) => {
   if (!slug || !/^[a-zA-Z0-9_-]{2,80}$/.test(slug)) {
     return res.status(400).json({ ok: false, error: "Slug misi tidak valid." });
   }
-  if (mode === "module" && tipe !== "flashcard" && tipe !== "quiz") {
+  if (mode === "module" && tipe !== "flashcard" && tipe !== "quiz" && tipe !== "materi") {
     return res.status(400).json({
       ok: false,
-      error: "Tipe modul harus flashcard atau quiz untuk mode hapus modul."
+      error: "Tipe modul harus flashcard, quiz, atau materi untuk mode hapus modul."
     });
   }
 
@@ -61,17 +61,23 @@ module.exports = async (req, res) => {
     }
 
     const canonicalSlug = existing.slug;
-    const targets = mode === "all" ? ["flashcard", "quiz"] : [tipe];
-    const deletedFiles = [];
+    const filesToDelete = [];
+    const mods = mode === "all" ? ["flashcard", "quiz", "materi"] : [tipe];
+    for (const mod of mods) {
+      if (mod === "materi") {
+        filesToDelete.push(`materi/${canonicalSlug}/index.pdf`);
+      }
+      filesToDelete.push(`${mod}/${canonicalSlug}/index.html`);
+    }
 
-    for (const mod of targets) {
-      const filePath = `${mod}/${canonicalSlug}/index.html`;
+    const deletedFiles = [];
+    for (const filePath of filesToDelete) {
       const delRes = await deleteGithubFile(
         env.apiBase,
         filePath,
         env.githubBranch,
         env.githubToken,
-        `chore(${mod}): delete ${canonicalSlug}`
+        `chore(misi): delete ${filePath}`
       );
       if (!delRes.ok) {
         return res.status(502).json({ ok: false, error: delRes.error });
@@ -88,8 +94,9 @@ module.exports = async (req, res) => {
     } else {
       const nextFlashcard = tipe === "flashcard" ? false : Boolean(existing.flashcard);
       const nextQuiz = tipe === "quiz" ? false : Boolean(existing.quiz);
+      const nextMateri = tipe === "materi" ? false : Boolean(existing.materi);
 
-      if (!nextFlashcard && !nextQuiz) {
+      if (!nextFlashcard && !nextQuiz && !nextMateri) {
         nextSource = removeMisiEntry(misiSource, canonicalSlug).source;
         removedEntry = true;
       } else {
@@ -102,7 +109,8 @@ module.exports = async (req, res) => {
             komponen: existing.komponen,
             usia: existing.usia,
             flashcard: nextFlashcard,
-            quiz: nextQuiz
+            quiz: nextQuiz,
+            materi: nextMateri
           },
           tipe
         ).source;

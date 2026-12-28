@@ -1,13 +1,16 @@
 // POST /api/admin-update-misi
-// Update metadata misi di api/misi.js dan opsional menimpa file HTML modulnya.
+// Update metadata misi di api/misi.js dan opsional menimpa file HTML atau PDF modulnya.
 const {
   requireTutorEnv,
   githubRequest,
   putGithubFile,
+  putGithubFileBase64,
   parseMisiBlock,
   upsertMisiEntry,
   normalizeKomponen,
   validateHtmlForType,
+  validatePdfBase64,
+  buildMateriViewerHtml,
   ensureTutorTools
 } = require("../lib/admin-misi");
 
@@ -30,24 +33,36 @@ module.exports = async (req, res) => {
   const komponen = normalizeKomponen(body.komponen);
   const rawHtml = typeof body.html === "string" ? body.html : "";
   const htmlTrimmed = rawHtml.trim();
+  const rawPdf = typeof body.pdfBase64 === "string" ? body.pdfBase64.trim() : "";
 
   if (!slug || !/^[a-zA-Z0-9_-]{2,80}$/.test(slug)) {
     return res.status(400).json({ ok: false, error: "Slug misi tidak valid." });
   }
-  if (tipe !== "flashcard" && tipe !== "quiz") {
-    return res.status(400).json({ ok: false, error: "Tipe modul harus flashcard atau quiz." });
+  if (tipe !== "flashcard" && tipe !== "quiz" && tipe !== "materi") {
+    return res.status(400).json({
+      ok: false,
+      error: "Tipe modul harus flashcard, quiz, atau materi."
+    });
   }
   if (!judul) return res.status(400).json({ ok: false, error: "Judul misi wajib diisi." });
   if (!misi) return res.status(400).json({ ok: false, error: "Label misi wajib diisi." });
   if (!usia) return res.status(400).json({ ok: false, error: "Usia wajib diisi." });
-  if (komponen.length === 0) {
+  if (tipe !== "materi" && komponen.length === 0) {
     return res.status(400).json({ ok: false, error: "Minimal 1 komponen wajib diisi." });
   }
 
-  if (htmlTrimmed) {
+  if (tipe !== "materi" && htmlTrimmed) {
     const htmlErr = validateHtmlForType(htmlTrimmed, tipe);
     if (htmlErr) {
       return res.status(400).json({ ok: false, error: htmlErr });
+    }
+  }
+
+  let pdfCheck = null;
+  if (tipe === "materi" && rawPdf) {
+    pdfCheck = validatePdfBase64(rawPdf);
+    if (pdfCheck.error) {
+      return res.status(400).json({ ok: false, error: pdfCheck.error });
     }
   }
 
@@ -82,9 +97,35 @@ module.exports = async (req, res) => {
       typeof body.flashcard === "boolean" ? body.flashcard : Boolean(existing.flashcard);
     const quizFlag =
       typeof body.quiz === "boolean" ? body.quiz : Boolean(existing.quiz);
+    const materiFlag =
+      typeof body.materi === "boolean" ? body.materi : Boolean(existing.materi);
 
-    let htmlUpdated = false;
-    if (htmlTrimmed) {
+    let fileUpdated = false;
+    if (tipe === "materi" && pdfCheck) {
+      const pdfCommit = await putGithubFileBase64(
+        env.apiBase,
+        `materi/${canonicalSlug}/index.pdf`,
+        env.githubBranch,
+        env.githubToken,
+        pdfCheck.cleanBase64,
+        `feat(materi): update PDF ${canonicalSlug}`
+      );
+      if (!pdfCommit.ok) {
+        return res.status(502).json({ ok: false, error: pdfCommit.error });
+      }
+      const viewerCommit = await putGithubFile(
+        env.apiBase,
+        `materi/${canonicalSlug}/index.html`,
+        env.githubBranch,
+        env.githubToken,
+        buildMateriViewerHtml({ slug: canonicalSlug, judul, misi, usia }),
+        `feat(materi): update viewer ${canonicalSlug}`
+      );
+      if (!viewerCommit.ok) {
+        return res.status(502).json({ ok: false, error: viewerCommit.error });
+      }
+      fileUpdated = true;
+    } else if (tipe !== "materi" && htmlTrimmed) {
       const targetPath = `${tipe}/${canonicalSlug}/index.html`;
       const htmlCommit = await putGithubFile(
         env.apiBase,
@@ -97,7 +138,7 @@ module.exports = async (req, res) => {
       if (!htmlCommit.ok) {
         return res.status(502).json({ ok: false, error: htmlCommit.error });
       }
-      htmlUpdated = true;
+      fileUpdated = true;
     }
 
     const upserted = upsertMisiEntry(
@@ -109,7 +150,8 @@ module.exports = async (req, res) => {
         komponen,
         usia,
         flashcard: flashcardFlag,
-        quiz: quizFlag
+        quiz: quizFlag,
+        materi: materiFlag
       },
       tipe
     );
@@ -135,7 +177,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       ok: true,
       slug: canonicalSlug,
-      htmlUpdated,
+      htmlUpdated: fileUpdated,
       entry: upserted.entry,
       commitUrl:
         (putMisiRes.data && putMisiRes.data.commit && putMisiRes.data.commit.html_url) ||
