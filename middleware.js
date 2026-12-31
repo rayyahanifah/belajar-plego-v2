@@ -76,7 +76,8 @@ const allow = () =>
 export default async function middleware(request) {
   const accessCode = process.env.ACCESS_CODE || "";
   const shareSecret = process.env.SHARE_SECRET || "";
-  if (!accessCode) return toHome(request);
+  const sessionSecret = process.env.AUTH_SECRET || shareSecret || accessCode;
+  if (!sessionSecret) return toHome(request);
 
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
@@ -86,7 +87,9 @@ export default async function middleware(request) {
   if (!SECTIONS.includes(section)) return toHome(request);
 
   const cookies = getCookies(request);
-  const isFullAuth = same(cookies.plego_auth || "", await hmacHex(accessCode, "plego-ok"));
+  const isTutorAuth = Boolean(cookies.plego_auth && same(cookies.plego_auth, await hmacHex(sessionSecret, "plego-ok")));
+  const isAdminAuth = Boolean(cookies.plego_admin && same(cookies.plego_admin, await hmacHex(sessionSecret, "plego-admin")));
+  const isFullAuth = isTutorAuth || isAdminAuth;
 
   // Halaman admisi: selalu wajib login penuh (tidak pernah memakai token)
   if (section === "admin") return isFullAuth ? allow() : toHome(request);

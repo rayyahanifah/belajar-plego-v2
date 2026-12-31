@@ -57,11 +57,11 @@ h1{margin:0;font-size:clamp(30px,5.5vw,46px);line-height:1.08;font-weight:800;le
 .hint{font-size:13px;color:var(--soft);margin:0}
 .hint code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--chip);padding:2px 6px;border-radius:6px;color:var(--ink)}
 
-input[type="text"],select,textarea{
+input[type="text"],input[type="password"],select,textarea{
   font:inherit;font-size:15px;padding:12px 15px;border:1.5px solid var(--btn-line);
   border-radius:14px;background:var(--surface);color:var(--ink);width:100%;transition:border-color .15s,outline-color .15s
 }
-input[type="text"]:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+input[type="text"]:focus,input[type="password"]:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--gold)}
 input.invalid{border-color:var(--err)}
 textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;min-height:220px;resize:vertical}
 
@@ -134,6 +134,28 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
   </div>
 
   <div id="loadingState" class="hint">Memeriksa sesi tutor…</div>
+
+  <section id="adminTutorPanel" class="panel" hidden style="margin-bottom:22px">
+    <div class="eyebrow" style="margin-bottom:6px">Sesi Admin · Keamanan</div>
+    <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">Ganti Kode Akses Tutor</h2>
+    <p class="hint" id="tutorCodeStatus" style="margin-bottom:16px">Memeriksa status kode tutor…</p>
+    <form id="tutorCodeForm" autocomplete="off">
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="newTutorCode">Kode Akses Tutor Baru <span class="req">*</span></label>
+          <input id="newTutorCode" type="password" minlength="6" required autocomplete="new-password" placeholder="Minimal 6 karakter">
+        </div>
+        <div class="field-group">
+          <label for="confirmTutorCode">Konfirmasi Kode Akses Tutor Baru <span class="req">*</span></label>
+          <input id="confirmTutorCode" type="password" minlength="6" required autocomplete="new-password" placeholder="Ulangi kode akses baru">
+        </div>
+      </div>
+      <div id="tutorCodeMsg" class="alert" role="alert" hidden></div>
+      <div class="actions" style="margin-top:16px;padding-top:16px">
+        <button type="submit" class="btn" id="saveTutorCodeBtn">Simpan Kode Tutor</button>
+      </div>
+    </form>
+  </section>
 
   <form id="addForm" class="panel" hidden novalidate>
     <div class="form-grid">
@@ -680,6 +702,79 @@ $("addAnotherBtn").addEventListener("click", () => {
 
 setType(currentType);
 
+async function loadTutorCodeStatus() {
+  const statusEl = $("tutorCodeStatus");
+  const msgEl = $("tutorCodeMsg");
+  msgEl.hidden = true;
+  statusEl.textContent = "Memeriksa status kode tutor…";
+  try {
+    const r = await fetch("/api/admin-tutor-code", { credentials: "same-origin" });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      statusEl.textContent = d.error || "Gagal memeriksa status kode tutor.";
+      return;
+    }
+    if (!d.storageConfigured) {
+      statusEl.textContent = "Status: Default env (ACCESS_CODE). Penyimpanan override belum dikonfigurasi di Vercel.";
+      return;
+    }
+    statusEl.textContent = d.overrideActive
+      ? `Status: Kode tutor override aktif (${d.storageProvider === "kv" ? "KV/Redis" : "Supabase"}).`
+      : `Status: Menggunakan default env (ACCESS_CODE). Penyimpanan ${d.storageProvider === "kv" ? "KV/Redis" : "Supabase"} siap digunakan.`;
+  } catch {
+    statusEl.textContent = "Tidak bisa memeriksa status kode tutor.";
+  }
+}
+
+$("tutorCodeForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msgEl = $("tutorCodeMsg");
+  const btn = $("saveTutorCodeBtn");
+  const newCode = $("newTutorCode").value;
+  const confirmCode = $("confirmTutorCode").value;
+  msgEl.hidden = true;
+  if (newCode.length < 6) {
+    msgEl.textContent = "Kode akses tutor baru minimal 6 karakter.";
+    msgEl.className = "alert err";
+    msgEl.hidden = false;
+    return;
+  }
+  if (newCode !== confirmCode) {
+    msgEl.textContent = "Konfirmasi kode akses tutor tidak cocok.";
+    msgEl.className = "alert err";
+    msgEl.hidden = false;
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/admin-tutor-code", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ newCode, confirmCode })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      msgEl.textContent = d.error || "Gagal memperbarui kode akses tutor.";
+      msgEl.className = "alert err";
+      msgEl.hidden = false;
+      return;
+    }
+    $("newTutorCode").value = "";
+    $("confirmTutorCode").value = "";
+    msgEl.textContent = "Kode akses tutor berhasil diperbarui tanpa redeploy.";
+    msgEl.className = "alert ok";
+    msgEl.hidden = false;
+    loadTutorCodeStatus();
+  } catch {
+    msgEl.textContent = "Tidak bisa terhubung ke server.";
+    msgEl.className = "alert err";
+    msgEl.hidden = false;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 (async () => {
   try {
     const r = await fetch("/api/login", { credentials: "same-origin" });
@@ -687,6 +782,10 @@ setType(currentType);
     if (!d || !d.ok) return location.replace("/");
     $("loadingState").hidden = true;
     $("addForm").hidden = false;
+    if (d.role === "admin") {
+      $("adminTutorPanel").hidden = false;
+      loadTutorCodeStatus();
+    }
   } catch {
     location.replace("/");
   }

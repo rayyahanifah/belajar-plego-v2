@@ -2,6 +2,7 @@
 // GET /api/misi?tipe=quiz&slug=Misi-Ambon        -> satu link bertoken untuk dibagikan (hanya login penuh)
 // Env: ACCESS_CODE (login tutor) dan SHARE_SECRET (kunci penanda link; acak, panjang, beda dari ACCESS_CODE).
 const crypto = require("crypto");
+const { getAuthState } = require("../lib/auth");
 
 const MISI = [{ slug: "Misi-Ambon",     judul: "Spice Conveyor",        misi: "Mission Ambon",      komponen: ["Touch Sensor", "Motor DC"],           usia: "5-7 tahun", flashcard: true, quiz: true },
   { slug: "Misi-Banda",     judul: "Submarine Exhaust Fan", misi: "Mission Banda",      komponen: ["IR Sensor", "Motor DC"],              usia: "5-7 tahun", flashcard: true, quiz: true },
@@ -84,15 +85,13 @@ function getCookies(req) {
 
 module.exports = (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
-  const accessCode = process.env.ACCESS_CODE || "";
   const shareSecret = process.env.SHARE_SECRET || "";
-  if (!accessCode || !shareSecret) {
-    return res.status(500).json({ ok: false, error: "ACCESS_CODE / SHARE_SECRET belum diatur" });
+  if (!shareSecret) {
+    return res.status(500).json({ ok: false, error: "SHARE_SECRET belum diatur" });
   }
 
-  // Semua yang di bawah ini khusus tutor (login penuh)
-  const cookies = getCookies(req);
-  if (!same(cookies.plego_auth || "", signFull(accessCode))) {
+  // Semua yang di bawah ini khusus tutor/admin (login penuh)
+  if (!getAuthState(req).isFullAuth) {
     return res.status(401).json({ ok: false });
   }
 

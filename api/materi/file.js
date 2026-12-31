@@ -2,7 +2,8 @@
 // Proxy PDF dari Google Drive secara server-side agar URL drive.google.com tidak terekspos ke klien.
 const { Readable } = require("stream");
 const { MISI } = require("../misi");
-const { signFull, signScope, same, getCookies } = require("../../lib/admin-misi");
+const { signScope, same } = require("../../lib/admin-misi");
+const { getAuthState } = require("../../lib/auth");
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
@@ -11,9 +12,8 @@ module.exports = async (req, res) => {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
-  const accessCode = process.env.ACCESS_CODE || "";
   const shareSecret = process.env.SHARE_SECRET || "";
-  if (!accessCode || !shareSecret) {
+  if (!shareSecret) {
     return res.status(500).json({ ok: false, error: "Konfigurasi auth server belum lengkap" });
   }
 
@@ -25,8 +25,7 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: "Slug materi tidak valid" });
   }
 
-  const cookies = getCookies(req);
-  const isFullAuth = same(cookies.plego_auth || "", signFull(accessCode));
+  const isFullAuth = getAuthState(req).isFullAuth;
   const isTokenAuth = token && same(token, signScope(shareSecret, `materi:${slug}`));
 
   if (!isFullAuth && !isTokenAuth) {

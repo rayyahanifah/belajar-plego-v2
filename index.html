@@ -60,6 +60,19 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
 .menu-title{margin:0 0 6px;font-size:24px;font-weight:800}
 .menu-sub{color:var(--muted);margin:0 0 22px}
 .logout{margin-top:26px;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer}
+.admin-panel{margin-top:26px;max-width:560px;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.admin-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);background:var(--chip);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.admin-panel h3{margin:0 0 6px;font-size:20px;font-weight:800}
+.admin-status{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.admin-fields{display:grid;gap:12px}
+.admin-fields label{display:block;font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--soft);margin-bottom:6px}
+.admin-fields input{width:100%;font:inherit;font-size:15px;padding:12px 15px;border:1.5px solid var(--btn-line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.admin-fields input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.admin-actions{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-msg{margin-top:12px;font-size:14px;font-weight:600;min-height:1.3em}
+.admin-msg.err{color:var(--err)}
+.admin-msg.ok{color:#156534}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .admin-msg.ok{color:#6EE7A0}}
 </style>
 </head>
 <body>
@@ -88,6 +101,27 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
     <h2 class="menu-title">Mau belajar apa hari ini?</h2>
     <p class="menu-sub">Pilih salah satu menu di bawah.</p>
     <div class="grid" id="grid"></div>
+    <section class="admin-panel" id="adminTutorPanel" hidden>
+      <div class="admin-badge">Sesi Admin</div>
+      <h3>Ganti Kode Akses Tutor</h3>
+      <p class="admin-status" id="tutorCodeStatus">Memeriksa status kode tutor…</p>
+      <form id="tutorCodeForm" autocomplete="off">
+        <div class="admin-fields">
+          <div>
+            <label for="newTutorCode">KODE AKSES TUTOR BARU</label>
+            <input id="newTutorCode" type="password" minlength="6" required autocomplete="new-password" placeholder="Minimal 6 karakter">
+          </div>
+          <div>
+            <label for="confirmTutorCode">KONFIRMASI KODE AKSES TUTOR BARU</label>
+            <input id="confirmTutorCode" type="password" minlength="6" required autocomplete="new-password" placeholder="Ulangi kode akses baru">
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn" id="saveTutorCodeBtn" type="submit">Simpan Kode Tutor</button>
+        </div>
+        <div class="admin-msg" id="tutorCodeMsg" role="alert"></div>
+      </form>
+    </section>
     <button class="logout" id="logout" type="button">Keluar</button>
   </section>
 </main>
@@ -119,11 +153,41 @@ function renderMenu() {
     return m.href ? `<a class="card" href="${m.href}">${inner}</a>` : `<div class="card soon">${inner}</div>`;
   }).join("");
 }
-function show(authed) {
+async function loadTutorCodeStatus() {
+  const statusEl = $("tutorCodeStatus");
+  const msgEl = $("tutorCodeMsg");
+  msgEl.textContent = "";
+  msgEl.className = "admin-msg";
+  statusEl.textContent = "Memeriksa status kode tutor…";
+  try {
+    const r = await fetch("/api/admin-tutor-code", { credentials: "same-origin" });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      statusEl.textContent = d.error || "Gagal memeriksa status kode tutor.";
+      return;
+    }
+    if (!d.storageConfigured) {
+      statusEl.textContent = "Status: Default env (ACCESS_CODE). Penyimpanan override belum dikonfigurasi di Vercel.";
+      return;
+    }
+    statusEl.textContent = d.overrideActive
+      ? `Status: Kode tutor override aktif (${d.storageProvider === "kv" ? "KV/Redis" : "Supabase"}).`
+      : `Status: Menggunakan default env (ACCESS_CODE). Penyimpanan ${d.storageProvider === "kv" ? "KV/Redis" : "Supabase"} siap digunakan.`;
+  } catch {
+    statusEl.textContent = "Tidak bisa memeriksa status kode tutor.";
+  }
+}
+function show(authed, role) {
   $("gate").hidden = authed;
   $("menu").hidden = !authed;
-  if (authed) renderMenu();
-  else $("code").focus();
+  const isAdmin = Boolean(authed && role === "admin");
+  $("adminTutorPanel").hidden = !isAdmin;
+  if (authed) {
+    renderMenu();
+    if (isAdmin) loadTutorCodeStatus();
+  } else {
+    $("code").focus();
+  }
 }
 async function api(method, body) {
   const r = await fetch("/api/login", {
@@ -140,20 +204,69 @@ $("form").addEventListener("submit", async e => {
   $("btn").disabled = true;
   try {
     const res = await api("POST", { code: $("code").value });
-    if (res.ok) { $("code").value = ""; show(true); }
+    if (res.ok) { $("code").value = ""; show(true, res.role); }
     else $("err").textContent = "Kode akses salah. Coba lagi.";
   } catch {
     $("err").textContent = "Tidak bisa terhubung ke server. Coba lagi nanti.";
   }
   $("btn").disabled = false;
 });
+$("tutorCodeForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msgEl = $("tutorCodeMsg");
+  const btn = $("saveTutorCodeBtn");
+  const newCode = $("newTutorCode").value;
+  const confirmCode = $("confirmTutorCode").value;
+  msgEl.textContent = "";
+  msgEl.className = "admin-msg";
+  if (newCode.length < 6) {
+    msgEl.textContent = "Kode akses tutor baru minimal 6 karakter.";
+    msgEl.className = "admin-msg err";
+    return;
+  }
+  if (newCode !== confirmCode) {
+    msgEl.textContent = "Konfirmasi kode akses tutor tidak cocok.";
+    msgEl.className = "admin-msg err";
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/admin-tutor-code", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ newCode, confirmCode })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      msgEl.textContent = d.error || "Gagal memperbarui kode akses tutor.";
+      msgEl.className = "admin-msg err";
+      return;
+    }
+    $("newTutorCode").value = "";
+    $("confirmTutorCode").value = "";
+    msgEl.textContent = "Kode akses tutor berhasil diperbarui tanpa redeploy.";
+    msgEl.className = "admin-msg ok";
+    loadTutorCodeStatus();
+  } catch {
+    msgEl.textContent = "Tidak bisa terhubung ke server.";
+    msgEl.className = "admin-msg err";
+  } finally {
+    btn.disabled = false;
+  }
+});
 $("logout").addEventListener("click", async () => {
   try { await api("DELETE"); } catch {}
-  show(false);
+  show(false, null);
 });
 (async () => {
-  if (DEV_PREVIEW) return show(true);
-  try { show((await api("GET")).ok); } catch { show(false); }
+  if (DEV_PREVIEW) return show(true, "tutor");
+  try {
+    const res = await api("GET");
+    show(Boolean(res && res.ok), res && res.role);
+  } catch {
+    show(false, null);
+  }
 })();
 </script>
 </body>
