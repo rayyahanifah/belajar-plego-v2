@@ -284,6 +284,8 @@ let lastSavedHref = "";
 let pdfBase64Data = "";
 let pdfByteSize = 0;
 let materiSourceMode = "upload";
+let isAdminRole = false;
+let adminAuthReady = false;
 
 function setMateriSourceMode(mode) {
   materiSourceMode = mode === "gdrive" ? "gdrive" : "upload";
@@ -369,7 +371,7 @@ function setType(type) {
     : currentType + "/" + (val || "<slug>") + "/index.html";
   updateHtmlChecks();
   showError("");
-  if (typeof adminAuthReady !== "undefined" && adminAuthReady) {
+  if (adminAuthReady) {
     runAdminTour(currentType, true);
   }
 }
@@ -780,9 +782,6 @@ $("tutorCodeForm").addEventListener("submit", async e => {
   }
 });
 
-let isAdminRole = false;
-let adminAuthReady = false;
-
 function getAdminTourSteps(type) {
   const isQuiz = type === "quiz";
   const isMateri = type === "materi";
@@ -872,8 +871,15 @@ function runAdminTour(type, auto) {
 $("replayTourBtn").addEventListener("click", () => runAdminTour(currentType, false));
 
 (async () => {
+  const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ac ? setTimeout(() => ac.abort(), 10000) : null;
   try {
-    const r = await fetch("/api/login", { credentials: "same-origin" });
+    const r = await fetch("/api/login", {
+      credentials: "same-origin",
+      signal: ac ? ac.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (!r.ok) return location.replace("/");
     const d = await r.json();
     if (!d || !d.ok) return location.replace("/");
     $("loadingState").hidden = true;
@@ -885,8 +891,13 @@ $("replayTourBtn").addEventListener("click", () => runAdminTour(currentType, fal
       $("adminTutorPanel").hidden = false;
       loadTutorCodeStatus();
     }
-    runAdminTour(currentType, true);
-  } catch {
+    try { runAdminTour(currentType, true); } catch {}
+  } catch (err) {
+    if (timer) clearTimeout(timer);
+    if (err && err.name === "AbortError") {
+      $("loadingState").textContent = "Pemeriksaan sesi melebihi batas waktu. Silakan muat ulang halaman.";
+      return;
+    }
     location.replace("/");
   }
 })();
