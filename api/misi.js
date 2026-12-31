@@ -57,6 +57,7 @@ const MISI = [{ slug: "Misi-Ambon",     judul: "Spice Conveyor",        misi: "M
   { slug: "Roblox-Scripting-Pemula", judul: "Pemrograman untuk Pemula di Roblox", misi: "Mission Roblox-Scripting-Pemula", komponen: ["Roblox Studio"], usia: "", flashcard: false, quiz: false, materi: true, materiSource: "gdrive", gdriveId: "11eHNvrRpXX1yy9fhbz3dTP8m7nVpwcjs" },
   { slug: "materi-tes", judul: "tes", misi: "Mission materi-tes", komponen: ["reds"], usia: "", flashcard: false, quiz: false, materi: true, materiSource: "gdrive", gdriveId: "1FpLazXozpDCDGhVyVyjA74EK1GPPGqG51ZZN1uZL1Zg" },
   { slug: "misi-tes", judul: "tes", misi: "Mission tes", komponen: ["wds"], usia: "6-8 tahun", flashcard: false, quiz: true, materi: false },
+  { slug: "misi-tes-flaschad", judul: "tes", misi: "Mission tes-flaschad", komponen: ["sd"], usia: "6-8 tahun", flashcard: true, quiz: false, materi: false },
 ];
 
 const signFull = secret => crypto.createHmac("sha256", secret).update("plego-ok").digest("hex");
