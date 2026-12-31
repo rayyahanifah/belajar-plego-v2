@@ -369,6 +369,9 @@ function setType(type) {
     : currentType + "/" + (val || "<slug>") + "/index.html";
   updateHtmlChecks();
   showError("");
+  if (typeof adminAuthReady !== "undefined" && adminAuthReady) {
+    runAdminTour(currentType, true);
+  }
 }
 
 $("tabFlashcard").addEventListener("click", () => setType("flashcard"));
@@ -777,36 +780,96 @@ $("tutorCodeForm").addEventListener("submit", async e => {
   }
 });
 
-function runAdminTour(auto) {
+let isAdminRole = false;
+let adminAuthReady = false;
+
+function getAdminTourSteps(type) {
+  const isQuiz = type === "quiz";
+  const isMateri = type === "materi";
+  const steps = [];
+
+  if (isAdminRole) {
+    steps.push({
+      target: "#adminTutorPanel",
+      title: "Panel Admin: Ganti Kode Tutor",
+      body: "Khusus role admin: perbarui kode akses tutor di panel ini langsung tanpa perlu redeploy."
+    });
+  }
+
+  steps.push(
+    {
+      target: ".nav-links",
+      title: "Navigasi Daftar & Menu Utama",
+      body: "Gunakan tautan di atas untuk berpindah cepat ke Daftar Flashcard, Daftar Quiz, Daftar Materi, atau Menu utama."
+    },
+    {
+      target: ".tabs",
+      title: "Pilih Tab Tipe Konten",
+      body: "Pilih tab Tambah Flashcard, Tambah Quiz, atau Tambah Materi (PDF). Tiap tab memiliki panduan dan validasi masing-masing."
+    },
+    {
+      target: "#slug",
+      title: "Slug / Folder Misi",
+      body: "Isi nama folder misi tanpa spasi (mis. Misi-Gorontalo). Jika slug sudah ada di api/misi.js, data akan di-update tanpa duplikat."
+    },
+    {
+      target: "#judul",
+      title: isMateri ? "Judul Materi" : "Judul & Label Misi",
+      body: isMateri
+        ? "Masukkan judul materi yang akan tampil pada kartu di halaman /materi."
+        : "Isi Judul Misi yang tampil di kartu. Label Misi di sampingnya terisi otomatis dari slug dan tetap bisa diedit manual."
+    }
+  );
+
+  if (!isMateri) {
+    steps.push({
+      target: "#usiaGroup",
+      title: "Usia Target",
+      body: "Pilih rentang usia siswa yang sesuai, atau pilih Custom… untuk menuliskan rentang usia khusus."
+    });
+  }
+
+  steps.push({
+    target: "#tagsBox",
+    title: isMateri ? "Tag Alat / Software" : "Tag Komponen Misi",
+    body: "Ketik nama komponen atau alat lalu tekan Enter atau tanda koma (,) untuk menambahkannya sebagai tag."
+  });
+
+  if (isMateri) {
+    steps.push({
+      target: "#pdfSection",
+      title: "Sumber File Materi (PDF / GDrive)",
+      body: "Pilih Upload File PDF (maks. 3 MB) atau Link Google Drive untuk PDF besar (pastikan akses diset ke Anyone with the link)."
+    });
+  } else {
+    steps.push({
+      target: "#htmlSection",
+      title: isQuiz ? "File index.html Quiz" : "File index.html Flashcard",
+      body: isQuiz
+        ? "Pilih file .html atau paste kode HTML quiz lengkap (harus mengandung <!DOCTYPE html>, var Q=, dan objek UI)."
+        : "Pilih file .html atau paste kode HTML flashcard lengkap (harus mengandung <!DOCTYPE html> dan objek DECK)."
+    });
+  }
+
+  steps.push({
+    target: "#submitBtn",
+    title: "Commit GitHub & Update api/misi.js",
+    body: "Klik simpan untuk melakukan commit otomatis ke branch utama GitHub, memperbarui api/misi.js, dan memicu redeploy Vercel (30–60 detik)."
+  });
+
+  return steps;
+}
+
+function runAdminTour(type, auto) {
   if (!window.PLEGO_TOUR) return;
+  const tab = type === "quiz" ? "quiz" : (type === "materi" ? "materi" : "flashcard");
   window.PLEGO_TOUR.start({
-    page: "admin",
+    page: "admin_" + tab,
     auto: Boolean(auto),
-    steps: [
-      {
-        target: "#adminTutorPanel",
-        title: "Ganti Kode Akses Tutor",
-        body: "Khusus role admin: perbarui kode akses tutor di panel ini tanpa perlu redeploy."
-      },
-      {
-        target: ".tabs",
-        title: "Pilih Tipe Misi",
-        body: "Pilih tab Tambah Flashcard, Tambah Quiz, atau Tambah Materi (PDF) sesuai konten yang ingin dibuat."
-      },
-      {
-        target: "#addForm",
-        title: "Tambah / Update Misi",
-        body: "Isi slug, judul, dan komponen, lalu unggah file HTML/PDF atau link Google Drive dan klik simpan."
-      },
-      {
-        target: ".nav-links",
-        title: "Edit & Hapus Misi",
-        body: "Untuk mengedit atau menghapus misi yang sudah ada, buka halaman daftar Flashcard/Quiz/Materi lalu klik ikon edit atau hapus pada kartu."
-      }
-    ]
+    steps: getAdminTourSteps(tab)
   });
 }
-$("replayTourBtn").addEventListener("click", () => runAdminTour(false));
+$("replayTourBtn").addEventListener("click", () => runAdminTour(currentType, false));
 
 (async () => {
   try {
@@ -815,12 +878,14 @@ $("replayTourBtn").addEventListener("click", () => runAdminTour(false));
     if (!d || !d.ok) return location.replace("/");
     $("loadingState").hidden = true;
     $("addForm").hidden = false;
-    if (d.role === "admin") {
+    adminAuthReady = true;
+    isAdminRole = d.role === "admin";
+    $("replayTourBtn").hidden = false;
+    if (isAdminRole) {
       $("adminTutorPanel").hidden = false;
-      $("replayTourBtn").hidden = false;
       loadTutorCodeStatus();
-      runAdminTour(true);
     }
+    runAdminTour(currentType, true);
   } catch {
     location.replace("/");
   }

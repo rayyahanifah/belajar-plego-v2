@@ -209,7 +209,7 @@ function runMateriTour(auto) {
         target: "#grid",
         optional: true,
         title: "Daftar Materi Misi",
-        body: "Setiap kartu menampilkan judul misi, komponen yang dibutuhkan, dan aksi utama materi."
+        body: "Setiap kartu menampilkan judul misi, komponen/tools yang dibutuhkan, dan aksi utama materi."
       },
       {
         target: "#search",
@@ -221,12 +221,18 @@ function runMateriTour(auto) {
         target: ".card-actions",
         optional: true,
         title: "Aksi Utama Materi",
-        body: "Klik 'Buka' untuk membaca PDF, 'Presentasi' untuk layar penuh, 'Download' untuk mengunduh, atau 'Salin link' untuk dibagikan."
+        body: "Klik 'Buka' untuk membaca PDF, 'Presentasi' untuk layar penuh, 'Download' untuk mengunduh, atau 'Salin link' bertoken."
       },
       {
         target: "#addBtn",
-        title: "Kelola Materi",
-        body: "Gunakan '+ Tambah Materi' untuk menambah PDF/link baru, atau ikon edit/hapus di pojok kartu."
+        title: "Tambah Materi Baru",
+        body: "Klik '+ Tambah Materi' untuk membuka halaman Admisi (/admin?tipe=materi) dan mengunggah PDF atau link Google Drive baru."
+      },
+      {
+        target: ".card-admin-btns",
+        optional: true,
+        title: "Edit & Hapus / Kelola Misi",
+        body: "Gunakan ikon pensil untuk mengedit metadata/file materi, atau ikon tempat sampah untuk menghapus misi dari daftar maupun permanen."
       }
     ]
   });

@@ -191,14 +191,25 @@ function runFlashcardListTour(auto) {
       {
         target: "#search",
         optional: true,
-        title: "Cari Misi",
-        body: "Ketik nama misi, kota, atau komponen untuk menemukan flashcard dengan cepat."
+        title: "Cari & Navigasi",
+        body: "Ketik nama misi, kota, atau komponen untuk memfilter daftar, atau klik '← Menu utama' untuk kembali."
       },
       {
         target: ".card-actions",
         optional: true,
         title: "Buka atau Bagikan Link",
-        body: "Klik 'Buka flashcard' untuk memulai, atau 'Salin link' untuk membagikan tautan khusus misi ini."
+        body: "Klik 'Buka flashcard' untuk memulai, atau 'Salin link' untuk membagikan tautan bertoken khusus misi ini."
+      },
+      {
+        target: "#addBtn",
+        title: "Tambah Flashcard Baru",
+        body: "Klik '+ Tambah Flashcard' untuk membuka halaman Admisi dan mengunggah file HTML flashcard baru."
+      },
+      {
+        target: ".card-admin-btns",
+        optional: true,
+        title: "Edit & Hapus / Kelola Misi",
+        body: "Klik ikon pensil di pojok kartu untuk mengedit misi, atau ikon tempat sampah untuk menghapus misi dari daftar maupun permanen."
       }
     ]
   });

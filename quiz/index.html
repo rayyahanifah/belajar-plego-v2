@@ -191,14 +191,25 @@ function runQuizListTour(auto) {
       {
         target: "#search",
         optional: true,
-        title: "Cari Misi",
-        body: "Gunakan kolom pencarian untuk memfilter misi berdasarkan judul atau komponen."
+        title: "Cari & Navigasi",
+        body: "Gunakan kolom pencarian untuk memfilter misi berdasarkan judul atau komponen, atau klik '← Menu utama' untuk kembali."
       },
       {
         target: ".card-actions",
         optional: true,
         title: "Buka atau Salin Link",
-        body: "Klik 'Buka quiz' untuk mengerjakan, atau 'Salin link' untuk membagikan link misi ke siswa."
+        body: "Klik 'Buka quiz' untuk mengerjakan, atau 'Salin link' untuk membagikan link misi bertoken ke siswa."
+      },
+      {
+        target: "#addBtn",
+        title: "Tambah Quiz Baru",
+        body: "Klik '+ Tambah Quiz' untuk membuka halaman Admisi (/admin?tipe=quiz) dan menambahkan misi quiz baru."
+      },
+      {
+        target: ".card-admin-btns",
+        optional: true,
+        title: "Edit & Hapus / Kelola Misi",
+        body: "Gunakan ikon pensil untuk mengedit data/HTML quiz, atau ikon tempat sampah untuk menghapus misi dari daftar maupun permanen."
       }
     ]
   });
