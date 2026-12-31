@@ -63,6 +63,7 @@
         '<button type="button" class="mv-btn pri" id="mv-pres-btn">Presentasi</button>' +
         '<a class="mv-btn" id="mv-dl" href="' + downloadUrl + '" download="' + slug + '.pdf">Download</a>' +
         '<button type="button" class="mv-btn mv-tutor-only" id="mv-copy" hidden>Salin link</button>' +
+        '<button type="button" class="mv-btn mv-tutor-only" id="mv-tour" hidden>Ulangi Panduan</button>' +
       '</div>' +
     '</header>' +
     '<main class="mv-stage" id="mv-stage">' +
@@ -272,6 +273,44 @@
             navigator.clipboard.writeText(shareUrl).then(function () { done(true); }, function () { done(false); });
           } else done(false);
         });
+        if (!token) {
+          el("mv-tour").hidden = false;
+          function startViewerTour(auto) {
+            if (!window.PLEGO_TOUR) return;
+            window.PLEGO_TOUR.start({
+              page: "materi_viewer",
+              auto: Boolean(auto),
+              steps: [
+                {
+                  target: "#mv-stage",
+                  title: "Isi Materi PDF",
+                  body: "Dokumen materi tampil di area ini. Geser layar atau gunakan tombol panah keyboard untuk berpindah halaman."
+                },
+                {
+                  target: ".mv-ctrl",
+                  title: "Navigasi & Zoom",
+                  body: "Gunakan Prev / Next untuk pindah halaman dan tombol − / + untuk mengatur ukuran tampilan."
+                },
+                {
+                  target: ".mv-right",
+                  title: "Aksi Utama Materi",
+                  body: "Klik 'Presentasi' untuk mode layar penuh, 'Download' untuk mengunduh PDF, atau 'Salin link' untuk membagikan materi."
+                }
+              ]
+            });
+          }
+          el("mv-tour").addEventListener("click", function () { startViewerTour(false); });
+          function loadViewerTour(cb) {
+            if (window.PLEGO_TOUR) return cb();
+            var s = document.createElement("script");
+            s.src = "/onboarding-tour.js";
+            s.onload = cb;
+            document.head.appendChild(s);
+          }
+          loadViewerTour(function () {
+            if (!startPresent) startViewerTour(true);
+          });
+        }
       })
       .catch(function () {});
   }

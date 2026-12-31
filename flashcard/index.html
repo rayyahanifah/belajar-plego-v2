@@ -81,6 +81,7 @@ footer{background:var(--navy);color:#fff;padding:22px}
     <div class="count" id="count"></div>
     <div class="bar-right">
       <input class="search" id="search" type="search" placeholder="Cari misi atau komponen…" aria-label="Cari misi" hidden>
+      <button type="button" class="ptour-replay-btn" id="replayTourBtn" hidden>Ulangi Panduan</button>
       <a class="btn btn-link" id="addBtn" href="/admin" hidden>+ Tambah Flashcard</a>
     </div>
   </div>
@@ -93,6 +94,7 @@ footer{background:var(--navy);color:#fff;padding:22px}
 </div></footer>
 </div>
 <script src="/admin-cards.js"></script>
+<script src="/onboarding-tour.js"></script>
 <script>
 /* Daftar misi diambil dari /api/misi (hanya bisa dibuka setelah login).
    Untuk menambah/mengubah misi, gunakan menu Admisi atau edit api/misi.js */
@@ -174,12 +176,42 @@ $("grid").addEventListener("click", e => {
   }
 });
 $("search").addEventListener("input", applyFilter);
+function runFlashcardListTour(auto) {
+  if (!window.PLEGO_TOUR) return;
+  window.PLEGO_TOUR.start({
+    page: "flashcard_list",
+    auto: Boolean(auto),
+    steps: [
+      {
+        target: "#grid",
+        optional: true,
+        title: "Pilih Misi Flashcard",
+        body: "Pilih kartu misi untuk membuka latihan flashcard interaktif atau pindah antar misi."
+      },
+      {
+        target: "#search",
+        optional: true,
+        title: "Cari Misi",
+        body: "Ketik nama misi, kota, atau komponen untuk menemukan flashcard dengan cepat."
+      },
+      {
+        target: ".card-actions",
+        optional: true,
+        title: "Buka atau Bagikan Link",
+        body: "Klik 'Buka flashcard' untuk memulai, atau 'Salin link' untuk membagikan tautan khusus misi ini."
+      }
+    ]
+  });
+}
+$("replayTourBtn").addEventListener("click", () => runFlashcardListTour(false));
+
 (async () => {
   try {
     const r = await fetch("/api/misi?tipe=" + TIPE, { credentials: "same-origin" });
     if (r.status === 401) return location.replace("/");
     const d = await r.json(); if (!d.ok) throw 0;
-    semua = d.misi; $("search").hidden = false; $("addBtn").hidden = false; tampil(semua);
+    semua = d.misi; $("search").hidden = false; $("addBtn").hidden = false; $("replayTourBtn").hidden = false; tampil(semua);
+    runFlashcardListTour(true);
   } catch { $("state").textContent = "Daftar misi gagal dimuat. Coba muat ulang halaman."; }
 })();
 </script>

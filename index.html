@@ -122,7 +122,10 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
         <div class="admin-msg" id="tutorCodeMsg" role="alert"></div>
       </form>
     </section>
-    <button class="logout" id="logout" type="button">Keluar</button>
+    <div style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <button class="ptour-replay-btn" id="replayTourBtn" type="button">Ulangi Panduan</button>
+      <button class="logout" id="logout" type="button" style="margin-top:0">Keluar</button>
+    </div>
   </section>
 </main>
 <footer>
@@ -132,6 +135,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
   </div>
 </footer>
 </div>
+<script src="/onboarding-tour.js"></script>
 <script>
 const MENU = [
   { title: "Materi",    desc: "Slide, poster, worksheet, dan panduan pendamping.", href: "/materi",    icon: "book" },
@@ -177,18 +181,63 @@ async function loadTutorCodeStatus() {
     statusEl.textContent = "Tidak bisa memeriksa status kode tutor.";
   }
 }
+let currentIsAdmin = false;
+function getHomeTourSteps(isAdmin) {
+  const steps = [
+    {
+      target: "#grid",
+      title: "Menu Utama PLEGO",
+      body: "Setelah login, pilih Materi, Quiz, atau Flashcard untuk mulai mendampingi belajar anak."
+    },
+    {
+      target: 'a.card[href="/materi"]',
+      title: "Materi (PDF)",
+      body: "Akses slide, poster, worksheet, dan panduan pendamping dalam format PDF atau mode presentasi."
+    },
+    {
+      target: 'a.card[href="/quiz"]',
+      title: "Quiz Interaktif",
+      body: "Pilih misi untuk menguji pemahaman siswa melalui soal interaktif dan umpan balik langsung."
+    },
+    {
+      target: 'a.card[href="/flashcard"]',
+      title: "Flashcard",
+      body: "Review cepat istilah dan konsep penting tiap misi dengan kartu bolak-balik dua bahasa."
+    }
+  ];
+  if (isAdmin) {
+    steps.push({
+      target: "#adminTutorPanel",
+      title: "Area Admin",
+      body: "Khusus role admin: Anda dapat mengganti kode akses tutor di sini tanpa perlu redeploy."
+    });
+  }
+  return steps;
+}
+function runHomeTour(auto) {
+  if (!window.PLEGO_TOUR) return;
+  window.PLEGO_TOUR.start({
+    page: "home",
+    auto: Boolean(auto),
+    steps: getHomeTourSteps(currentIsAdmin)
+  });
+}
 function show(authed, role) {
   $("gate").hidden = authed;
   $("menu").hidden = !authed;
   const isAdmin = Boolean(authed && role === "admin");
+  currentIsAdmin = isAdmin;
   $("adminTutorPanel").hidden = !isAdmin;
   if (authed) {
     renderMenu();
     if (isAdmin) loadTutorCodeStatus();
+    runHomeTour(true);
   } else {
+    if (window.PLEGO_TOUR) window.PLEGO_TOUR.close("skipped");
     $("code").focus();
   }
 }
+$("replayTourBtn").addEventListener("click", () => runHomeTour(false));
 async function api(method, body) {
   const r = await fetch("/api/login", {
     method,

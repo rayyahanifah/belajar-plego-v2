@@ -45,6 +45,79 @@
 
       bar.appendChild(back);
       bar.appendChild(btn);
+
+      var hasToken = false;
+      try { hasToken = new URLSearchParams(location.search).has("token"); } catch (e) {}
+
+      if (!hasToken) {
+        var tourBtn = document.createElement("button");
+        tourBtn.type = "button";
+        tourBtn.textContent = "Ulangi Panduan";
+        tourBtn.style.background = "#fff";
+        tourBtn.style.border = "1.5px solid #C3C8D4";
+        bar.appendChild(tourBtn);
+
+        function startPageTour(auto) {
+          if (!window.PLEGO_TOUR) return;
+          var steps = tipe === "flashcard"
+            ? [
+                {
+                  target: "#card",
+                  title: "Interaksi Kartu Flashcard",
+                  body: "Ketuk kartu atau tekan tombol Balik (atau Spasi) untuk melihat jawaban di sisi belakang."
+                },
+                {
+                  target: ".actions",
+                  title: "Navigasi & Acak Kartu",
+                  body: "Gunakan Sebelumnya / Berikutnya (atau panah kiri/kanan), Acak kartu, atau Mulai ulang."
+                },
+                {
+                  target: "#tutor-bar",
+                  title: "Pindah Misi & Bagikan",
+                  body: "Klik '← Daftar misi' untuk pindah ke misi lain, atau 'Salin link' untuk membagikan link misi ini."
+                }
+              ]
+            : [
+                {
+                  target: "#prog",
+                  title: "Progres & Bahasa Quiz",
+                  body: "Pantau nomor soal di sini. Anda juga bisa mengganti bahasa Indonesia / English di atas."
+                },
+                {
+                  target: "#body",
+                  title: "Kerjakan Soal",
+                  body: "Pilih jawaban (atau isi jawaban terbuka), lalu tekan Cek Jawaban / Kirim di bagian bawah."
+                },
+                {
+                  target: "#acts",
+                  title: "Lanjut & Lihat Hasil",
+                  body: "Setelah mengecek jawaban dan membaca penjelasan, klik Berikutnya hingga Selesai untuk melihat skor & review."
+                },
+                {
+                  target: "#tutor-bar",
+                  title: "Pindah Misi & Bagikan",
+                  body: "Klik '← Daftar misi' untuk kembali ke daftar kuis atau 'Salin link' untuk membagikan ke siswa."
+                }
+              ];
+          window.PLEGO_TOUR.start({
+            page: tipe,
+            auto: Boolean(auto),
+            steps: steps
+          });
+        }
+
+        tourBtn.addEventListener("click", function () { startPageTour(false); });
+
+        function loadTourScript(cb) {
+          if (window.PLEGO_TOUR) return cb();
+          var s = document.createElement("script");
+          s.src = "/onboarding-tour.js";
+          s.onload = cb;
+          document.head.appendChild(s);
+        }
+        loadTourScript(function () { startPageTour(true); });
+      }
+
       document.body.appendChild(bar);
     })
     .catch(function () {});

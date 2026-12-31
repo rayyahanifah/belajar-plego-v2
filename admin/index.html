@@ -121,6 +121,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
     <a class="back" href="/quiz">← Daftar Quiz</a>
     <a class="back" href="/materi">← Daftar Materi</a>
     <a class="back" href="/">← Menu utama</a>
+    <button type="button" class="ptour-replay-btn" id="replayTourBtn" hidden style="margin-left:auto">Ulangi Panduan</button>
   </div>
   <div class="eyebrow">PLEGO STEM · Admisi</div>
   <h1 id="pageTitle">Tambah Flashcard</h1>
@@ -269,6 +270,7 @@ footer{background:var(--navy);color:#fff;padding:20px 22px}
 </footer>
 </div>
 
+<script src="/onboarding-tour.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const SLUG_RE = /^[a-zA-Z0-9_-]{2,80}$/;
@@ -775,6 +777,37 @@ $("tutorCodeForm").addEventListener("submit", async e => {
   }
 });
 
+function runAdminTour(auto) {
+  if (!window.PLEGO_TOUR) return;
+  window.PLEGO_TOUR.start({
+    page: "admin",
+    auto: Boolean(auto),
+    steps: [
+      {
+        target: "#adminTutorPanel",
+        title: "Ganti Kode Akses Tutor",
+        body: "Khusus role admin: perbarui kode akses tutor di panel ini tanpa perlu redeploy."
+      },
+      {
+        target: ".tabs",
+        title: "Pilih Tipe Misi",
+        body: "Pilih tab Tambah Flashcard, Tambah Quiz, atau Tambah Materi (PDF) sesuai konten yang ingin dibuat."
+      },
+      {
+        target: "#addForm",
+        title: "Tambah / Update Misi",
+        body: "Isi slug, judul, dan komponen, lalu unggah file HTML/PDF atau link Google Drive dan klik simpan."
+      },
+      {
+        target: ".nav-links",
+        title: "Edit & Hapus Misi",
+        body: "Untuk mengedit atau menghapus misi yang sudah ada, buka halaman daftar Flashcard/Quiz/Materi lalu klik ikon edit atau hapus pada kartu."
+      }
+    ]
+  });
+}
+$("replayTourBtn").addEventListener("click", () => runAdminTour(false));
+
 (async () => {
   try {
     const r = await fetch("/api/login", { credentials: "same-origin" });
@@ -784,7 +817,9 @@ $("tutorCodeForm").addEventListener("submit", async e => {
     $("addForm").hidden = false;
     if (d.role === "admin") {
       $("adminTutorPanel").hidden = false;
+      $("replayTourBtn").hidden = false;
       loadTutorCodeStatus();
+      runAdminTour(true);
     }
   } catch {
     location.replace("/");

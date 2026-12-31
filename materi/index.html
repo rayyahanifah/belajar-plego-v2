@@ -82,6 +82,7 @@ footer{background:var(--navy);color:#fff;padding:22px}
     <div class="count" id="count"></div>
     <div class="bar-right">
       <input class="search" id="search" type="search" placeholder="Cari misi atau komponen…" aria-label="Cari materi" hidden>
+      <button type="button" class="ptour-replay-btn" id="replayTourBtn" hidden>Ulangi Panduan</button>
       <a class="btn btn-link" id="addBtn" href="/admin?tipe=materi" hidden>+ Tambah Materi</a>
     </div>
   </div>
@@ -94,6 +95,7 @@ footer{background:var(--navy);color:#fff;padding:22px}
 </div></footer>
 </div>
 <script src="/admin-cards.js"></script>
+<script src="/onboarding-tour.js"></script>
 <script>
 const TIPE = "materi";
 const ICON = '<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14"/>';
@@ -197,6 +199,40 @@ $("grid").addEventListener("click", e => {
 
 $("search").addEventListener("input", applyFilter);
 
+function runMateriTour(auto) {
+  if (!window.PLEGO_TOUR) return;
+  window.PLEGO_TOUR.start({
+    page: "materi",
+    auto: Boolean(auto),
+    steps: [
+      {
+        target: "#grid",
+        optional: true,
+        title: "Daftar Materi Misi",
+        body: "Setiap kartu menampilkan judul misi, komponen yang dibutuhkan, dan aksi utama materi."
+      },
+      {
+        target: "#search",
+        optional: true,
+        title: "Cari & Navigasi",
+        body: "Ketik nama misi atau komponen untuk menyaring daftar, atau klik '← Menu utama' untuk kembali."
+      },
+      {
+        target: ".card-actions",
+        optional: true,
+        title: "Aksi Utama Materi",
+        body: "Klik 'Buka' untuk membaca PDF, 'Presentasi' untuk layar penuh, 'Download' untuk mengunduh, atau 'Salin link' untuk dibagikan."
+      },
+      {
+        target: "#addBtn",
+        title: "Kelola Materi",
+        body: "Gunakan '+ Tambah Materi' untuk menambah PDF/link baru, atau ikon edit/hapus di pojok kartu."
+      }
+    ]
+  });
+}
+$("replayTourBtn").addEventListener("click", () => runMateriTour(false));
+
 (async () => {
   try {
     const r = await fetch("/api/misi?tipe=" + TIPE, { credentials: "same-origin" });
@@ -205,7 +241,9 @@ $("search").addEventListener("input", applyFilter);
     semua = d.misi;
     $("search").hidden = semua.length === 0;
     $("addBtn").hidden = false;
+    $("replayTourBtn").hidden = false;
     tampil(semua);
+    runMateriTour(true);
   } catch {
     $("state").textContent = "Daftar materi gagal dimuat. Coba muat ulang halaman.";
   }
